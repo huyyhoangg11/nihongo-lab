@@ -1,7 +1,11 @@
 BEGIN;
 
 INSERT INTO public.practice_sets (
-    id, title, description, level, status
+    id,
+    title,
+    description,
+    level,
+    status
 )
 VALUES
     (

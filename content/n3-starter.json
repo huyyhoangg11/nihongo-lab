@@ -1,0 +1,770 @@
+[
+  {
+    "id": "d5d9a7e3-57bc-5989-92ab-cdc1eb07f50a",
+    "title": "N3 — Ngữ pháp nền tảng",
+    "questions": [
+      {
+        "id": "b9e39cb8-a55a-5474-be1c-1392ab6d0ea2",
+        "skill": "grammar",
+        "prompt": "毎朝、新聞を読む（　）しています。",
+        "options": [
+          {
+            "id": "748a8bad-c731-5ea9-a0e7-c1e4efade6f4",
+            "content": "ように"
+          },
+          {
+            "id": "9c1dce48-59dd-5895-825b-0c55873f685a",
+            "content": "ために"
+          },
+          {
+            "id": "4eb9826a-e46f-587e-a5c0-ae39f150d0d8",
+            "content": "はずに"
+          },
+          {
+            "id": "f500adea-1ce7-5b0b-a325-36e1ead0fa6d",
+            "content": "そうに"
+          }
+        ],
+        "correct_option_id": "748a8bad-c731-5ea9-a0e7-c1e4efade6f4",
+        "explanation": "Vるようにしている: cố gắng duy trì thói quen. Câu nói cố gắng đọc báo mỗi sáng."
+      },
+      {
+        "id": "0b82cfa3-e27b-569b-ab2a-ef34ee5ffd2d",
+        "skill": "grammar",
+        "prompt": "天気予報によると、明日は雨が降る（　）です。",
+        "options": [
+          {
+            "id": "43795dd0-5488-5749-9f87-5c0021b64883",
+            "content": "よう"
+          },
+          {
+            "id": "193327b1-5c60-5bf6-ba2d-9358c8aa237e",
+            "content": "ため"
+          },
+          {
+            "id": "bf445f8b-dc45-5f74-85c5-f514a23de56b",
+            "content": "ところ"
+          },
+          {
+            "id": "a487fd81-1004-5313-869d-aef143db699d",
+            "content": "そう"
+          }
+        ],
+        "correct_option_id": "a487fd81-1004-5313-869d-aef143db699d",
+        "explanation": "V thể thường + そうだ diễn đạt thông tin nghe được; nguồn ở đây là dự báo thời tiết."
+      },
+      {
+        "id": "7d9be513-21b0-5393-aec0-c50dbf30d78b",
+        "skill": "grammar",
+        "prompt": "このボタンを押す（　）、ドアが開きます。",
+        "options": [
+          {
+            "id": "5bdcc979-a033-50f4-9850-ae5e30b16b47",
+            "content": "ながら"
+          },
+          {
+            "id": "1b0a41d2-e30b-57fc-89a7-5c3e63937fff",
+            "content": "ても"
+          },
+          {
+            "id": "4de9156a-38d9-55bd-8479-da646be4cb4e",
+            "content": "と"
+          },
+          {
+            "id": "ded2c8c7-f1be-5148-8c1d-7b2cececd4f1",
+            "content": "のに"
+          }
+        ],
+        "correct_option_id": "4de9156a-38d9-55bd-8479-da646be4cb4e",
+        "explanation": "Vると biểu thị kết quả tự động: nhấn nút thì cửa mở."
+      },
+      {
+        "id": "79f88c44-2853-5846-99ed-4c5a5da5e5e3",
+        "skill": "grammar",
+        "prompt": "日本語が上手に話せる（　）なりたいです。",
+        "options": [
+          {
+            "id": "f304f003-5917-5b3f-9aae-7e792c3a824e",
+            "content": "そうに"
+          },
+          {
+            "id": "4ef3ee61-16c6-52bd-bfe8-62dc6e4e3d90",
+            "content": "ように"
+          },
+          {
+            "id": "acc56a05-3997-563b-a7ce-3a5aeb890308",
+            "content": "ために"
+          },
+          {
+            "id": "795e41b6-a07d-5547-ae5a-7fc6698cbb5e",
+            "content": "ことに"
+          }
+        ],
+        "correct_option_id": "4ef3ee61-16c6-52bd-bfe8-62dc6e4e3d90",
+        "explanation": "V khả năng + ようになる diễn tả trở nên có thể làm việc gì."
+      },
+      {
+        "id": "17aa1662-15e3-5bc3-bf96-ffb1ca2fdf3d",
+        "skill": "grammar",
+        "prompt": "電車に乗ろうとした（　）、ドアが閉まってしまいました。",
+        "options": [
+          {
+            "id": "4e867c70-5099-501d-9286-c80d9a25961c",
+            "content": "とき"
+          },
+          {
+            "id": "50c039af-06a7-5e45-bd2c-c758341abc7e",
+            "content": "ため"
+          },
+          {
+            "id": "a7ad642f-76b0-5af0-a878-a920126078a5",
+            "content": "よう"
+          },
+          {
+            "id": "e6330163-e7f5-5803-8a30-96211ee26ace",
+            "content": "まま"
+          }
+        ],
+        "correct_option_id": "4e867c70-5099-501d-9286-c80d9a25961c",
+        "explanation": "Vようとしたとき: đúng lúc định làm gì. Ở đây cửa đóng khi người nói định lên tàu."
+      },
+      {
+        "id": "fba6b771-e193-50d3-b2c7-1092f37cb01c",
+        "skill": "grammar",
+        "prompt": "この図書館では、本を三冊まで借りる（　）ができます。",
+        "options": [
+          {
+            "id": "f818d567-3a82-5575-a1b4-cd8c4996224d",
+            "content": "もの"
+          },
+          {
+            "id": "02fe002f-17d4-5a64-bce8-63da318fdad7",
+            "content": "ため"
+          },
+          {
+            "id": "b393e9e2-cd86-5409-874a-914aae7cc13a",
+            "content": "よう"
+          },
+          {
+            "id": "868642a8-6930-52bb-8377-036b79cbfeb5",
+            "content": "こと"
+          }
+        ],
+        "correct_option_id": "868642a8-6930-52bb-8377-036b79cbfeb5",
+        "explanation": "V từ điển + ことができる diễn đạt khả năng hoặc sự cho phép."
+      },
+      {
+        "id": "f0c59ec8-979d-5dac-8d5e-72ec3c9fafdd",
+        "skill": "grammar",
+        "prompt": "明日は試験なので、今夜は勉強し（　）なりません。",
+        "options": [
+          {
+            "id": "b7aa77d3-1275-530e-8db5-c0274a4417a5",
+            "content": "ないで"
+          },
+          {
+            "id": "f72cbdaf-6e2a-5612-98f6-18c434f29e85",
+            "content": "なかったら"
+          },
+          {
+            "id": "34eae51b-a584-5a9b-b7de-5ea8a626f7d5",
+            "content": "なければ"
+          },
+          {
+            "id": "0696eeec-2d43-5877-82bf-e043584d24dd",
+            "content": "なくても"
+          }
+        ],
+        "correct_option_id": "34eae51b-a584-5a9b-b7de-5ea8a626f7d5",
+        "explanation": "Vない bỏ い + ければならない: phải làm. 勉強しなければなりません nghĩa là phải học."
+      },
+      {
+        "id": "5d8ed103-5095-50bf-a82c-c607908119bf",
+        "skill": "grammar",
+        "prompt": "母に頼まれた（　）、買い物に行きました。",
+        "options": [
+          {
+            "id": "7047b778-c2ce-524f-8253-e187b4f2f805",
+            "content": "ても"
+          },
+          {
+            "id": "28ae75a4-8bdc-5268-a584-fd24e65183dc",
+            "content": "ので"
+          },
+          {
+            "id": "96fd3fcf-4564-5d80-9a59-ba1cd6e6478f",
+            "content": "ながらも"
+          },
+          {
+            "id": "d706a002-56ae-51eb-8097-1787adc6100a",
+            "content": "ながら"
+          }
+        ],
+        "correct_option_id": "28ae75a4-8bdc-5268-a584-fd24e65183dc",
+        "explanation": "ので nêu nguyên nhân: vì mẹ nhờ nên đã đi mua sắm. Các lựa chọn khác không phù hợp cấu trúc nối này."
+      },
+      {
+        "id": "1bbde4ad-aab3-5b27-928c-8ced83ea810a",
+        "skill": "grammar",
+        "prompt": "駅に着いた（　）、電車が出たばかりでした。",
+        "options": [
+          {
+            "id": "1aac1b53-437d-56a6-9155-f74f4c2af2db",
+            "content": "とき"
+          },
+          {
+            "id": "61c37992-998e-5eb2-a860-7ca870e6d818",
+            "content": "まま"
+          },
+          {
+            "id": "06925333-2898-52a5-9c69-9dc9ec477541",
+            "content": "ながら"
+          },
+          {
+            "id": "dee7a1ba-e1cb-55f6-960f-4d261c057d40",
+            "content": "ために"
+          }
+        ],
+        "correct_option_id": "1aac1b53-437d-56a6-9155-f74f4c2af2db",
+        "explanation": "Vたとき: khi đã đến. Lúc tới ga thì tàu vừa rời đi."
+      },
+      {
+        "id": "d36ee2f8-abff-5727-8646-af91cf916a78",
+        "skill": "grammar",
+        "prompt": "田中さんは、来週会社を辞める（　）にしたそうです。",
+        "options": [
+          {
+            "id": "4bdef8ea-a318-56bb-88b5-2c1642b61880",
+            "content": "もの"
+          },
+          {
+            "id": "40e26fbf-72a0-5642-a312-9233fc0a263b",
+            "content": "ところ"
+          },
+          {
+            "id": "ed8a817a-d491-57ca-8037-0efe2d5a3ae5",
+            "content": "はず"
+          },
+          {
+            "id": "af729f77-0cff-5a5f-8628-3b73a66e7772",
+            "content": "こと"
+          }
+        ],
+        "correct_option_id": "af729f77-0cff-5a5f-8628-3b73a66e7772",
+        "explanation": "Vることにする: tự quyết định làm gì. そうです ở cuối truyền đạt thông tin nghe được."
+      }
+    ]
+  },
+  {
+    "id": "99b56404-67f6-502c-93e8-963b6bb8cb47",
+    "title": "N3 — Từ vựng và Kanji",
+    "questions": [
+      {
+        "id": "8f8154fd-03fc-52bf-9729-762707121443",
+        "skill": "vocabulary",
+        "prompt": "会議の時間を午後三時に（　）しました。",
+        "options": [
+          {
+            "id": "1ce1ed1b-917f-5d1a-8d6c-4580e535e6a4",
+            "content": "変更"
+          },
+          {
+            "id": "c1bfa06e-6977-575d-a0b9-b77e13dc9dd5",
+            "content": "運転"
+          },
+          {
+            "id": "5a61d999-de61-5246-91b0-eff2ad45ede9",
+            "content": "出発"
+          },
+          {
+            "id": "36c7573a-b3a5-5c89-8dad-6ee64e767187",
+            "content": "卒業"
+          }
+        ],
+        "correct_option_id": "1ce1ed1b-917f-5d1a-8d6c-4580e535e6a4",
+        "explanation": "時間を変更する: thay đổi thời gian. Ba lựa chọn khác lần lượt là lái xe, xuất phát và tốt nghiệp."
+      },
+      {
+        "id": "4cb96808-f7c9-5b60-8456-b05dd0f98599",
+        "skill": "vocabulary",
+        "prompt": "この機械の使い方を（　）してください。",
+        "options": [
+          {
+            "id": "df359162-75ba-5c11-b733-803360f8d5d2",
+            "content": "出席"
+          },
+          {
+            "id": "b926981e-a095-5525-9251-43d25c9eb0de",
+            "content": "到着"
+          },
+          {
+            "id": "83e8dba3-42ff-5bdb-ac4d-a4643494e2fc",
+            "content": "入院"
+          },
+          {
+            "id": "7b973789-1123-505d-880a-9b526d65607f",
+            "content": "説明"
+          }
+        ],
+        "correct_option_id": "7b973789-1123-505d-880a-9b526d65607f",
+        "explanation": "使い方を説明する: giải thích cách sử dụng. Các từ còn lại không đi với tân ngữ 使い方."
+      },
+      {
+        "id": "82bb7dad-425c-51b7-927f-83bbc42c251b",
+        "skill": "vocabulary",
+        "prompt": "財布を忘れたことに、駅で（　）。",
+        "options": [
+          {
+            "id": "c9f8b2e1-bd6a-5509-9e4f-a5c22e90fa3f",
+            "content": "通いました"
+          },
+          {
+            "id": "0fb63d8f-d71f-55b1-b67b-cf62a4a5443b",
+            "content": "別れました"
+          },
+          {
+            "id": "09715ffa-1bda-5ba2-a262-a063f3f7918a",
+            "content": "気づきました"
+          },
+          {
+            "id": "47064f62-3f9c-50a2-99bd-3bc6aa1a9588",
+            "content": "間に合いました"
+          }
+        ],
+        "correct_option_id": "09715ffa-1bda-5ba2-a262-a063f3f7918a",
+        "explanation": "〜ことに気づく: nhận ra việc gì. Người nói nhận ra đã quên ví khi ở ga."
+      },
+      {
+        "id": "2e32293c-63b6-54a3-9e85-c88e178d3962",
+        "skill": "vocabulary",
+        "prompt": "明日の旅行のために、荷物を（　）しています。",
+        "options": [
+          {
+            "id": "44b5cccf-0ec8-5392-abba-cb02eb02e933",
+            "content": "連絡"
+          },
+          {
+            "id": "62b8375f-6348-5b51-91b1-82c0cb45b604",
+            "content": "準備"
+          },
+          {
+            "id": "49982b59-8213-5cf1-9273-ccbc47be2e5d",
+            "content": "予約"
+          },
+          {
+            "id": "0f64f709-9a45-543c-b8c6-109a20fe5bee",
+            "content": "約束"
+          }
+        ],
+        "correct_option_id": "62b8375f-6348-5b51-91b1-82c0cb45b604",
+        "explanation": "荷物を準備する: chuẩn bị hành lý. 予約: đặt trước; 約束: hứa/hẹn; 連絡: liên lạc."
+      },
+      {
+        "id": "b2359775-4cf5-5bbb-b208-1388d1120fe2",
+        "skill": "vocabulary",
+        "prompt": "この店は駅から近くて、とても（　）です。",
+        "options": [
+          {
+            "id": "86d1d2a1-bd9d-5133-9470-656c8ffed110",
+            "content": "便利"
+          },
+          {
+            "id": "33ab0ad1-6d7e-5954-8c20-43d453404d2c",
+            "content": "複雑"
+          },
+          {
+            "id": "c19e54f4-9d3f-584f-81ea-246c370cd321",
+            "content": "危険"
+          },
+          {
+            "id": "03b04d1b-d383-59dc-97ec-a9cc3d2b710f",
+            "content": "残念"
+          }
+        ],
+        "correct_option_id": "86d1d2a1-bd9d-5133-9470-656c8ffed110",
+        "explanation": "便利: tiện lợi. Vị trí gần ga là lý do cửa hàng thuận tiện."
+      },
+      {
+        "id": "5b550a0b-e351-5dc8-90a7-8871bdfa1419",
+        "skill": "kanji",
+        "prompt": "「必要」の読み方はどれですか。",
+        "options": [
+          {
+            "id": "042d68d0-ffbe-5bbe-9cd7-f87ae956c9bb",
+            "content": "ひちよう"
+          },
+          {
+            "id": "9a015d1c-3110-551c-9391-3e105f48dd9a",
+            "content": "ひつよ"
+          },
+          {
+            "id": "fb072bd1-721a-5dbe-a06d-b7bf8048600b",
+            "content": "ひちよ"
+          },
+          {
+            "id": "834c3636-e4aa-526b-a1ea-9e0b680cdc26",
+            "content": "ひつよう"
+          }
+        ],
+        "correct_option_id": "834c3636-e4aa-526b-a1ea-9e0b680cdc26",
+        "explanation": "必要 đọc là ひつよう, nghĩa là cần thiết."
+      },
+      {
+        "id": "010a3f47-537a-551a-b63b-71f3aa836deb",
+        "skill": "kanji",
+        "prompt": "「経験」の読み方はどれですか。",
+        "options": [
+          {
+            "id": "10376afb-d586-52a1-b673-0b7cf6171c08",
+            "content": "けいげん"
+          },
+          {
+            "id": "f638f0e1-9b9e-5fc9-b3d5-b701c4e71400",
+            "content": "けんけい"
+          },
+          {
+            "id": "e3b9e26d-78c0-5dbf-8e68-9ef24062798a",
+            "content": "けいけん"
+          },
+          {
+            "id": "58badf9a-d3e7-5023-9849-9c668ad974c0",
+            "content": "けけん"
+          }
+        ],
+        "correct_option_id": "e3b9e26d-78c0-5dbf-8e68-9ef24062798a",
+        "explanation": "経験 đọc là けいけん, nghĩa là kinh nghiệm/trải nghiệm."
+      },
+      {
+        "id": "1b564075-d507-5d0e-9ec1-d080ca203068",
+        "skill": "kanji",
+        "prompt": "「連絡」の読み方はどれですか。",
+        "options": [
+          {
+            "id": "624477ef-8b45-56d1-9ae3-5c4fc20762f8",
+            "content": "れいらく"
+          },
+          {
+            "id": "f8a070fb-022b-5898-94e5-71b04b2fb39c",
+            "content": "れんらく"
+          },
+          {
+            "id": "490e1ee8-3e50-53b8-96d4-a88f073a3ca1",
+            "content": "れんりゃく"
+          },
+          {
+            "id": "41ed2acb-35b4-513c-bca7-4055a8ca2876",
+            "content": "ねんらく"
+          }
+        ],
+        "correct_option_id": "f8a070fb-022b-5898-94e5-71b04b2fb39c",
+        "explanation": "連絡 đọc là れんらく, nghĩa là liên lạc."
+      },
+      {
+        "id": "5bcc24b4-3029-53eb-a965-17c7e50044be",
+        "skill": "kanji",
+        "prompt": "「予定」の読み方はどれですか。",
+        "options": [
+          {
+            "id": "5edca7c3-2b3f-5d7c-bd68-32ed219f099f",
+            "content": "よてい"
+          },
+          {
+            "id": "12f3e728-c13a-537a-9924-331aba13833e",
+            "content": "ようてい"
+          },
+          {
+            "id": "67ee12bd-024a-5279-ba19-c9e5e5b2e9a9",
+            "content": "よでい"
+          },
+          {
+            "id": "8a3b2012-6a95-5acb-9cb5-f30e03a14aa8",
+            "content": "よってい"
+          }
+        ],
+        "correct_option_id": "5edca7c3-2b3f-5d7c-bd68-32ed219f099f",
+        "explanation": "予定 đọc là よてい, nghĩa là dự định/lịch dự kiến."
+      },
+      {
+        "id": "a9dcdb71-88f2-549f-8c07-9802bcb2d752",
+        "skill": "kanji",
+        "prompt": "「説明」の読み方はどれですか。",
+        "options": [
+          {
+            "id": "4f873990-75fe-594f-a990-fbd8e58f5eab",
+            "content": "せっめい"
+          },
+          {
+            "id": "0ae12f3c-6a15-5c96-8656-653963c6aa8b",
+            "content": "せつみょう"
+          },
+          {
+            "id": "8918e218-b18c-5c53-b039-71205dd2f0d6",
+            "content": "せちめい"
+          },
+          {
+            "id": "482700b8-d157-5344-a80b-3392aa76f1f3",
+            "content": "せつめい"
+          }
+        ],
+        "correct_option_id": "482700b8-d157-5344-a80b-3392aa76f1f3",
+        "explanation": "説明 đọc là せつめい, nghĩa là giải thích."
+      }
+    ]
+  },
+  {
+    "id": "4e2c7cda-ad7c-5d74-a3d3-e5fced9cc33b",
+    "title": "N3 — Đọc hiểu ngắn",
+    "questions": [
+      {
+        "id": "fb68e2ac-6267-590e-bdc2-6ebb0ea162fa",
+        "skill": "reading",
+        "prompt": "図書館のお知らせ：来週の月曜日は、館内の掃除のため休館します。火曜日から通常どおり開館します。\n来週、図書館が休みになる理由は何ですか。",
+        "options": [
+          {
+            "id": "d44a02bc-c896-581f-bfb0-083267d3e8f2",
+            "content": "掃除をするから"
+          },
+          {
+            "id": "8115540a-7520-591d-b90a-4c4fbb95ed94",
+            "content": "本を買うから"
+          },
+          {
+            "id": "3c425a4b-59de-58ac-994d-77dffbb87e0a",
+            "content": "職員が旅行するから"
+          },
+          {
+            "id": "e2889eec-a52c-59f8-9ca4-9ab90a7b3c33",
+            "content": "新しい建物に引っ越すから"
+          }
+        ],
+        "correct_option_id": "d44a02bc-c896-581f-bfb0-083267d3e8f2",
+        "explanation": "Thông báo ghi rõ 館内の掃除のため休館: đóng cửa để dọn dẹp bên trong thư viện."
+      },
+      {
+        "id": "3900d403-d70f-56ae-8293-2555d721aebe",
+        "skill": "reading",
+        "prompt": "佐藤さんへ。明日の会議は十時からの予定でしたが、十一時に変更になりました。場所は前と同じ二階の会議室です。\n何が変わりましたか。",
+        "options": [
+          {
+            "id": "abc0ec41-b91e-5691-9cc6-45894daed11c",
+            "content": "会議をする日"
+          },
+          {
+            "id": "ad6aa5d8-4043-595a-ba44-df9da81cbcb2",
+            "content": "会議室の階"
+          },
+          {
+            "id": "be494604-38f6-5eca-ad14-0d078a5bbb48",
+            "content": "会議に出る人"
+          },
+          {
+            "id": "6e3873f0-9239-5fc2-a0d0-2d9da81b506a",
+            "content": "会議が始まる時間"
+          }
+        ],
+        "correct_option_id": "6e3873f0-9239-5fc2-a0d0-2d9da81b506a",
+        "explanation": "Thời gian đổi từ 10 giờ sang 11 giờ; địa điểm vẫn ở phòng họp tầng hai."
+      },
+      {
+        "id": "22670b06-02fd-5218-a705-c6b984bd8bf9",
+        "skill": "reading",
+        "prompt": "この店では、千円以上買うと配達が無料になります。千円未満の場合は、配達に三百円かかります。\n八百円の商品を配達してもらう場合、全部でいくら払いますか。",
+        "options": [
+          {
+            "id": "8f0474e8-54bc-5dae-8b03-00c53d343576",
+            "content": "千円"
+          },
+          {
+            "id": "630731d1-c94b-5fb6-9249-ca9eab3b423d",
+            "content": "千三百円"
+          },
+          {
+            "id": "91f4d5c0-af85-550d-a0d9-445f3064895e",
+            "content": "千百円"
+          },
+          {
+            "id": "9349b22d-d34f-5eab-8629-627addd71e66",
+            "content": "八百円"
+          }
+        ],
+        "correct_option_id": "91f4d5c0-af85-550d-a0d9-445f3064895e",
+        "explanation": "Đơn 800 yên dưới mức miễn phí 1.000 yên, cộng 300 yên giao hàng thành 1.100 yên."
+      },
+      {
+        "id": "76429818-959b-5c67-88f0-8321ec9e9bc2",
+        "skill": "reading",
+        "prompt": "山田さん、借りていた本を明日返そうと思っていましたが、まだ読み終わっていません。金曜日まで借りてもいいですか。\nこの人は何をお願いしていますか。",
+        "options": [
+          {
+            "id": "f9450403-e3cd-5da1-bd0c-8cac6e109ab4",
+            "content": "明日会いに来てもらうこと"
+          },
+          {
+            "id": "021584f7-63d2-5b08-845f-abd180628073",
+            "content": "本を返す日を遅くすること"
+          },
+          {
+            "id": "6914c3a9-bf7f-5319-805b-bf90e2fce92e",
+            "content": "新しい本を買ってもらうこと"
+          },
+          {
+            "id": "7a9b7bb8-6330-5267-bbbf-765bc18158fc",
+            "content": "本の内容を教えてもらうこと"
+          }
+        ],
+        "correct_option_id": "021584f7-63d2-5b08-845f-abd180628073",
+        "explanation": "Người viết chưa đọc xong và hỏi có thể giữ sách tới thứ Sáu không: xin gia hạn ngày trả."
+      },
+      {
+        "id": "974b33ec-a93c-526f-a15b-e51e3ce733fe",
+        "skill": "reading",
+        "prompt": "美術館では写真を撮ってもかまいません。ただし、フラッシュは使わないでください。\n美術館でしてもいいことはどれですか。",
+        "options": [
+          {
+            "id": "dded56ae-fbf2-5bd9-9898-839147df0f98",
+            "content": "フラッシュを使わずに写真を撮る"
+          },
+          {
+            "id": "aef252b5-3f20-5115-8529-f168616bfaac",
+            "content": "フラッシュを使って写真を撮る"
+          },
+          {
+            "id": "e72a558d-b2d0-5188-80e2-0b399d2fe39a",
+            "content": "絵に触る"
+          },
+          {
+            "id": "1ba2f001-7fa1-5e8f-8660-78aa271596d2",
+            "content": "展示室で食事をする"
+          }
+        ],
+        "correct_option_id": "dded56ae-fbf2-5bd9-9898-839147df0f98",
+        "explanation": "Thông báo cho phép chụp ảnh nhưng không dùng flash. Không có thông tin cho phép chạm tranh hay ăn uống."
+      },
+      {
+        "id": "cb774e5e-6e7d-5a70-a49b-030cd80a14f9",
+        "skill": "reading",
+        "prompt": "私は以前、車で会社に通っていました。でも、運動不足が気になったので、先月から自転車で通うようにしました。\nこの人はどうして自転車で通うようにしましたか。",
+        "options": [
+          {
+            "id": "89c528b7-dd3b-5358-9df7-b403498490c0",
+            "content": "車が壊れたから"
+          },
+          {
+            "id": "0826a5aa-fc41-531e-8983-05db3f6cc3eb",
+            "content": "会社が遠くなったから"
+          },
+          {
+            "id": "54a82df6-146e-5678-a21e-038f5c1209e6",
+            "content": "電車がなくなったから"
+          },
+          {
+            "id": "9565af5c-fbfb-5143-b4aa-fce52dd7de1f",
+            "content": "もっと体を動かしたいから"
+          }
+        ],
+        "correct_option_id": "9565af5c-fbfb-5143-b4aa-fce52dd7de1f",
+        "explanation": "運動不足が気になった: lo thiếu vận động, nên chuyển từ ô tô sang xe đạp."
+      },
+      {
+        "id": "96f80e2f-e3ba-5c38-bd64-cced02c79a27",
+        "skill": "reading",
+        "prompt": "料理教室は毎週土曜日にあります。材料はこちらで用意しますので、参加者はエプロンだけ持ってきてください。\n参加者が持ってくるものは何ですか。",
+        "options": [
+          {
+            "id": "2a0e39f6-d29d-5cae-be38-e56d78d61b67",
+            "content": "肉"
+          },
+          {
+            "id": "9403765e-8442-5e92-8f75-e3d9d02a55f2",
+            "content": "皿"
+          },
+          {
+            "id": "7e5127d7-161d-55f7-9f74-b83b652f9b2a",
+            "content": "エプロン"
+          },
+          {
+            "id": "5de956fd-40fd-5557-8268-472c876706ac",
+            "content": "野菜"
+          }
+        ],
+        "correct_option_id": "7e5127d7-161d-55f7-9f74-b83b652f9b2a",
+        "explanation": "Ban tổ chức chuẩn bị nguyên liệu; người tham gia chỉ cần mang tạp dề (エプロン)."
+      },
+      {
+        "id": "80608a30-9be2-57a9-9b3a-1e2096f67657",
+        "skill": "reading",
+        "prompt": "雨が降った場合、運動会は日曜日に延期します。日曜日も雨なら、体育館で行います。\n日曜日も雨が降ったら、どうしますか。",
+        "options": [
+          {
+            "id": "042689d6-8374-5fe8-811d-09312927d46d",
+            "content": "外で運動会をする"
+          },
+          {
+            "id": "eec6c085-01cb-5ab6-b614-d436aeced57a",
+            "content": "体育館で運動会をする"
+          },
+          {
+            "id": "fdd28a8d-72ea-5e9d-9b2b-d6725b1cd264",
+            "content": "運動会を中止する"
+          },
+          {
+            "id": "e6de208c-b205-5cb0-98e4-3c21fcb3b736",
+            "content": "月曜日に延期する"
+          }
+        ],
+        "correct_option_id": "eec6c085-01cb-5ab6-b614-d436aeced57a",
+        "explanation": "Câu 日曜日も雨なら、体育館で行います nói nếu Chủ nhật vẫn mưa thì tổ chức trong nhà thể thao."
+      },
+      {
+        "id": "77431af8-f2e7-580f-a00e-76f9d32a3a13",
+        "skill": "reading",
+        "prompt": "駅前のパン屋は朝七時に開きます。人気のパンは午前中に売り切れることが多いので、私はいつも八時ごろ行きます。\nこの人が八時ごろパン屋へ行くのはなぜですか。",
+        "options": [
+          {
+            "id": "1409f7d3-c3ab-5027-86c5-36b82d35de2a",
+            "content": "人気のパンを買いたいから"
+          },
+          {
+            "id": "e7a4b1d2-3742-5e49-98cc-f0df877cbb72",
+            "content": "店が八時に開くから"
+          },
+          {
+            "id": "834f1502-8656-5236-871c-df7f3fa51a0e",
+            "content": "午後は店が休みだから"
+          },
+          {
+            "id": "374731e1-8ed8-5386-8423-bac8e492b4d8",
+            "content": "八時だけ安くなるから"
+          }
+        ],
+        "correct_option_id": "1409f7d3-c3ab-5027-86c5-36b82d35de2a",
+        "explanation": "Bánh được ưa chuộng thường hết trong buổi sáng, nên người viết đi sớm để mua được."
+      },
+      {
+        "id": "5a5d993d-0277-513b-a5ae-405fce8559ec",
+        "skill": "reading",
+        "prompt": "申込書は金曜日までにメールで送ってください。電話での申し込みは受け付けていません。\n正しい申し込み方はどれですか。",
+        "options": [
+          {
+            "id": "90034111-d1d6-5cc1-859d-c0070cf22a3c",
+            "content": "土曜日にメールで送る"
+          },
+          {
+            "id": "a2a960cf-206f-5ef0-8987-4e48076f7883",
+            "content": "金曜日までに電話する"
+          },
+          {
+            "id": "284112c3-ff9c-5fb5-a264-177286644158",
+            "content": "月曜日に電話する"
+          },
+          {
+            "id": "e0e73e26-83a1-5d3c-a200-5f136112e5c9",
+            "content": "金曜日までにメールで送る"
+          }
+        ],
+        "correct_option_id": "e0e73e26-83a1-5d3c-a200-5f136112e5c9",
+        "explanation": "Yêu cầu gửi đơn bằng email chậm nhất thứ Sáu; không nhận đăng ký qua điện thoại."
+      }
+    ]
+  }
+]

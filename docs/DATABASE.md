@@ -1,0 +1,76 @@
+# Database
+
+Rà soát cập nhật 04/11/2026. Baseline SQL: `db/migrations/0001_initial.sql`, `0002_practice_sets_read_policy.sql`.
+
+## Baseline SQL 0001/0002 (bổ sung 0003 ở cuối tài liệu)
+
+| Bảng | Quan hệ/ràng buộc chính |
+| --- | --- |
+| profiles | PK id → auth.users, CASCADE; tên trim 1–100; target_level N5…N1 |
+| practice_sets | UUID PK; title trim 1–200; level N5…N1; status draft/published/archived |
+| questions | UUID PK; prompt không rỗng; level; skill grammar/vocabulary/kanji/reading; status; source_note |
+| question_options | FK question CASCADE; content không rỗng; position 1–4; UNIQUE(question_id,position), UNIQUE(question_id,id) |
+| answer_keys | PK/FK question CASCADE; explanation không rỗng; FK(question_id,correct_option_id) → option đúng câu, NO ACTION |
+| practice_set_questions | PK(set,question); hai FK RESTRICT; position >0 và UNIQUE(set,position) |
+| attempts | FK profile CASCADE, set RESTRICT; UNIQUE(id,set); trạng thái in_progress/submitted; CHECK điểm/null/thời gian nhất quán |
+| attempt_answers | PK(attempt,question); FK ghép tới attempt/set CASCADE, set/question RESTRICT, question/option RESTRICT; is_correct=true cần lựa chọn |
+
+Attempt đang làm: submitted_at/correct_count/total_count đều NULL. Đã nộp: có thời điểm >= started_at, total_count >0, correct_count từ 0 tới total_count. CHECK không tự tính điểm và không ngăn sửa lượt đã nộp. selected_option_id NULL được phép.
+
+Index bổ sung: `idx_attempts_user_started` (user_id,started_at DESC), `idx_attempts_practice_set` (practice_set_id), `idx_set_questions_question` (question_id), `idx_attempt_answers_set_question` (practice_set_id,question_id), `idx_attempt_answers_selected_option` (question_id,selected_option_id), `idx_answer_keys_selected_option` (question_id,correct_option_id). PK/UNIQUE còn tự tạo index tương ứng.
+
+## GRANT/RLS baseline 0001/0002
+
+0001 bật RLS cả 8 bảng, REVOKE ALL khỏi PUBLIC/anon/authenticated. 0002 cấp USAGE schema public, SELECT practice_sets cho anon/authenticated; policy `practice_sets_read_published` chỉ cho status='published'.
+
+| Vai trò | Đọc | Ghi |
+| --- | --- | --- |
+| anon/authenticated | Metadata practice_sets published, mọi level theo RLS; app lọc N3 | Không có quyền ghi từ SQL hiện tại |
+| anon/authenticated trên 7 bảng còn lại | Không có GRANT/policy cho phép ở baseline | Không có GRANT/policy cho phép ở baseline |
+| Quản trị qua DataGrip | Theo quyền kết nối thực tế, chưa kiểm tra phiên này | Apply thủ công theo bàn giao |
+
+Ở baseline 0001/0002 chưa có trigger tạo profile, owner policies, quyền đọc câu/options, RPC chấm, khóa nộp, snapshot/version. Không mở answer_keys trước nộp. Position 1–4 chỉ đảm bảo tối đa 4 lựa chọn, không đảm bảo đủ 4. Chưa kiểm tra điều kiện xuất bản (đủ câu/option/answer/explanation).
+
+## Seed và bằng chứng apply
+
+`db/seeds/0001_practice_sets_demo.sql`: UUID 11111111-1111-4111-8111-111111111111 published, UUID 22222222-2222-4222-8222-222222222222 draft, cả hai N3. ON CONFLICT(id) DO NOTHING không cập nhật bản ghi đã tồn tại. Seed không tạo câu hỏi.
+
+- **Theo bàn giao:** 0001, 0002 và seed đã apply trên Supabase qua DataGrip; RLS true cả 8; thử SET LOCAL ROLE anon trả một bộ.
+- **Quan sát trực tiếp 02/11:** endpoint production trả 200 và một bộ published demo. Điều này xác minh runtime đọc được metadata; không chứng minh toàn bộ schema/policy hoặc dữ liệu draft thực sự tồn tại.
+- **Chưa kiểm chứng trực tiếp:** catalog DB, migration history, số câu thực tế, cấu hình backup/restore. Không kết nối SQL/CLI vào DB trong phiên. Không apply migration nào.
+
+## Quy trình hiện tại
+
+1. Đọc SQL, xác định đúng DB/project và vai trò; kiểm tra trạng thái trước khi chạy. Không chạy lại file cũ chỉ vì chưa có migration history.
+2. Tạo file migration số kế tiếp; review tác động và dự kiến rollback. Ưu tiên DB tách biệt cho kiểm thử, xác minh backup trước thay đổi có rủi ro.
+3. Người vận hành apply qua DataGrip theo quyền đã cấp; các file hiện tại có BEGIN/COMMIT. Ghi tên file, DB đích, thời gian và kết quả vào CHANGELOG/STATUS.
+4. Kiểm tra catalog, GRANT và RLS dưới anon/authenticated; không chỉ kiểm bằng tài khoản admin. Khi có owner policy, kiểm thử hai user riêng.
+
+Chưa có migration runner/CI hoặc bằng chứng migration history Supabase CLI. Preview và production có thể chung DB, nên migration ảnh hưởng cả hai. Backup/restore chưa có bằng chứng setup hay diễn tập; không mặc định đã an toàn.
+
+## Bổ sung 02/11/2026 — migration 0003 (chỉ apply local test)
+
+`0003_auth_practice.sql` không thêm bảng; vẫn 8 bảng. Thêm `attempts.content_snapshot` (đề + key + giải thích) và `answers_snapshot` (lựa chọn lúc nộp), hai cột JSONB **không cấp SELECT cho web**. Lượt cũ không có snapshot không được mở/chấm bằng RPC mới. `attempt_answers` giữ nguyên cho dữ liệu cũ, luồng MVP mới lưu lựa chọn trong snapshot để không phụ thuộc FK nội dung hiện tại; đây là quyết định thiết kế có chủ ý.
+
+- Trigger `on_auth_user_created` tạo profile, tên rỗng fallback “Người học”, trim/cắt 100 ký tự; backfill user cũ chưa có profile. User không có quyền sửa profile ở bản đầu.
+- `profiles_read_own` + SELECT; `attempts_read_own` + SELECT **chỉ 8 cột metadata**, không SELECT toàn bảng. Không cấp quyền ghi trực tiếp attempts/attempt_answers.
+- `uq_open_attempt` unique partial (user_id,practice_set_id) WHERE in_progress. Preflight phải kiểm tra lượt trùng trước apply; xem SETUP.
+- `list_practice_sets`: anon/authenticated chỉ nhận metadata published N3, số câu và ready. Ready yêu cầu 1–100 câu, mọi câu published, đúng 4 options, có key/giải thích. Không tự sửa flag published; demo vẫn published nhưng ready=false và start bị từ chối.
+- `start_attempt`: kiểm auth.uid, advisory transaction lock theo user/set, tái sử dụng lượt đang làm, chụp nội dung nhất quán bằng một SELECT.
+- `get_attempt`: chỉ chủ sở hữu; loại key/explanation khi chưa nộp, trả snapshot đầy đủ sau nộp.
+- `submit_attempt`: khóa row FOR UPDATE, kiểm chủ sở hữu, validate câu/option từ snapshot, bỏ trống tính sai, tự tính điểm. Cập nhật trạng thái/điểm/lựa chọn trong cùng transaction. Đã nộp thì trả kết quả cũ; web không có quyền update ngoài RPC.
+- Các RPC có SECURITY DEFINER + search_path rỗng, tên bảng/schema đầy đủ. Hàm nội bộ practice_content/content_ready và trigger function bị REVOKE khỏi PUBLIC/anon/authenticated. Không cấp quyền đọc trực tiếp questions/options/answer_keys; đọc câu qua RPC sở hữu lượt để không rò đáp án.
+
+`0002_n3_starter.sql` seed 3 bộ x 10 câu từ `content/n3-starter.json`, sinh bằng `npm run seed:generate`. ID ổn định, không ghi đè dữ liệu đã tồn tại. Sửa JSON rồi generate chỉ đổi file SQL, không tự cập nhật bản ghi cloud đã seed; cần migration nội dung riêng.
+
+Đã apply 0001/0002/0003 và hai seed trên PGlite tạm để test. **Chưa apply 0003/seed N3 lên Supabase cloud.** PGlite test quyền hai user; chưa kiểm race với nhiều kết nối PostgreSQL thật hoặc PostgREST cloud. Backup/restore vẫn chưa xác minh.
+
+## Rà soát 04/11/2026
+
+Chỉ định dạng ngoài literal/comment/dollar body của 0001/0002/0003 và seed demo. Mọi token/case và 7 body giữ nguyên; seed N3 sinh tự động giữ nguyên byte. Token scan trước/sau bằng nhau; PostgreSQL PGlite test 10/10 ngoài sandbox. Không apply SQL cloud. Bằng chứng chi tiết ở REPOSITORY_REVIEW.
+
+Không thấy runner/checksum ledger trong repo. Việc format đổi hash byte của migration; không dùng thay đổi này làm lý do apply lại trên Supabase. Ledger ngoài repo chưa xác minh, nếu có cần đối chiếu trước thao tác.
+
+Quyền sau 0003: anon gọi list RPC và đọc metadata published; authenticated thêm SELECT profile own, SELECT các cột metadata attempts own, EXECUTE start/get/submit theo owner. Không quyền ghi trực tiếp tám bảng; không quyền SELECT snapshot/answer_keys/questions/options từ web. Definer RPC đọc nội dung bằng quyền hàm, phải có filter/owner check riêng; RLS không thay thế các kiểm tra này.
+
+Phát hiện chưa sửa: get_attempt aggregate câu chưa chỉ rõ ORDER BY; start_attempt có thể trả lượt legacy in_progress không snapshot rồi get_attempt từ chối. Chưa có dữ liệu cloud để xác minh các tình huống đó. Xem REPOSITORY_REVIEW và review nghiệp vụ ở lượt riêng.
