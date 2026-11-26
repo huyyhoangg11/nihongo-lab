@@ -47,7 +47,7 @@ npm run build
 npm start
 ```
 
-Build dùng Google Fonts, cần kết nối mạng. `npm start` không deploy lên Vercel.
+Layout hiện dùng font hệ thống, build không còn tải Google Fonts. `npm start` không deploy lên Vercel.
 
 | Biến | Tác dụng | Nơi cấu hình |
 | --- | --- | --- |

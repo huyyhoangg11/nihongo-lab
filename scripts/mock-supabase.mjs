@@ -34,6 +34,9 @@ async function handle(req,res){
     if(mode==='slow')await new Promise(r=>setTimeout(r,1500));
     result=(await db.query('SELECT * FROM public.list_practice_sets()')).rows;
    }else{
+    if(name==='submit_attempt' && mode==='submit-error')return send(503,{message:'fixture offline'});
+    if(name==='get_attempt' && mode==='attempt-error')return send(503,{message:'fixture offline'});
+    if(name==='get_attempt' && mode==='attempt-slow')await new Promise(r=>setTimeout(r,1500));
     const allowed={start_attempt:['p_set'],get_attempt:['p_attempt'],submit_attempt:['p_attempt','p_answers']};
     if(!allowed[name])return send(404,{});
     const args=allowed[name].map(k=>k==='p_answers'?JSON.stringify(body[k]):body[k]);

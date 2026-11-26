@@ -1,6 +1,6 @@
 # Kiến trúc
 
-Cập nhật 04/11/2026 (Asia/Bangkok); đối chiếu source, không đổi kiến trúc trong lượt review.
+Cập nhật 21/11/2026 (Asia/Bangkok): bổ sung khung UI bước 1; kiến trúc dữ liệu/auth/chấm bài giữ nguyên. Các bằng chứng cloud bên dưới vẫn là lịch sử, chưa kiểm lại trong lượt UI.
 
 ## Stack đã kiểm chứng
 
@@ -47,7 +47,7 @@ flowchart LR
 
 Chỉ hai tên env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Local `.env.local` (gitignore); mẫu `.env.example`; Vercel có cấu hình riêng cho Production/Preview. Không ghi giá trị vào tài liệu. Public key dùng cùng RLS, không phải service role.
 
-Vercel nối GitHub, main là production theo bàn giao. Branch/Preview không tự tạo database riêng. Không có bằng chứng CI migration/backup/restore. Font Geist đang tải từ Google khi build, nên build cần mạng.
+Vercel nối GitHub, main là production theo bàn giao. Branch/Preview không tự tạo database riêng. Không có bằng chứng CI migration/backup/restore. Từ bước UI 1, layout dùng font hệ thống Latin/Việt và Nhật; đã bỏ next/font/google, build không còn cần tải Geist từ Google.
 
 Tham khảo: [Next Cache Components](https://nextjs.org/docs/app/getting-started/caching), tài liệu connection đi kèm Next 16.4.3 tại `node_modules/next/dist/docs/01-app/03-api-reference/04-functions/connection.md`.
 
@@ -56,7 +56,7 @@ Tham khảo: [Next Cache Components](https://nextjs.org/docs/app/getting-started
 - `src/lib/supabase/server.ts`, `src/proxy.ts`: cookie session; `src/lib/practice/user.ts`: xác minh user.
 - `src/app/login`, `src/app/auth/confirm`: đăng nhập/đăng ký/đăng xuất/xác nhận email.
 - `src/app/attempts`, `src/app/history`: thao tác làm bài và đọc lịch sử.
-- `src/components`: Shell điều hướng, form bắt đầu; `src/app/globals.css`: class field/button để dễ thay UI.
+- `src/components`: Shell nội dung/tiêu đề, Navigation dùng chung và form bắt đầu; `src/app/globals.css`: token và class field/button để dễ thay UI.
 - `content/n3-starter.json` → `scripts/generate-seed.mjs` → seed SQL; không import JSON đáp án vào app/browser.
 - `tests/database.test.mjs`: PostgreSQL PGlite 0.5.14 kiểm quyền/transaction/logic. `tests/ui`: Playwright 1.64.1 kiểm desktop/mobile với fixture; Auth giả lập, không thay test JWT/email thực tế.
 - `npm run demo`: fixture PGlite tạm + Next dev cổng 3100, không cloud. Chi tiết ở SETUP.md.
@@ -68,3 +68,31 @@ Tham khảo Auth: [Supabase SSR](https://supabase.com/docs/guides/auth/server-si
 Không có Graphify truy cập được trong PATH/tools/skill đã tìm. Sơ đồ là bản đồ thủ công từ source: page/API → read helper → public client → list RPC; actions → requireUser → session client → start/submit RPC; history → SELECT owner RLS. Generator chỉ ghi seed ra file; demo/test tự dựng PGlite tạm. Không có bước apply Supabase tự động trong scripts.
 
 Repo không có vercel.json hoặc workflow .github được tìm thấy. Điều này không phủ nhận cấu hình dashboard Vercel ngoài repo. Phiên bản PostgreSQL cloud, env/deploy dashboard và trạng thái server demo hiện tại chưa xác minh lượt này. Lịch sử và giới hạn bằng chứng ở PROJECT_HISTORY/REPOSITORY_REVIEW.
+
+## Khung UI — bước 1, 20/11/2026
+
+- Root layout giữ lang/metadata, thêm viewport-fit=cover, skip link, header sticky trong mờ và Navigation. Navigation là Client Component dùng usePathname, được bọc Suspense với skeleton để hỗ trợ route động khi bật Cache Components.
+- Cùng một nav có ba link Bộ bài/Lịch sử/Tài khoản: từ 768px xếp dọc trong sidebar trái 240px cố định, dưới 768px cố định dưới viewport. Nội dung desktop chừa chiều rộng sidebar cộng safe area trái. Tab hiện tại có aria-current, nền và gạch chân; trang attempts đánh dấu Bộ bài là vị trí trong luồng. Insets và khoảng chừa cuối nội dung giữ tab bar khỏi che nội dung.
+- Hiệu ứng blur của header nằm trên pseudo-element để không biến header thành containing block của nav fixed trên mobile. Shell không còn nav riêng; trang chủ chỉ bỏ header trùng và nền cũ, chưa thiết kế lại danh sách.
+- globals.css định nghĩa palette đỏ/trắng ấm, typography hệ thống, radius/shadow/easing bằng CSS variables và @theme của Tailwind v4. Các class dùng chung field/button/focus theo token, không có tailwind.config hay dependency mới. Reduced motion tắt shimmer/scale/thu nhỏ title; title thu nhỏ bằng scroll timeline khi trình duyệt hỗ trợ.
+- Playwright dùng viewport desktop 1280×900, mobile 390×844; kiểm nav, vùng chạm, scroll, skip link, reduced motion và luồng luyện tập fixture. Ảnh nằm dưới test-results/, không commit vào source. Kết quả từng lần chạy ghi ở STATUS/CHANGELOG.
+- tests/ui/fixtures.ts chỉ ẩn portal của Next Dev Tools trong browser test để badge không che tab bar; không force click, vẫn kiểm pointer hit-testing và fail khi có pageerror. Ảnh dùng CSS pixels; cấu hình Dev Tools của app giữ nguyên.
+- Tại bước 1, các bước 2–6 còn chờ; tiến độ hiện tại theo TASKS. Chưa đổi SQL, logic chấm, Auth hay dữ liệu cloud.
+
+## Điều chỉnh desktop-first — 21/11/2026
+
+Sidebar dùng chung DOM điều hướng, chuyển bố cục bằng CSS tại 768px; không tạo bản nav trùng. Skill quy định panel phải cho lời giải/xác nhận trên desktop và bottom sheet trên mobile; phần panel chưa triển khai ở lượt này. Test thêm 767/768/1440px; ảnh chụp giữ caret ban đầu để tránh thay inline style khi hydration.
+
+## Trang chủ A2 — 21/11/2026
+
+`page.tsx` dùng danh sách nhóm theo token chung, skeleton trong Suspense hiện có và trạng thái lỗi/rỗng có ngữ nghĩa; giữ `connection()`/RPC và retry GET. StartForm giữ Server Action/useActionState, bổ sung aria-busy và nút đầy chiều ngang trên mobile; từ 1024px nút nằm bên phải hàng. Không thêm dependency hoặc đổi luồng dữ liệu/auth. Bằng chứng local và giới hạn ở STATUS/CHANGELOG.
+
+## Làm bài A3 — 21/11/2026
+
+Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số câu đã chọn. Submit đầu mở native `dialog.showModal()`; xác nhận mới gọi Server Action hiện có. Dialog là panel phải từ 768px/bottom sheet mobile, giữ cùng DOM khi resize, có vòng Tab/Shift+Tab, Escape/quay lại trả focus, nền inert và khóa scroll; pending khóa lựa chọn/nút/đóng modal. Chặn native reset của form để action trả lỗi không xóa radio trước retry; không lưu nháp sau reload. CSS tôn trọng safe area/reduced motion. Fixture local thêm chế độ lỗi submit để kiểm phục hồi; không đổi SQL/auth/chấm bài. Tại thời điểm A3, trang kết quả/lời giải còn chờ A4.
+
+## Kết quả A4 — 21/11/2026
+
+- Server page chỉ render Client Component `Results` khi RPC trả trạng thái `submitted`; nhánh làm bài vẫn dùng Quiz, không truyền key/lời giải trước nộp. Điểm tổng kết lấy nguyên `correct_count/total_count`; so sánh đáp án chỉ để hiển thị trạng thái từng câu sau nộp.
+- Results giữ câu đang xem trong state, mở native dialog; CSS dùng chung hình dạng/chuyển động với xác nhận A3. Panel phải từ 768px/bottom sheet mobile giữ nội dung khi resize; header/nút đóng sticky, phần lời giải cuộn, nền inert/khóa scroll, Tab/Shift+Tab và Escape/đóng trả focus đúng nút mở.
+- Điểm có count-up 450ms; accessible name luôn là điểm cuối, reduced motion hiển thị ngay và dừng animation nếu tùy chọn đổi. Trang attempts có skeleton Suspense và retry GET cho lỗi đọc; fixture bổ sung lỗi/chậm get_attempt. Không đổi SQL, action, auth hoặc dependency; bằng chứng và giới hạn ở STATUS/CHANGELOG.

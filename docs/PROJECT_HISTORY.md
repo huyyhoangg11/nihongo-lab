@@ -130,3 +130,51 @@ SQL file phải được người vận hành apply; mũi tên generator không 
 2. Xác định DB test riêng, preflight/apply **file chưa áp dụng**, cấu hình Email/SiteURL, kiểm hai user thật, refresh và concurrent submission.
 3. Giải quyết các giới hạn đã biết: lượt legacy không snapshot; xác minh thứ tự câu ổn định trong get_attempt; soát nghiệp vụ trước phát hành. Chi tiết phát hiện ở REPOSITORY_REVIEW, chưa sửa trong lượt format.
 4. Sau review và quyền phù hợp: commit/push/Preview, test runtime rồi mới merge/deploy Production. Mốc mong muốn 05/11 và hạn 09/11 vẫn là mục tiêu, không phải bằng chứng đã hoàn thành.
+
+<a id="ui-desktop-first-2026-11-21"></a>
+
+## 20–21/11/2026 — Khung UI desktop-first (chưa commit)
+
+Chuyển chi tiết từ STATUS khi tinh gọn tài liệu ngày 21/11. Kết quả dưới đây thuộc lượt triển khai UI trước; lượt tài liệu chỉ đối chiếu source và artifact, không chạy lại kiểm thử. Không suy ra trạng thái cloud. Tiến độ hiện hành ở [TASKS](TASKS.md).
+
+Cập nhật 21/11/2026 (Asia/Bangkok). Mức bằng chứng: code và local test; cloud chưa xác minh lại.
+
+### Phiên hiện tại: A — giao diện
+
+- Khung UI có token đỏ/trắng ấm, font hệ thống, focus/reduced motion, điều hướng chung trong Suspense.
+- Từ 768px: sidebar trái 240px kiểu macOS, nội dung chừa khoảng bên trái. Dưới 768px: header và tab bar dưới có safe area.
+- Skill nihongo-lab-ui và reference đã chuyển sang desktop-first; đã bỏ mô tả cũ về Geist/focus teal.
+- Panel lời giải bên phải trên desktop, bottom sheet trên mobile mới là quy tắc thiết kế; chưa triển khai màn hình kết quả mới (A4).
+- A2–A6 còn chờ: danh sách, quiz, kết quả, lịch sử, đăng nhập/đăng ký. Chưa hoàn tất phiên A hoặc MVP production.
+- Không đổi SQL, auth, chấm điểm hay dependency. Giữ các thay đổi có sẵn, gồm docs/TASKS.md; chưa commit/deploy.
+
+### Kiểm chứng lượt 21/11
+
+| Kiểm tra | Kết quả | Giới hạn |
+| --- | --- | --- |
+| npm run lint | exit 0 | Kiểm source local |
+| npm run test:ui | 14/14 đạt khi chạy lại | PGlite/Auth fixture; không phải cloud |
+| npm run build | exit 0 khi chạy lại | Compile, TypeScript, prerender; không chứng minh production runtime |
+| Skill quick_validate | đạt | Cấu trúc/frontmatter |
+| Ảnh và responsive | Đã chụp/xem 1280, 1440, 390 và ranh giới 767/768px | Chromium giả lập; chưa thiết bị iOS thật |
+
+Ảnh: test-results/desktop-first/ (gitignored, bị thay thế khi chạy lại UI tests).
+CLI Next 16.4.3 cảnh báo bảo mật và dừng lần đầu; retry chạy được, chưa nâng dependency hoặc xác minh bản vá.
+Screenshot dùng caret: initial để tránh Playwright tự thêm style caret lên input khi chụp; lượt test cuối không thấy cảnh báo hydration đã xuất hiện ở phiên trước.
+Không chạy lại npm test database trong lượt này vì không thay SQL/nghiệp vụ. Bằng chứng SQL 10/10 ngày 04/11 là lịch sử.
+
+### Lõi và cloud
+
+- Code hiện có: danh sách N3 → auth → làm bài → chấm SQL → điểm/lời giải → 50 lượt lịch sử.
+- 3 bộ × 10 câu tự biên soạn; cần người có chuyên môn rà nội dung/độ khó.
+- Migration 0003 + seed N3 có bằng chứng local; chưa có bằng chứng apply cloud. Baseline 0001/0002 cloud chỉ theo bàn giao/kiểm tra cũ.
+- Chưa xác minh email/JWT/refresh, hai tài khoản thật, concurrency nhiều kết nối, Preview/Production mới, backup/restore.
+- Còn thiếu lưu nháp, quên mật khẩu/resend, phân trang lịch sử, công cụ soạn đề. Các phát hiện legacy snapshot/thứ tự câu vẫn chờ review riêng.
+
+### Tiếp theo
+
+Tiếp tục A2 trong lượt riêng theo yêu cầu người dùng; A4 dùng panel phải từ 768px và bottom sheet dưới 768px.
+Đọc AGENTS.md, skill, mục phiên hiện tại của TASKS và tài liệu vùng tác động; giữ thay đổi chưa commit.
+Lịch sử chi tiết: CHANGELOG.md, PROJECT_HISTORY.md và REPOSITORY_REVIEW.md; không dùng kết quả cũ thay trạng thái cloud hiện tại.
+
+Đối chiếu artifact: test-results/.last-run.json ghi passed, không có failedTests; ảnh 1440/390/767/768 còn tồn tại tại test-results/desktop-first/. Artifact gitignored có thể bị xóa khi test lại; JSON này không tự chứng minh số test hoặc lint/build. Các số liệu 14/14, lint/build exit 0 dựa trên log lượt UI và CHANGELOG. Chỉ A1 được tick; A2–A7 chưa đủ bằng chứng hoàn tất.

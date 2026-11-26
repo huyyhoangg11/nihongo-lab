@@ -1,8 +1,28 @@
-import Link from "next/link";
 import { StartForm } from "@/components/start-form";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { readPublishedN3Sets } from "@/lib/practice-sets/read";
+
+function PracticeSetsSkeleton() {
+  return (
+    <div role="status" aria-label="Đang tải bộ bài N3…">
+      <p className="mb-4 text-detail text-text-muted">Đang tải bộ bài N3…</p>
+      <div aria-hidden="true" className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface shadow-card">
+        {[0, 1, 2].map((row) => (
+          <div key={row} className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="w-full space-y-4 lg:max-w-lg">
+              <div className="skeleton h-6 w-20 rounded-full" />
+              <div className="skeleton h-7 w-3/4 rounded-control" />
+              <div className="skeleton h-5 w-full rounded-control" />
+              <div className="skeleton h-5 w-1/2 rounded-control" />
+            </div>
+            <div className="skeleton h-12 w-full shrink-0 rounded-control lg:w-60" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 async function PracticeSets() {
   await connection();
@@ -11,11 +31,12 @@ async function PracticeSets() {
     sets = await readPublishedN3Sets();
   } catch {
     return (
-      <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900">
-        <h3 className="font-semibold">Chưa tải được bộ bài</h3>
-        <p className="mt-2">Kết nối có thể đang gián đoạn. Bạn hãy thử lại sau một chút.</p>
+      <div role="alert" className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
+        <p aria-hidden="true" className="mb-4 text-heading">ⓘ</p>
+        <h3 className="text-heading font-semibold">Chưa tải được bộ bài</h3>
+        <p className="mt-2 text-text-muted">Kết nối có thể đang gián đoạn. Bạn hãy thử lại sau một chút.</p>
         <form action="/" method="get" className="mt-4">
-          <button type="submit" className="cursor-pointer rounded-lg border border-red-300 px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-4">Thử lại</button>
+          <button type="submit" className="button">Thử lại</button>
         </form>
       </div>
     );
@@ -23,21 +44,25 @@ async function PracticeSets() {
 
   if (sets.length === 0) {
     return (
-      <div role="status" className="rounded-2xl border border-dashed border-slate-300 bg-white p-8">
-        <h3 className="font-semibold">Chưa có bộ N3 được xuất bản</h3>
-        <p className="mt-2 text-slate-600">Nội dung đang được chuẩn bị. Bạn hãy quay lại sau nhé.</p>
+      <div role="status" className="rounded-card border border-border bg-surface p-6 shadow-card sm:p-8">
+        <p className="mb-4 text-detail font-semibold text-text-muted">Nội dung sắp có</p>
+        <h3 className="text-heading font-semibold">Chưa có bộ N3 được xuất bản</h3>
+        <p className="mt-2 text-text-muted">Nội dung đang được chuẩn bị. Bạn hãy quay lại sau nhé.</p>
       </div>
     );
   }
 
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul aria-label="Danh sách bộ bài N3" className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface shadow-card">
       {sets.map((set) => (
-        <li key={set.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <span className="w-fit rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800">JLPT {set.level}</span>
-          <h3 className="mt-4 break-words text-xl font-semibold">{set.title}</h3>
-          {set.description && <p className="mt-3 break-words leading-7 text-slate-600">{set.description}</p>}
-          <div className="mt-auto pt-6">{set.ready ? <><p>{set.question_count} câu · Một đáp án mỗi câu</p><StartForm id={set.id} /></> : <p className="text-sm text-slate-500">Đang chuẩn bị câu hỏi · Chưa mở làm bài</p>}</div>
+        <li key={set.id} className="flex min-w-0 flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <span className="inline-flex rounded-full bg-surface-2 px-3 py-1 text-caption font-semibold text-primary-pressed">JLPT {set.level}</span>
+            <h3 className="mt-3 break-words text-heading font-semibold">{set.title}</h3>
+            {set.description && <p className="mt-2 break-words text-detail text-text-muted">{set.description}</p>}
+            <p className="mt-3 text-detail text-text-muted">{set.ready ? `${set.question_count} câu · Một đáp án mỗi câu` : "Đang chuẩn bị câu hỏi · Chưa mở làm bài"}</p>
+          </div>
+          {set.ready && <StartForm id={set.id} />}
         </li>
       ))}
     </ul>
@@ -46,29 +71,23 @@ async function PracticeSets() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div>
       <a href="#bo-bai" className="sr-only focus:not-sr-only focus:block focus:p-4">Đến danh sách bộ bài</a>
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <span className="text-xl font-bold tracking-tight">Nihongo Lab<span className="text-teal-700">.</span></span>
-          <nav className="flex flex-wrap gap-4 text-sm underline"><Link href="/history">Lịch sử</Link><Link href="/login">Tài khoản</Link></nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
-        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Học từng chút, vững từng ngày</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Cùng luyện tiếng Nhật N3</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Ôn ngữ pháp, từ vựng và đọc hiểu qua những bộ câu hỏi ngắn.</p>
-        <aside className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 leading-7 text-amber-950">
-          Chọn bộ bài, đăng nhập và bắt đầu luyện tập. Bạn sẽ xem điểm và giải thích sau khi nộp. Bộ demo chưa có câu hỏi nên không thể bắt đầu.
+      <main className="page-shell mx-auto max-w-6xl py-8 sm:py-12">
+        <p className="text-detail font-semibold text-primary-pressed">Học từng chút, vững từng ngày</p>
+        <h1 className="page-title mt-3 max-w-3xl">Cùng luyện tiếng Nhật N3</h1>
+        <p className="mt-4 max-w-2xl text-text-muted">Ôn ngữ pháp, từ vựng và đọc hiểu qua những bộ câu hỏi ngắn.</p>
+        <aside className="mt-6 rounded-card border border-border bg-surface-2 p-5 text-detail">
+          Chọn bộ bài, đăng nhập và bắt đầu luyện tập. Bạn sẽ xem điểm và giải thích sau khi nộp.
         </aside>
-        <section id="bo-bai" aria-labelledby="sets-heading" className="mt-12 scroll-mt-6">
-          <h2 id="sets-heading" className="mb-6 text-2xl font-semibold">Bộ bài N3</h2>
-          <Suspense fallback={<div role="status" className="rounded-2xl border border-slate-200 bg-white p-8 text-slate-600">Đang tải bộ bài N3…</div>}>
+        <section id="bo-bai" aria-labelledby="sets-heading" className="mt-8 scroll-mt-28 md:scroll-mt-6">
+          <h2 id="sets-heading" className="mb-4 text-heading font-semibold">Bộ bài N3</h2>
+          <Suspense fallback={<PracticeSetsSkeleton />}>
             <PracticeSets />
           </Suspense>
         </section>
       </main>
-      <footer className="mx-auto max-w-6xl px-5 pb-8 text-sm text-slate-500 sm:px-8">Tài liệu luyện tập bổ sung cho người học tiếng Nhật.</footer>
+      <footer className="page-shell mx-auto max-w-6xl pb-8 text-detail text-text-muted">Tài liệu luyện tập bổ sung cho người học tiếng Nhật.</footer>
     </div>
   );
 }

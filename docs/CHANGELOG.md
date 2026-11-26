@@ -51,3 +51,41 @@
 - Phát hiện chưa sửa: get_attempt chưa ORDER BY rõ cho aggregate; start_attempt có thể tái dùng lượt legacy thiếu snapshot. Ghi nhận từ source, chưa xác minh dữ liệu cloud. Chưa review chuyên môn N3, cloud Auth/refresh/concurrency/backup.
 - Ảnh hưởng deploy/DB: chỉ file local; hash byte migration thay đổi nhưng không phải yêu cầu apply lại. Không commit/push/merge/deploy/rewrite Git. Không có issue Next mới cần feedback trong lượt này; không gửi báo cáo cũ lại.
 - Bước đầu phiên sau: đọc STATUS/PROJECT_HISTORY/REPOSITORY_REVIEW và git diff; review nội dung/phát hiện SQL riêng, preflight trên DB test trước migration mới; xác minh cloud rồi mới Preview/production theo quyền được cấp.
+
+- 20/11/2026 (Asia/Bangkok): Cập nhật skill `.agents/skills/nihongo-lab-ui/` theo spec đỏ–trắng/iOS, tách bảng token vào reference, bổ sung kiểm tra ảnh desktop 1280px/mobile 390px; quick_validate và kiểm liên kết/giới hạn dòng đạt; chỉ sửa tài liệu skill và append dòng này, không sửa code ứng dụng, không chạy lint/build/test UI hoặc chụp ảnh.
+
+## 21/11/2026 — Khung UI desktop-first
+- Đổi globals.css: sidebar trái từ 768px, tab bar chỉ dưới 768px; cập nhật skill/reference, STATUS và ARCHITECTURE; panel phải/bottom sheet là quy tắc cho A4, chưa triển khai.
+- Local: lint exit 0; test:ui 14/14, build exit 0 khi retry sau cảnh báo bảo mật Next CLI; quick_validate và diff check đạt. Ảnh 1280/1440/390 và 767/768px tại test-results/desktop-first/ đã xem; screenshot giữ caret ban đầu.
+- Không đổi dependency/SQL/auth/chấm điểm; không chạy lại test DB hoặc kiểm cloud/deploy. Giữ thay đổi người dùng, gồm TASKS. Các bước A2–A6 còn chờ; chưa kết luận hoàn tất MVP.
+
+## 21/11/2026 — Tinh gọn tài liệu và đối chiếu phiên A
+- TASKS là nguồn tiến độ: tick A1 (code + local test/ảnh từ lượt UI trước), giữ A2–A7 chưa xong kèm mức bằng chứng; STATUS rút gọn, chi tiết cũ chuyển PROJECT_HISTORY.
+- Chỉ đề xuất diff AGENTS ngoài BEGIN/END; chưa áp dụng. Giữ quy tắc bí mật/RLS/migration/deploy/quyền và mọi thay đổi người dùng.
+- Kiểm source bằng rg, artifact hiện có, link/diff/giới hạn dòng; không chạy lại lint/build/test hoặc sửa code ứng dụng.
+
+## 21/11/2026 — Áp dụng quy tắc đã duyệt
+- Áp dụng đúng diff AGENTS ngoài BEGIN/END; giữ nguyên block Next và quy tắc bí mật/RLS/migration/deploy/quyền. STATUS cập nhật trạng thái đã áp dụng.
+- Kiểm khớp diff đã duyệt, nội dung block, link skill và giới hạn STATUS; chỉ sửa tài liệu, không chạy app tests.
+
+## 21/11/2026 — A2 trang chủ (local)
+- Danh sách nhóm đỏ–trắng, skeleton/reduced motion, lỗi/rỗng/retry; StartForm giữ action/pending/error, thêm aria-busy và chevron. Tick A2; tiếp theo A3 khi được yêu cầu.
+- Lint/build exit 0, test 10/10, UI liên quan 12/12 và toàn bộ 18/18; đã xem ảnh trang chủ 1440/390px tại `test-results/`; kiểm 767/768/1280px, bàn phím/pending và tương phản A2 ≥4,82:1.
+- Sandbox EPERM cần quyền chạy local; build qua sau giữ cache cũ ở `/tmp` và tạo mới. Next CLI dừng nhiều lần vì cảnh báo bảo mật, retry đạt; chưa nâng dependency. Feedback chuẩn bị theo AGENTS, không tự gửi.
+- Giữ thay đổi người dùng; không thêm dependency, đổi/apply SQL, commit/deploy; chưa kiểm Preview/Production, iOS thật hoặc Auth cloud.
+
+## 21/11/2026 — A3 trang làm bài (local)
+- Hàng radio chọn đỏ–trắng, progress và dialog xác nhận: panel phải ≥768px/bottom sheet mobile; focus/Escape/pending, số câu bỏ trống, giữ lựa chọn sau lỗi nộp bằng chặn native reset. Tick A3, tiếp theo A4.
+- Lint/build exit 0; test 10/10; UI riêng A3 6/6 và toàn bộ 24/24. Đã xem ảnh quiz/confirmation 1440/390px tại `test-results/quiz-*/`; kiểm resize 767/768px, phím, lỗi/retry, nộp trắng, reduced motion; chữ/nền ≥4,82:1.
+- CSS dev từng thiếu class mới, qua sau giữ cache Turbopack cũ ở `/tmp` và tạo lại; Next CLI cảnh báo bảo mật làm dừng build/dev, retry đạt. Lint chạy riêng UI sau va chạm thư mục artifact; feedback CSS theo AGENTS, không tự gửi.
+- Không thêm dependency, đổi action/SQL, apply DB, commit/deploy; giữ thay đổi người dùng. Chưa kiểm Preview/Production/iOS thật/Auth cloud; chưa xử lý cảnh báo bảo mật Next.
+
+## 21/11/2026 — A4 trang kết quả (local)
+- Thêm Results sau trạng thái submitted: điểm server/count-up có reduced motion, trạng thái chữ + icon, panel phải/bottom sheet lời giải với focus/Escape/header đóng sticky. Trang attempts có skeleton và lỗi/retry; tick A4, tiếp theo A5.
+- Lint/build exit 0; test 10/10; UI liên quan 14/14, toàn bộ 30/30. Đã xem ảnh results/explanation 1440/390px tại `test-results/results-*/`; kiểm 767/768px, viewport thấp, phím, điểm hỗn hợp/trắng/tối đa, lịch sử/reload, loading/lỗi/retry, HTML không lộ key/lời giải trước nộp.
+- Giữ cache dev cũ ở `/tmp`, tạo cache mới theo workaround A3; sửa selector test lỗi trùng route announcer. Next CLI vẫn dừng do cảnh báo bảo mật; retry build/UI đạt, chưa nâng dependency. Không mở lại feedback trùng đã có ở A2/A3.
+- Giữ thay đổi người dùng; không đổi action/SQL/auth, thêm dependency, apply DB, commit/deploy. Chưa kiểm Preview/Production/iOS thật/Auth cloud; bằng chứng chỉ local bằng fixture.
+
+## 26/11/2026 — A5 lịch sử (local)
+- Thiết kế lại trang lịch sử với tổng quan, grouped list, nhãn trạng thái, skeleton, lỗi/tải lại và empty state; thêm `tests/ui/history.spec.ts`. Nâng Next.js 16.4.3 → 16.4.6 do cảnh báo bảo mật CLI.
+- Lint/build đạt, npm test 10/10, test:ui 32/32; đã xem ảnh 1440/390px tại `test-results/history-a5-{1440,390}.png`; kiểm resize 767/768/1280/1440px. Tick A5, tiếp theo A6. Chưa kiểm Preview/Production/iOS thật.
