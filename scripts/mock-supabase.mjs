@@ -1,13 +1,7 @@
 // Chỉ dùng test local: Auth giả lập, SQL thật chạy PGlite. Không dùng để deploy.
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-const db=new PGlite();
-await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth;
-CREATE TABLE auth.users(id uuid PRIMARY KEY,raw_user_meta_data jsonb);
-CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
-GRANT USAGE ON SCHEMA auth TO anon,authenticated; GRANT EXECUTE ON FUNCTION auth.uid() TO anon,authenticated;`);
-for(const p of ['db/migrations/0001_initial.sql','db/migrations/0002_practice_sets_read_policy.sql','db/migrations/0003_auth_practice.sql','db/seeds/0001_practice_sets_demo.sql','db/seeds/0002_n3_starter.sql']) await db.exec(readFileSync(p,'utf8'));
+import { createDb } from './lib/pglite.mjs';
+const db=await createDb();
 const uid='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 await db.query('INSERT INTO auth.users VALUES($1,$2)',[uid,JSON.stringify({display_name:'Người test'})]);
 const user={id:uid,aud:'authenticated',role:'authenticated',email:'test@example.com',email_confirmed_at:new Date().toISOString(),app_metadata:{provider:'email'},user_metadata:{display_name:'Người test'},created_at:new Date().toISOString()};

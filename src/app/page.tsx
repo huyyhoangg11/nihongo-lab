@@ -1,7 +1,7 @@
 import { StartForm } from "@/components/start-form";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { readPublishedN3Sets } from "@/lib/practice-sets/read";
+import { readPublishedN3Sets } from "@/lib/practice/sets";
 
 function PracticeSetsSkeleton() {
   return (

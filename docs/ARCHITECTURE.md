@@ -37,7 +37,8 @@ flowchart LR
 | src/app/page.tsx | Danh sách N3, loading/error/empty |
 | src/app/layout.tsx, globals.css | Ngôn ngữ, metadata, font, CSS |
 | src/app/api/practice-sets/route.ts | API đọc metadata N3 |
-| src/lib/practice-sets/read.ts | Truy vấn dùng chung cho page/API |
+| src/lib/practice/sets.ts | Truy vấn dùng chung cho page/API |
+| scripts/lib/pglite.mjs | Khởi tạo PGlite + chạy mọi migration/seed theo tên file (dùng cho test và demo) |
 | src/lib/supabase/public.ts | Client anonymous, không lưu session |
 | db/migrations | SQL cấu trúc/quyền, apply thủ công |
 | db/seeds | Seed demo viết tay và seed N3 sinh từ JSON |
