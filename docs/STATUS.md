@@ -1,12 +1,12 @@
 # Trạng thái Nihongo Lab
 
-Cập nhật 26/11/2026 (Asia/Bangkok). Lượt A5: code + local test/ảnh bằng fixture.
+Cập nhật 14/12/2026 (Asia/Bangkok). Phiên A hoàn tất: code + local test/ảnh bằng fixture.
 
 ## Điểm bắt đầu
 
 - [TASKS.md](TASKS.md) là nguồn sự thật cho tiến độ, tiêu chí xong và phiên hiện tại (**A**).
-- A1–A4 được tick với bằng chứng code + local test/ảnh ngày 21/11; A5 đã hoàn tất bằng local test/ảnh; A6–A7 chưa hoàn tất.
-- Mục tiếp theo: **A6 — đăng nhập/đăng ký**.
+- A1–A7 xong bằng local test/ảnh (A6/A7 14/12). Nhánh `feat/a6-a7-auth-a11y`; Phiên B ở các nhánh `chore/*`, `feat/b*`.
+- Mục tiếp theo: Phiên B (xem TASKS).
 - Dùng [skill UI](../.agents/skills/nihongo-lab-ui/SKILL.md): desktop-first, sidebar từ 768px, tab bar dưới trên mobile.
 - Xác nhận nộp (A3) và lời giải (A4) dùng panel phải ≥768px/bottom sheet mobile, có nền inert, Escape/đóng và trả focus.
 
@@ -30,3 +30,5 @@ Cập nhật 26/11/2026 (Asia/Bangkok). Lượt A5: code + local test/ảnh bằ
 - Sau thay đổi, cập nhật tiến độ ở TASKS; STATUS chỉ giữ điểm bắt đầu và giới hạn còn hiệu lực.
 
 - A5 26/11: nâng Next 16.4.3 → 16.4.6 để xử lý chặn bảo mật; lint/build đạt, npm test 10/10, test:ui 32/32. Đã xem ảnh lịch sử 1440/390px: `test-results/history-a5-{1440,390}.png`; kiểm responsive 1440/1280/768/767/390 và không tràn ngang. Chỉ local fixture; chưa kiểm Preview/Production/iOS thật.
+
+- A6/A7 14/12: lint/build đạt, npm test 10/10, test:ui 40/40; ảnh `test-results/auth-login-*/`. Chưa kiểm Preview/Production/Supabase thật (máy dev không truy cập được GitHub/Supabase lúc làm).

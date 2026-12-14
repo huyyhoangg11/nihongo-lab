@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { requireUser } from "@/lib/practice/user";
 import type { Attempt } from "@/lib/practice/types";
 import { Quiz } from "./quiz";
 import { Results } from "./results";
+export const metadata: Metadata = { title: "Luyện tập" };
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { client } = await requireUser();
   const { id } = await params;
