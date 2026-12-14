@@ -74,3 +74,15 @@ Không thấy runner/checksum ledger trong repo. Việc format đổi hash byte 
 Quyền sau 0003: anon gọi list RPC và đọc metadata published; authenticated thêm SELECT profile own, SELECT các cột metadata attempts own, EXECUTE start/get/submit theo owner. Không quyền ghi trực tiếp tám bảng; không quyền SELECT snapshot/answer_keys/questions/options từ web. Definer RPC đọc nội dung bằng quyền hàm, phải có filter/owner check riêng; RLS không thay thế các kiểm tra này.
 
 Phát hiện chưa sửa: get_attempt aggregate câu chưa chỉ rõ ORDER BY; start_attempt có thể trả lượt legacy in_progress không snapshot rồi get_attempt từ chối. Chưa có dữ liệu cloud để xác minh các tình huống đó. Xem REPOSITORY_REVIEW và review nghiệp vụ ở lượt riêng.
+
+## 14/12/2026 — migration 0004 mô hình nội dung (chỉ local PGlite)
+
+Thêm 3 bảng (tổng 11): `levels` (N5…N1), `lessons`, `items` (kind vocab/kanji/grammar/question). Mô hình và kế hoạch chuyển đổi: [ROADMAP](ROADMAP.md). Không sửa bảng cũ; RPC làm bài không đổi.
+
+- `lessons`: `owner_id` NULL = nội dung chung; `practice_set_id` unique nối với bộ cũ; unique `(level, position)` cho nội dung chung; published bắt buộc `source` + `license`.
+- `items`: `content jsonb` kiểm khóa theo kind (CHECK), `question_id` bắt buộc đúng khi kind=question, unique `(lesson_id, position)`; trigger `items_sync_owner` ép `owner_id` theo bài (không tự lan khi đổi chủ bài).
+- `sync_lessons_from_practice_sets()` idempotent, REVOKE khỏi web; bộ published nhưng chưa có câu → bài `draft`. Seed `0003_lessons.sql` (sinh tự động) gọi lại hàm và nạp bài từ `content/lessons/`.
+- RLS: `levels` đọc công khai; `lessons/items` anon+authenticated đọc `published AND owner_id IS NULL`, chủ đọc bài/mục riêng; không GRANT ghi. Mục `question` không chứa đáp án; `answer_keys/questions` vẫn đóng.
+- Test: `tests/content-model.test.mjs` (backfill idempotent, anon/user A/B, hằng ràng buộc, không ghi từ web). Chưa apply cloud; thứ tự 0004 sau 0003, seed 0002 → 0003. Checksum seed 0002 đổi do dòng chú thích đường dẫn (chưa apply cloud).
+- Dọn tài khoản ẩn danh (dùng cho B8, chưa chạy): `DELETE FROM auth.users WHERE is_anonymous AND created_at < now() - interval '30 days';` — chạy bằng quyền quản trị, kiểm số dòng bằng SELECT trước.
+

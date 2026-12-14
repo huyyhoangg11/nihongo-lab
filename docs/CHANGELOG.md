@@ -94,3 +94,7 @@
 - Gộp `lib/practice-sets` vào `lib/practice/sets.ts`; xóa 5 SVG starter không dùng; bỏ qua cache aider/tsbuildinfo.
 - `scripts/lib/pglite.mjs` thay hai bản bootstrap trùng lặp (test + mock) và tự nạp mọi `db/migrations|seeds/*.sql` theo tên. npm test 10/10, lint/tsc đạt; không đổi SQL.
 
+## 14/12/2026 — B1–B4 nền móng dữ liệu (local)
+- Thêm ROADMAP, migration 0004 (levels/lessons/items + RLS + đồng bộ từ practice_sets), seed 0003, pipeline `content/` có validator (`npm run content:check`), `content/` tách practice/lessons.
+- npm test 18/18 (thêm content-model 5 test, content 3 test), lint đạt. Không apply cloud; seed 0002 chỉ đổi dòng chú thích.
+

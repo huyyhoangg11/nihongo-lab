@@ -40,10 +40,10 @@ Xong khi: mọi trang hiện có dùng giao diện mới, lint/build/test:ui đ�
 
 ## Phiên B: Nền móng dữ liệu và hoàn thiện lõi
 Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi luyện tập không còn lỗ hổng đã biết.
-- [ ] B1 `docs/ROADMAP.md`: mô hình Cấp độ → Bài → Mục học, kế hoạch chuyển đổi schema
-- [ ] B2 Migration mới: level, lesson, item (vocab/kanji/grammar/question), `source`, `license`, `status`, `owner_id`
-- [ ] B3 RLS cho bảng mới + test database (PGlite)
-- [ ] B4 Pipeline `content/` → `seed:generate` có bước kiểm tra schema dữ liệu
+- [x] B1 `docs/ROADMAP.md`: mô hình Cấp độ → Bài → Mục học, kế hoạch chuyển đổi schema — **code + tài liệu, 14/12/2026: [ROADMAP](ROADMAP.md) gồm mô hình, quyền, kế hoạch chuyển đổi, quyết định B8**
+- [x] B2 Migration mới: level, lesson, item (vocab/kanji/grammar/question), `source`, `license`, `status`, `owner_id` — **code + PGlite local, 14/12/2026: `0004_content_model.sql`; chưa apply cloud**
+- [x] B3 RLS cho bảng mới + test database (PGlite) — **local test, 14/12/2026: `tests/content-model.test.mjs` (anon/chủ/user khác/không ghi); chưa kiểm PostgREST cloud**
+- [x] B4 Pipeline `content/` → `seed:generate` có bước kiểm tra schema dữ liệu — **local test, 14/12/2026: `scripts/content/validate.mjs`, `npm run content:check`, `tests/content.test.mjs`; seed 0003 sinh từ `content/lessons/`**
 - [ ] B5 Lưu nháp đáp án khi tải lại trang
 - [ ] B6 Quên mật khẩu, gửi lại email xác nhận
 - [ ] B7 Phân trang lịch sử
