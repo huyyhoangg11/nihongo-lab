@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "n5-vocab-sample",
+    "level": "N5",
+    "title": "N5 — Từ vựng mẫu (bản nháp)",
+    "description": "Bài mẫu để thử pipeline nội dung; chưa xuất bản.",
+    "position": 1,
+    "status": "draft",
+    "source": "Nihongo Lab tự biên soạn",
+    "license": "original",
+    "items": [
+      { "kind": "vocab", "content": { "term": "水", "reading": "みず", "meaning": "nước" } },
+      { "kind": "vocab", "content": { "term": "食べる", "reading": "たべる", "meaning": "ăn" } },
+      { "kind": "vocab", "content": { "term": "学校", "reading": "がっこう", "meaning": "trường học" } },
+      { "kind": "vocab", "content": { "term": "先生", "reading": "せんせい", "meaning": "giáo viên" } },
+      { "kind": "vocab", "content": { "term": "友達", "reading": "ともだち", "meaning": "bạn bè" } }
+    ]
+  }
+]

@@ -104,8 +104,8 @@ src/
   lib/practice/        Xác minh user và kiểu dữ liệu lượt làm
   lib/practice/        Kiểu, requireUser và đọc danh sách bộ bài
   proxy.ts             Refresh session cho các đường dẫn riêng tư
-content/               n3-starter.json: nguồn biên soạn (có đáp án, không import vào UI)
-db/migrations/         SQL cấu trúc và quyền, thứ tự 0001 → 0002 → 0003
+content/               practice/ (đề có đáp án, không import vào UI), lessons/ (bài từ vựng/Kanji/ngữ pháp); kiểm bằng npm run content:check
+db/migrations/         SQL cấu trúc và quyền, thứ tự 0001 → 0002 → 0003 → 0004
 db/seeds/              Seed demo viết tay; seed N3 sinh tự động
 scripts/               Demo, API/Auth fixture, generator seed
 tests/                 Test PostgreSQL và test browser desktop/mobile
@@ -123,6 +123,7 @@ Có 8 bảng: `profiles`, `practice_sets`, `questions`, `question_options`, `ans
 | 0001_initial.sql | 8 bảng, constraints/index, bật RLS, revoke quyền web | Cloud theo bàn giao; local test |
 | 0002_practice_sets_read_policy.sql | SELECT metadata published cho anon/authenticated | Cloud theo bàn giao; baseline API từng chạy; local test |
 | 0003_auth_practice.sql | Profile, owner policies, grants theo cột, snapshot/RPC | Local test; cloud chưa có bằng chứng apply |
+| 0004_content_model.sql | levels/lessons/items, RLS, đồng bộ từ practice_sets | Local test (PGlite); chưa apply cloud |
 | Seed 0001 | Một demo published và một draft | Cloud theo bàn giao; local test |
 | Seed 0002 N3 | 30 câu từ JSON | Local test; cloud chưa có bằng chứng apply |
 
@@ -130,7 +131,7 @@ Apply thủ công bằng DataGrip: xác định đúng project, kiểm tra hiệ
 
 Anon đọc metadata published; authenticated chỉ đọc profile/lịch sử của mình và gọi RPC theo owner. Các cột snapshot có key không được GRANT SELECT. Không mở answer_keys; không tắt RLS để chữa lỗi quyền.
 
-`npm run seed:generate` sinh lại `db/seeds/0002_n3_starter.sql` từ JSON, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
+`npm run seed:generate` kiểm `content/` rồi sinh lại `db/seeds/0002_n3_starter.sql` và `0003_lessons.sql`, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
 
 ## Màn hình và API
 
@@ -158,7 +159,8 @@ Các script thật trong `package.json`:
 | `npm run test:ui` | Playwright desktop và mobile với fixture |
 | `npm run build` | Production build, gồm TypeScript |
 | `npm start` | Phục vụ bản build local |
-| `npm run seed:generate` | Sinh file seed N3 từ JSON |
+| `npm run content:check` | Kiểm schema dữ liệu `content/` |
+| `npm run seed:generate` | Kiểm rồi sinh seed N3 + bài học |
 
 Trước browser test, cài browser nếu thiếu bằng `npx playwright install chromium`, dừng demo trên cổng 3100/54339 rồi chạy `npm run test:ui`. Tests không apply cloud. Kết quả và ngày chạy ghi trong [STATUS](docs/STATUS.md), [CHANGELOG](docs/CHANGELOG.md); không dùng kết quả fixture thay xác minh email/JWT/PostgREST/race cloud.
 

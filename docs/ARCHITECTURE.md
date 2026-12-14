@@ -58,7 +58,7 @@ Tham khảo: [Next Cache Components](https://nextjs.org/docs/app/getting-started
 - `src/app/login`, `src/app/auth/confirm`: đăng nhập/đăng ký/đăng xuất/xác nhận email.
 - `src/app/attempts`, `src/app/history`: thao tác làm bài và đọc lịch sử.
 - `src/components`: Shell nội dung/tiêu đề, Navigation dùng chung và form bắt đầu; `src/app/globals.css`: token và class field/button để dễ thay UI.
-- `content/n3-starter.json` → `scripts/generate-seed.mjs` → seed SQL; không import JSON đáp án vào app/browser.
+- `content/{practice,lessons}/*.json` → `scripts/content/validate.mjs` (lỗi thì dừng) → `scripts/generate-seed.mjs` → seed SQL 0002/0003; không import JSON đáp án vào app/browser.
 - `tests/database.test.mjs`: PostgreSQL PGlite 0.5.14 kiểm quyền/transaction/logic. `tests/ui`: Playwright 1.64.1 kiểm desktop/mobile với fixture; Auth giả lập, không thay test JWT/email thực tế.
 - `npm run demo`: fixture PGlite tạm + Next dev cổng 3100, không cloud. Chi tiết ở SETUP.md.
 
