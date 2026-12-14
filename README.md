@@ -102,14 +102,14 @@ src/
   components/          Shell điều hướng, form bắt đầu
   lib/supabase/        Anonymous client và SSR session client
   lib/practice/        Xác minh user và kiểu dữ liệu lượt làm
-  lib/practice-sets/   Hàm đọc metadata dùng chung
+  lib/practice/        Kiểu, requireUser và đọc danh sách bộ bài
   proxy.ts             Refresh session cho các đường dẫn riêng tư
 content/               n3-starter.json: nguồn biên soạn (có đáp án, không import vào UI)
 db/migrations/         SQL cấu trúc và quyền, thứ tự 0001 → 0002 → 0003
 db/seeds/              Seed demo viết tay; seed N3 sinh tự động
 scripts/               Demo, API/Auth fixture, generator seed
 tests/                 Test PostgreSQL và test browser desktop/mobile
-public/                Static assets; còn SVG starter cần chủ dự án quyết định giữ/xóa
+public/                Static assets (đã xóa SVG starter không dùng)
 docs/                  Vận hành, kiến trúc, DB, nhật ký, lịch sử và học tập
 AGENTS.md              Quy tắc cộng tác và cập nhật báo cáo
 ```

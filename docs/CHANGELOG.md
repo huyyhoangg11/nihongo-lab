@@ -89,3 +89,8 @@
 ## 26/11/2026 — A5 lịch sử (local)
 - Thiết kế lại trang lịch sử với tổng quan, grouped list, nhãn trạng thái, skeleton, lỗi/tải lại và empty state; thêm `tests/ui/history.spec.ts`. Nâng Next.js 16.4.3 → 16.4.6 do cảnh báo bảo mật CLI.
 - Lint/build đạt, npm test 10/10, test:ui 32/32; đã xem ảnh 1440/390px tại `test-results/history-a5-{1440,390}.png`; kiểm resize 767/768/1280/1440px. Tick A5, tiếp theo A6. Chưa kiểm Preview/Production/iOS thật.
+
+## 14/12/2026 — chore: gọn cấu trúc repo
+- Gộp `lib/practice-sets` vào `lib/practice/sets.ts`; xóa 5 SVG starter không dùng; bỏ qua cache aider/tsbuildinfo.
+- `scripts/lib/pglite.mjs` thay hai bản bootstrap trùng lặp (test + mock) và tự nạp mọi `db/migrations|seeds/*.sql` theo tên. npm test 10/10, lint/tsc đạt; không đổi SQL.
+

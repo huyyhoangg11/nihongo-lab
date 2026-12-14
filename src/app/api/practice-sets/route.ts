@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { readPublishedN3Sets } from "@/lib/practice-sets/read";
+import { readPublishedN3Sets } from "@/lib/practice/sets";
 
 export async function GET() {
   await connection();
