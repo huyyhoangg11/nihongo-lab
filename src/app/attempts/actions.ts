@@ -11,6 +11,14 @@ export async function startAttempt(_: PracticeState, form: FormData): Promise<Pr
   if (error || typeof data !== "string") return { error: "Chưa bắt đầu được. Bộ bài có thể chưa đủ câu hỏi hoặc dịch vụ đang gián đoạn." };
   redirect(`/attempts/${data}`);
 }
+export async function saveDraft(attemptId: string, answers: Record<string, string>): Promise<PracticeState> {
+  const { client } = await requireUser();
+  if (!uuid.test(attemptId)) return { error: "Lượt làm không hợp lệ." };
+  const entries = Object.entries(answers ?? {});
+  if (entries.length > 100 || entries.some(([q, o]) => !uuid.test(q) || typeof o !== "string" || !uuid.test(o))) return { error: "Lựa chọn không hợp lệ." };
+  const { error } = await client.rpc("save_attempt_draft", { p_attempt: attemptId, p_answers: Object.fromEntries(entries) });
+  return error ? { error: "Chưa lưu được nháp." } : {};
+}
 export async function submitAttempt(_: PracticeState, form: FormData): Promise<PracticeState> {
   const { client } = await requireUser();
   const id = String(form.get("attempt_id") ?? "");

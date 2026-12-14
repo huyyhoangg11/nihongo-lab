@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { createSessionClient } from "@/lib/supabase/server";
-import { AuthForm } from "./form";
+import { AuthForm, TrialForm, UpgradeForm } from "./form";
 import { signOut } from "./actions";
 
 export const metadata: Metadata = { title: "Tài khoản" };
@@ -25,7 +25,17 @@ async function Account() {
   await connection();
   const client = await createSessionClient();
   const { data } = await client.auth.getUser();
-  if (!data.user) return <AuthForm />;
+  if (!data.user) return <div className="space-y-6"><AuthForm /><TrialForm /></div>;
+  if (data.user.is_anonymous) return <section className="auth-card space-y-5" aria-labelledby="trial-title">
+    <div>
+      <p className="text-detail text-text-muted">Chế độ làm thử</p>
+      <h2 id="trial-title" className="mt-1 text-heading font-semibold">Bạn chưa có tài khoản</h2>
+      <p className="mt-1 text-text-muted">Lịch sử làm thử chỉ tồn tại trên trình duyệt này và sẽ mất nếu bạn đăng xuất.</p>
+    </div>
+    <UpgradeForm />
+    <Link href="/history" className="button quiz-cancel w-full">Xem lịch sử làm thử</Link>
+    <form action={signOut}><button className="underline">Đăng xuất và xóa lịch sử làm thử</button></form>
+  </section>;
   const { data: profile } = await client.from("profiles").select("display_name").eq("id", data.user.id).maybeSingle();
   return <section className="auth-card space-y-5" aria-labelledby="account-title">
     <div>

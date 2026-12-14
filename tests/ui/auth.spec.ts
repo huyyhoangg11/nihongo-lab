@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures';
 
-test.beforeEach(async ({ request }) => { await request.post('http://127.0.0.1:54339/test/mode', { data: { mode: 'normal' } }); });
+test.beforeEach(async ({ request }) => { await request.post('http://127.0.0.1:54339/test/reset'); });
+test.afterEach(async ({ request }) => { await request.post('http://127.0.0.1:54339/test/reset'); });
 
 test('login form: segmented mode, password toggle, keyboard order, errors', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'desktop') await page.setViewportSize({ width: 1440, height: 900 });

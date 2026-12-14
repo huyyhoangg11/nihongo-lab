@@ -1,10 +1,39 @@
 "use client";
-import { useActionState, useRef, useState } from "react";
-import { submitAttempt } from "../actions";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { saveDraft, submitAttempt } from "../actions";
 import type { Attempt } from "@/lib/practice/types";
 export function Quiz({ attempt }: { attempt: Attempt }) {
   const [state, action, pending] = useActionState(submitAttempt, {});
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, string>>(() =>
+    Object.fromEntries(Object.entries(attempt.answers ?? {}).filter((entry): entry is [string, string] => typeof entry[1] === "string")));
+  const [draft, setDraft] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const latest = useRef(answers);
+  const dirty = useRef(false);
+  const inflight = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  // Lưu nháp tuần tự: luôn gửi bản mới nhất, không để hai yêu cầu đảo thứ tự.
+  async function flush() {
+    if (inflight.current) return;
+    inflight.current = true;
+    try {
+      while (dirty.current) {
+        dirty.current = false;
+        setDraft("saving");
+        let failed = false;
+        try { failed = Boolean((await saveDraft(attempt.id, latest.current)).error); } catch { failed = true; }
+        if (failed) { setDraft("error"); return; }
+        setDraft(dirty.current ? "saving" : "saved");
+      }
+    } finally { inflight.current = false; }
+  }
+  function choose(question: string, option: string) {
+    latest.current = { ...latest.current, [question]: option };
+    setAnswers(latest.current);
+    dirty.current = true;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(flush, 400);
+  }
   const confirmation = useRef<HTMLDialogElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const answered = Object.keys(answers).length;
@@ -14,6 +43,7 @@ export function Quiz({ attempt }: { attempt: Attempt }) {
     // An action returning an error still triggers React's native form reset.
     // Keep radio DOM values aligned with answers so retry sends the same choices.
     onReset={(event) => event.preventDefault()} onSubmit={(event) => {
+    clearTimeout(timer.current);
     if (pending || !confirmation.current?.open) {
       event.preventDefault();
       if (!pending) confirmation.current?.showModal();
@@ -23,6 +53,10 @@ export function Quiz({ attempt }: { attempt: Attempt }) {
     <div className="rounded-card border border-border bg-surface p-5 shadow-card">
       <p id="quiz-progress" aria-live="polite" className="font-semibold">Đã chọn {answered}/{total} câu</p>
       <progress className="quiz-progress mt-3" aria-labelledby="quiz-progress" value={answered} max={total || 1} />
+      <p role="status" className="mt-3 text-detail text-text-muted">
+        {draft === "saving" ? "Đang lưu nháp…" : draft === "saved" ? "Đã lưu nháp — tải lại trang vẫn giữ lựa chọn." : draft === "error" ? "Chưa lưu được nháp. Lựa chọn vẫn còn trên trang." : "Lựa chọn được lưu nháp tự động."}
+        {draft === "error" && <> <button type="button" className="underline" onClick={() => { dirty.current = true; void flush(); }}>Thử lưu lại</button></>}
+      </p>
       <p className="mt-3 text-detail text-text-muted">Câu bỏ trống được tính sai. Khi đang ở một câu, nhấn phím 1–4 để chọn đáp án.</p>
     </div>
     {attempt.questions.map((q, i) => <fieldset key={q.id} disabled={pending} className="min-w-0 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6"
@@ -31,13 +65,13 @@ export function Quiz({ attempt }: { attempt: Attempt }) {
         const option = q.options[Number(event.key) - 1];
         if (!option || event.ctrlKey || event.metaKey || event.altKey) return;
         event.preventDefault();
-        setAnswers(current => ({ ...current, [q.id]: option.id }));
+        choose(q.id, option.id);
       }}>
       <legend className="rounded-full border border-border bg-surface px-3 py-1 text-detail font-semibold">Câu {i + 1}</legend>
       <p lang="ja" className="mb-5 whitespace-pre-line break-words text-lg">{q.prompt}</p>
       <div className="space-y-3">
         {q.options.map(o => <label key={o.id} className={`quiz-option ${answers[q.id] === o.id ? "quiz-option-selected" : ""}`}>
-          <input className="mt-1.5 h-5 w-5 shrink-0" type="radio" name={`q_${q.id}`} value={o.id} checked={answers[q.id] === o.id} onChange={() => setAnswers({ ...answers, [q.id]: o.id })} />
+          <input className="mt-1.5 h-5 w-5 shrink-0" type="radio" name={`q_${q.id}`} value={o.id} checked={answers[q.id] === o.id} onChange={() => choose(q.id, o.id)} />
           <span lang="ja" className="min-w-0 break-words">{o.content}</span>
         </label>)}
       </div>

@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** A  ← cập nhật dòng này khi chuyển phiên
+**Phiên hiện tại:** C  ← cập nhật dòng này khi chuyển phiên (A, B xong ở mức local; còn việc cloud ở STATUS)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -39,15 +39,15 @@ Xong khi: mọi trang hiện có dùng giao diện mới, lint/build/test:ui đ�
 Đối chiếu A1 ngày 21/11: `globals.css`, layout/Navigation và `tests/ui/layout.spec.ts`; bằng chứng lượt trước tại [PROJECT_HISTORY](PROJECT_HISTORY.md#ui-desktop-first-2026-11-21). A2–A4 có kiểm thử local trong các lượt riêng, ghi ở STATUS/CHANGELOG; không suy rộng sang A5–A7.
 
 ## Phiên B: Nền móng dữ liệu và hoàn thiện lõi
-Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi luyện tập không còn lỗ hổng đã biết.
+Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi luyện tập không còn lỗ hổng đã biết. **Trạng thái 14/12/2026: B1–B8 xong ở mức code + local test; chưa apply 0004/0005 lên Supabase, chưa kiểm Preview.**
 - [x] B1 `docs/ROADMAP.md`: mô hình Cấp độ → Bài → Mục học, kế hoạch chuyển đổi schema — **code + tài liệu, 14/12/2026: [ROADMAP](ROADMAP.md) gồm mô hình, quyền, kế hoạch chuyển đổi, quyết định B8**
 - [x] B2 Migration mới: level, lesson, item (vocab/kanji/grammar/question), `source`, `license`, `status`, `owner_id` — **code + PGlite local, 14/12/2026: `0004_content_model.sql`; chưa apply cloud**
 - [x] B3 RLS cho bảng mới + test database (PGlite) — **local test, 14/12/2026: `tests/content-model.test.mjs` (anon/chủ/user khác/không ghi); chưa kiểm PostgREST cloud**
 - [x] B4 Pipeline `content/` → `seed:generate` có bước kiểm tra schema dữ liệu — **local test, 14/12/2026: `scripts/content/validate.mjs`, `npm run content:check`, `tests/content.test.mjs`; seed 0003 sinh từ `content/lessons/`**
-- [ ] B5 Lưu nháp đáp án khi tải lại trang
-- [ ] B6 Quên mật khẩu, gửi lại email xác nhận
-- [ ] B7 Phân trang lịch sử
-- [ ] B8 Làm thử không đăng nhập (quyết định cách: Supabase anonymous sign-in hay lưu cục bộ)
+- [x] B5 Lưu nháp đáp án khi tải lại trang — **code + PGlite/UI local, 14/12/2026: migration 0005 `save_attempt_draft`, tự lưu sau 400ms, trạng thái lưu/lỗi/thử lại, khôi phục sau reload; `tests/attempt-drafts.test.mjs`, `tests/ui/core.spec.ts`**
+- [x] B6 Quên mật khẩu, gửi lại email xác nhận — **code + UI fixture, 14/12/2026: `/login/recover` (quên mật khẩu + gửi lại xác nhận, phản hồi trung tính, 429), `/login/reset`, `/auth/confirm` nhận recovery. Cần cấu hình template Supabase (SETUP); chưa kiểm email thật**
+- [x] B7 Phân trang lịch sử — **code + UI fixture, 14/12/2026: 20 lượt/trang, tổng/đã nộp bằng count, trang vượt phạm vi, điều hướng trước/sau; chưa kiểm PostgREST thật**
+- [x] B8 Làm thử không đăng nhập (quyết định cách: Supabase anonymous sign-in hay lưu cục bộ) — **code + UI fixture, 14/12/2026: quyết định Supabase anonymous sign-in (ROADMAP); nút làm thử, nâng cấp tài khoản giữ user id, cảnh báo mất lịch sử. Cần bật Anonymous sign-ins + CAPTCHA trên Supabase; chưa kiểm cloud**
 
 ## Phiên C: Học hằng ngày
 Xong khi: người dùng mới vào, học từ vựng theo bài, ôn câu sai và thấy mục tiêu ngày.
