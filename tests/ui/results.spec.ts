@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
 // Answer keys stay in the Node test runner, never imported by app/browser code.
-const sets = JSON.parse(readFileSync('content/n3-starter.json', 'utf8')) as {
+const sets = JSON.parse(readFileSync('content/practice/n3-starter.json', 'utf8')) as {
   questions: { id: string; correct_option_id: string; explanation: string; options: { id: string; content: string }[] }[]
 }[];
 const questions = sets.flatMap(set => set.questions);

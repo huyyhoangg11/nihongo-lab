@@ -65,10 +65,10 @@ Không cần service role cho luồng app này. Không commit `.env.local`; khô
 | 3 bộ × 10 câu, bốn lựa chọn và giải thích | JSON nguồn và seed N3 | Test cấu trúc; cần rà chuyên môn mức N3 trước phát hành rộng |
 | Bắt đầu/làm bài/nộp/chấm | Server Actions + SQL RPC transaction | SQL test hai user, sai option, điểm giả, nộp lại; chưa test race nhiều kết nối cloud |
 | Snapshot và lời giải sau nộp | Cột riêng tư trong attempts, RPC có owner check | SQL test sửa đề không đổi kết quả; không cấp đọc answer_keys |
-| Lịch sử cá nhân | `/history`, owner RLS | Fixture kiểm luồng; 50 lượt gần nhất, chưa phân trang |
+| Lịch sử cá nhân | `/history`, owner RLS | Fixture kiểm luồng; 20 lượt/trang, tổng và số đã nộp bằng count |
 | Preview/Production mới | Chưa xác minh | Lần kiểm production 02/11 chỉ xác nhận API baseline trả demo |
 
-MVP ưu tiên luồng hoàn chỉnh và nội dung đúng. Chưa có lưu nháp lựa chọn: reload trước nộp sẽ mất lựa chọn, UI có nhắc. Chưa reset password/resend email UI, công cụ soạn đề, backup/restore được xác minh hoặc CI migration. AI/OCR/nghe/flashcard/lập lịch học/tiếng Anh để sau MVP; tự luận nếu có chỉ là luyện bổ sung, không gọi là phần thi viết JLPT chính thức.
+MVP ưu tiên luồng hoàn chỉnh và nội dung đúng. Lựa chọn tự lưu nháp (migration 0005); có quên mật khẩu/gửi lại xác nhận và làm thử ẩn danh (cần cấu hình Supabase, chưa kiểm cloud). Chưa có công cụ soạn đề, backup/restore được xác minh hoặc CI migration. AI/OCR/nghe/flashcard/lập lịch học/tiếng Anh để sau MVP; tự luận nếu có chỉ là luyện bổ sung, không gọi là phần thi viết JLPT chính thức.
 
 ## Công nghệ và kiến trúc
 
@@ -138,8 +138,8 @@ Anon đọc metadata published; authenticated chỉ đọc profile/lịch sử c
 | Đường dẫn | Chức năng |
 | --- | --- |
 | `/` | Danh sách N3 và bắt đầu/tiếp tục bộ ready |
-| `/login` | Form đăng nhập hoặc đăng ký |
-| `/history` | Hồ sơ cơ bản, đăng xuất, 50 lượt gần nhất |
+| `/login`, `/login/recover`, `/login/reset` | Đăng nhập/đăng ký, làm thử, quên mật khẩu/gửi lại xác nhận, đặt mật khẩu mới |
+| `/history` | Hồ sơ cơ bản, đăng xuất, lịch sử phân trang 20 lượt |
 | `/attempts/[id]` | Làm bài khi in_progress; điểm/lời giải khi submitted |
 | `GET /api/practice-sets` | JSON `{data}` metadata/ready; lỗi chung HTTP 500; no-store |
 | `GET /auth/confirm` | Xác nhận token_hash với type=email rồi redirect cố định |

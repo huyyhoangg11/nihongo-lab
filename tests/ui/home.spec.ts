@@ -32,7 +32,9 @@ test('keyboard starts a set and pending prevents repeated submission', async ({ 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Đến nội dung chính', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab'); // Skip to list link inside home.
+  await page.keyboard.press('Tab'); // Link "Đến danh sách bộ bài".
+  await page.keyboard.press('Tab'); // Link làm thử không cần tài khoản.
+  await expect(page.getByRole('link', { name: 'Làm thử không cần tài khoản' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(first).toBeFocused();
   await expect(first).toHaveCSS('outline-style', 'solid');

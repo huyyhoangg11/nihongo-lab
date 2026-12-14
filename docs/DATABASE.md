@@ -61,7 +61,7 @@ Chưa có migration runner/CI hoặc bằng chứng migration history Supabase C
 - `submit_attempt`: khóa row FOR UPDATE, kiểm chủ sở hữu, validate câu/option từ snapshot, bỏ trống tính sai, tự tính điểm. Cập nhật trạng thái/điểm/lựa chọn trong cùng transaction. Đã nộp thì trả kết quả cũ; web không có quyền update ngoài RPC.
 - Các RPC có SECURITY DEFINER + search_path rỗng, tên bảng/schema đầy đủ. Hàm nội bộ practice_content/content_ready và trigger function bị REVOKE khỏi PUBLIC/anon/authenticated. Không cấp quyền đọc trực tiếp questions/options/answer_keys; đọc câu qua RPC sở hữu lượt để không rò đáp án.
 
-`0002_n3_starter.sql` seed 3 bộ x 10 câu từ `content/n3-starter.json`, sinh bằng `npm run seed:generate`. ID ổn định, không ghi đè dữ liệu đã tồn tại. Sửa JSON rồi generate chỉ đổi file SQL, không tự cập nhật bản ghi cloud đã seed; cần migration nội dung riêng.
+`0002_n3_starter.sql` seed 3 bộ x 10 câu từ `content/practice/n3-starter.json`, sinh bằng `npm run seed:generate`. ID ổn định, không ghi đè dữ liệu đã tồn tại. Sửa JSON rồi generate chỉ đổi file SQL, không tự cập nhật bản ghi cloud đã seed; cần migration nội dung riêng.
 
 Đã apply 0001/0002/0003 và hai seed trên PGlite tạm để test. **Chưa apply 0003/seed N3 lên Supabase cloud.** PGlite test quyền hai user; chưa kiểm race với nhiều kết nối PostgreSQL thật hoặc PostgREST cloud. Backup/restore vẫn chưa xác minh.
 
@@ -85,4 +85,13 @@ Thêm 3 bảng (tổng 11): `levels` (N5…N1), `lessons`, `items` (kind vocab/k
 - RLS: `levels` đọc công khai; `lessons/items` anon+authenticated đọc `published AND owner_id IS NULL`, chủ đọc bài/mục riêng; không GRANT ghi. Mục `question` không chứa đáp án; `answer_keys/questions` vẫn đóng.
 - Test: `tests/content-model.test.mjs` (backfill idempotent, anon/user A/B, hằng ràng buộc, không ghi từ web). Chưa apply cloud; thứ tự 0004 sau 0003, seed 0002 → 0003. Checksum seed 0002 đổi do dòng chú thích đường dẫn (chưa apply cloud).
 - Dọn tài khoản ẩn danh (dùng cho B8, chưa chạy): `DELETE FROM auth.users WHERE is_anonymous AND created_at < now() - interval '30 days';` — chạy bằng quyền quản trị, kiểm số dòng bằng SELECT trước.
+
+## 14/12/2026 — migration 0005 nháp đáp án (chỉ local PGlite)
+
+- `attempts.draft_answers jsonb` — không GRANT cột; đọc/ghi chỉ qua RPC chủ sở hữu. Nháp bị xóa khi nộp.
+- `save_attempt_draft(p_attempt, p_answers)`: SECURITY DEFINER, FOR UPDATE, owner + in_progress; kiểm câu/lựa chọn qua `validate_attempt_answers` (dùng chung với submit). Ghi thay toàn bộ nháp. EXECUTE chỉ authenticated.
+- `get_attempt`: `answers` = nháp khi đang làm, `answers_snapshot` khi đã nộp; câu sắp theo thứ tự snapshot (sửa phát hiện review 04/11). Không trả key/giải thích trước nộp.
+- `start_attempt`: lượt đang làm chưa có snapshot (legacy) được gắn nội dung hiện tại thay vì dẫn tới LEGACY_ATTEMPT (sửa phát hiện review). Cần bộ bài còn `ready`.
+- Test: `tests/attempt-drafts.test.mjs` (5). Apply sau 0004; không có thay đổi phá hủy. Chưa apply cloud.
+- B8: người dùng ẩn danh là vai trò `authenticated` với `is_anonymous=true`; profile do trigger tạo như thường. Dọn định kỳ xem mục 0004.
 

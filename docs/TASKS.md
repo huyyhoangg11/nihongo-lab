@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** A  ← cập nhật dòng này khi chuyển phiên
+**Phiên hiện tại:** C  ← cập nhật dòng này khi chuyển phiên (A, B xong ở mức local; còn việc cloud ở STATUS)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -27,27 +27,27 @@ Mức bằng chứng: code / local test / Preview / Production. Ghi rõ khi tick
 ---
 
 ## Phiên A: Giao diện mới (đỏ–trắng, kiểu iOS, desktop-first)
-Xong khi: mọi trang hiện có dùng giao diện mới, lint/build/test:ui đạt, có ảnh 1440px và 390px.
+Xong khi: mọi trang hiện có dùng giao diện mới, lint/build/test:ui đạt, có ảnh 1440px và 390px. **Trạng thái 14/12/2026: A1–A7 xong (local).**
 - [x] A1 Design tokens, `globals.css`, layout (nav mờ; desktop: thanh bên, <768px: tab bar dưới) — **code + local test/ảnh, 21/11/2026**: lint/build đạt, UI 14/14; ảnh 1440/390 và 767/768px. Chưa kiểm Preview/Production.
 - [x] A2 Trang chủ (danh sách bộ bài, skeleton, trạng thái lỗi/rỗng) — **code + local test/ảnh, 21/11/2026**: danh sách nhóm đỏ–trắng, skeleton/reduced motion, lỗi/rỗng/retry, pending/bàn phím; lint/build đạt, test 10/10, test:ui 18/18; ảnh trang chủ 1440/390px trong `test-results/`. Chưa kiểm Preview/Production.
 - [x] A3 Trang làm bài (hàng đáp án, tiến độ, xác nhận nộp bài) — **code + local test/ảnh, 21/11/2026**: radio chọn mới, progress, modal panel phải ≥768px/bottom sheet mobile; Escape/focus, pending, lỗi/retry giữ đáp án, nộp trắng. Lint/build đạt, test 10/10, test:ui 24/24; ảnh 1440/390px tại `test-results/quiz-*/`. Chưa kiểm Preview/Production/iOS thật.
 - [x] A4 Trang kết quả (panel/bottom sheet giải thích) — **code + local test/ảnh, 21/11/2026**: điểm từ server, Đúng/Sai/Bỏ trống kèm icon, lời giải trong panel phải ≥768px/bottom sheet mobile; focus/Escape, reduced motion, loading/lỗi/retry. Lint/build đạt, test 10/10, test:ui 30/30; ảnh 1440/390px tại `test-results/results-*/`. Chưa kiểm Preview/Production/iOS thật.
 - [x] A5 Lịch sử — **code + local test/ảnh, 26/11/2026**: tổng quan lượt, grouped list, nhãn trạng thái, skeleton/lỗi có tải lại/empty state; test UI riêng. Next 16.4.6. Lint/build đạt, test 10/10, test:ui 32/32; ảnh đã xem ở 1440/390px tại `test-results/history-a5-{1440,390}.png`. Chưa kiểm Preview/Production/iOS thật.
-- [ ] A6 Đăng nhập/đăng ký — **code một phần**: field/button nhận token chung; bố cục/form chưa thiết kế lại.
-- [ ] A7 Rà soát reduced-motion, tương phản, phím tắt cơ bản, tab-order — **local test một phần**: nav/skip link/reduced motion đã kiểm; chưa rà toàn bộ trang/trạng thái.
+- [x] A6 Đăng nhập/đăng ký — **code + local test/ảnh, 14/12/2026**: thẻ tài khoản, segmented Đăng nhập/Đăng ký, hiện/ẩn mật khẩu, giữ dữ liệu khi lỗi, panel tài khoản khi đã đăng nhập, thông báo xác nhận lỗi; `tests/ui/auth.spec.ts`; ảnh `test-results/auth-login-*/{login,signup}-a6.png` (1440/390px). Chưa kiểm email/JWT cloud.
+- [x] A7 Rà soát reduced-motion, tương phản, phím tắt, tab-order — **code + local test, 14/12/2026**: tính tương phản các cặp token (chữ phụ #6E5F61 ≥4.98:1 trên mọi nền, nhãn "Đang làm" dùng primary-pressed 4.91:1), tiêu đề tài liệu theo trang, phím 1–4 chọn đáp án, thứ tự Tab form đăng nhập, reduced motion đã có test ở nav/loading/quiz/results/login. Chưa thử trình đọc màn hình/iOS thật.
 
 Đối chiếu A1 ngày 21/11: `globals.css`, layout/Navigation và `tests/ui/layout.spec.ts`; bằng chứng lượt trước tại [PROJECT_HISTORY](PROJECT_HISTORY.md#ui-desktop-first-2026-11-21). A2–A4 có kiểm thử local trong các lượt riêng, ghi ở STATUS/CHANGELOG; không suy rộng sang A5–A7.
 
 ## Phiên B: Nền móng dữ liệu và hoàn thiện lõi
-Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi luyện tập không còn lỗ hổng đã biết.
+Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi luyện tập không còn lỗ hổng đã biết. **Trạng thái 14/12/2026: B1–B8 xong ở mức code + local test; chưa apply 0004/0005 lên Supabase, chưa kiểm Preview.**
 - [x] B1 `docs/ROADMAP.md`: mô hình Cấp độ → Bài → Mục học, kế hoạch chuyển đổi schema — **code + tài liệu, 14/12/2026: [ROADMAP](ROADMAP.md) gồm mô hình, quyền, kế hoạch chuyển đổi, quyết định B8**
 - [x] B2 Migration mới: level, lesson, item (vocab/kanji/grammar/question), `source`, `license`, `status`, `owner_id` — **code + PGlite local, 14/12/2026: `0004_content_model.sql`; chưa apply cloud**
 - [x] B3 RLS cho bảng mới + test database (PGlite) — **local test, 14/12/2026: `tests/content-model.test.mjs` (anon/chủ/user khác/không ghi); chưa kiểm PostgREST cloud**
 - [x] B4 Pipeline `content/` → `seed:generate` có bước kiểm tra schema dữ liệu — **local test, 14/12/2026: `scripts/content/validate.mjs`, `npm run content:check`, `tests/content.test.mjs`; seed 0003 sinh từ `content/lessons/`**
-- [ ] B5 Lưu nháp đáp án khi tải lại trang
-- [ ] B6 Quên mật khẩu, gửi lại email xác nhận
-- [ ] B7 Phân trang lịch sử
-- [ ] B8 Làm thử không đăng nhập (quyết định cách: Supabase anonymous sign-in hay lưu cục bộ)
+- [x] B5 Lưu nháp đáp án khi tải lại trang — **code + PGlite/UI local, 14/12/2026: migration 0005 `save_attempt_draft`, tự lưu sau 400ms, trạng thái lưu/lỗi/thử lại, khôi phục sau reload; `tests/attempt-drafts.test.mjs`, `tests/ui/core.spec.ts`**
+- [x] B6 Quên mật khẩu, gửi lại email xác nhận — **code + UI fixture, 14/12/2026: `/login/recover` (quên mật khẩu + gửi lại xác nhận, phản hồi trung tính, 429), `/login/reset`, `/auth/confirm` nhận recovery. Cần cấu hình template Supabase (SETUP); chưa kiểm email thật**
+- [x] B7 Phân trang lịch sử — **code + UI fixture, 14/12/2026: 20 lượt/trang, tổng/đã nộp bằng count, trang vượt phạm vi, điều hướng trước/sau; chưa kiểm PostgREST thật**
+- [x] B8 Làm thử không đăng nhập (quyết định cách: Supabase anonymous sign-in hay lưu cục bộ) — **code + UI fixture, 14/12/2026: quyết định Supabase anonymous sign-in (ROADMAP); nút làm thử, nâng cấp tài khoản giữ user id, cảnh báo mất lịch sử. Cần bật Anonymous sign-ins + CAPTCHA trên Supabase; chưa kiểm cloud**
 
 ## Phiên C: Học hằng ngày
 Xong khi: người dùng mới vào, học từ vựng theo bài, ôn câu sai và thấy mục tiêu ngày.
