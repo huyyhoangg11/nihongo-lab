@@ -5,7 +5,7 @@ import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nihongo Lab | Luyện JLPT N3",
+  title: { default: "Nihongo Lab | Luyện JLPT N3", template: "%s | Nihongo Lab" },
   description: "Luyện tiếng Nhật JLPT N3 qua các bộ câu hỏi ngữ pháp, từ vựng và đọc hiểu.",
 };
 

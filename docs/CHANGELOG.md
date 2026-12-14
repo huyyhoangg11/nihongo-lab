@@ -89,3 +89,8 @@
 ## 26/11/2026 — A5 lịch sử (local)
 - Thiết kế lại trang lịch sử với tổng quan, grouped list, nhãn trạng thái, skeleton, lỗi/tải lại và empty state; thêm `tests/ui/history.spec.ts`. Nâng Next.js 16.4.3 → 16.4.6 do cảnh báo bảo mật CLI.
 - Lint/build đạt, npm test 10/10, test:ui 32/32; đã xem ảnh 1440/390px tại `test-results/history-a5-{1440,390}.png`; kiểm resize 767/768/1280/1440px. Tick A5, tiếp theo A6. Chưa kiểm Preview/Production/iOS thật.
+
+## 14/12/2026 — A6/A7 đăng nhập và rà soát khả năng truy cập (local)
+- Thiết kế lại `/login`: thẻ, segmented Đăng nhập/Đăng ký, hiện/ẩn mật khẩu, giữ dữ liệu khi lỗi, panel tài khoản khi đã đăng nhập; tiêu đề trang theo route; phím 1–4 chọn đáp án; chữ phụ #6E5F61 và nhãn "Đang làm" đạt AA.
+- `tests/ui/auth.spec.ts` (4 test × 2 viewport). Lint/build đạt, npm test 10/10, test:ui 40/40; ảnh login/signup 1440/390px. Không đổi SQL/action chấm. Chưa kiểm cloud/iOS/trình đọc màn hình.
+
