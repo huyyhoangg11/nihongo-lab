@@ -23,9 +23,16 @@ export function Quiz({ attempt }: { attempt: Attempt }) {
     <div className="rounded-card border border-border bg-surface p-5 shadow-card">
       <p id="quiz-progress" aria-live="polite" className="font-semibold">Đã chọn {answered}/{total} câu</p>
       <progress className="quiz-progress mt-3" aria-labelledby="quiz-progress" value={answered} max={total || 1} />
-      <p className="mt-3 text-detail text-text-muted">Câu bỏ trống được tính sai. Lựa chọn chưa được lưu khi tải lại trang.</p>
+      <p className="mt-3 text-detail text-text-muted">Câu bỏ trống được tính sai. Khi đang ở một câu, nhấn phím 1–4 để chọn đáp án.</p>
     </div>
-    {attempt.questions.map((q, i) => <fieldset key={q.id} disabled={pending} className="min-w-0 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6">
+    {attempt.questions.map((q, i) => <fieldset key={q.id} disabled={pending} className="min-w-0 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6"
+      onKeyDown={(event) => {
+        // Phím tắt 1–4: chọn đáp án khi tiêu điểm đang ở trong câu hỏi.
+        const option = q.options[Number(event.key) - 1];
+        if (!option || event.ctrlKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+        setAnswers(current => ({ ...current, [q.id]: option.id }));
+      }}>
       <legend className="rounded-full border border-border bg-surface px-3 py-1 text-detail font-semibold">Câu {i + 1}</legend>
       <p lang="ja" className="mb-5 whitespace-pre-line break-words text-lg">{q.prompt}</p>
       <div className="space-y-3">

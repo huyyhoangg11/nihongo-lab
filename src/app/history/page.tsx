@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { requireUser } from "@/lib/practice/user";
 import { signOut } from "@/app/login/actions";
+
+export const metadata: Metadata = { title: "Lịch sử" };
 
 async function History() {
   const { client, user } = await requireUser();
@@ -42,7 +45,7 @@ async function History() {
             const submitted = attempt.status === "submitted";
             return <li key={attempt.id} className={index ? "border-t border-border" : ""}>
               <Link className="group flex min-h-[76px] items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2 sm:px-5" href={`/attempts/${attempt.id}`}>
-                <span className="min-w-0"><span className="flex flex-wrap items-center gap-2 font-medium">{submitted ? "Xem kết quả" : "Tiếp tục làm bài"}<span className={`rounded-full px-2.5 py-1 text-xs ${submitted ? "bg-surface-2 text-text" : "bg-primary-tint text-primary"}`}>{submitted ? "Đã nộp" : "Đang làm"}</span></span>
+                <span className="min-w-0"><span className="flex flex-wrap items-center gap-2 font-medium">{submitted ? "Xem kết quả" : "Tiếp tục làm bài"}<span className={`rounded-full px-2.5 py-1 text-xs ${submitted ? "bg-surface-2 text-text" : "bg-primary-tint text-primary-pressed"}`}>{submitted ? "Đã nộp" : "Đang làm"}</span></span>
                   <span className="mt-1 block text-sm text-text-muted">{new Date(attempt.started_at).toLocaleString("vi-VN", { timeZone: "Asia/Bangkok" })}</span></span>
                 <span className="flex shrink-0 items-center gap-3"><span className="font-semibold tabular-nums">{submitted ? `${attempt.correct_count}/${attempt.total_count}` : "—"}</span><span aria-hidden="true" className="text-xl text-text-muted transition-transform group-hover:translate-x-0.5">›</span></span>
               </Link>
