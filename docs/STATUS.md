@@ -1,13 +1,13 @@
 # Trạng thái Nihongo Lab
 
-Cập nhật 14/12/2026 (Asia/Bangkok). Phiên A và B hoàn tất ở mức code + local test/ảnh (fixture); chưa apply cloud.
+Cập nhật 16/12/2026 (Asia/Bangkok). Phiên A, B và C hoàn tất ở mức code + local test/ảnh (fixture); chưa apply cloud.
 
 ## Điểm bắt đầu
 
-- [TASKS.md](TASKS.md) là nguồn sự thật cho tiến độ, tiêu chí xong và phiên hiện tại (**A**).
+- [TASKS.md](TASKS.md) là nguồn sự thật cho tiến độ, tiêu chí xong và phiên hiện tại (**D**).
 - A1–A7 và B1–B8 xong ở mức local (14/12). Nhánh: `feat/a6-a7-auth-a11y`, `chore/repo-structure`, `feat/b1-b4-data-foundation`, `feat/b5-b8-practice-core` (đã gộp A).
-- Mục tiếp theo: việc vận hành cloud (dưới), sau đó Phiên C (Học hằng ngày).
-- **Chưa làm được ở máy dev:** push GitHub, apply 0004/0005 + seed 0003 lên Supabase, cấu hình email template/Anonymous sign-ins/CAPTCHA, kiểm Preview — xem SETUP.
+- C1–C7 xong ở mức local (16/12), nhánh `feat/c-daily-study`. Mục tiếp theo: việc vận hành cloud (dưới), sau đó Phiên D (Kanji, ngữ pháp, ghi chú, tiến độ).
+- **Chưa làm được ở máy dev:** push GitHub, apply 0004/0005/**0006** + seed 0003 (nay 3,3 MB, 8.034 từ) lên Supabase, cấu hình email template/Anonymous sign-ins/CAPTCHA, kiểm Preview — xem SETUP.
 - Dùng [skill UI](../.agents/skills/nihongo-lab-ui/SKILL.md): desktop-first, sidebar từ 768px, tab bar dưới trên mobile.
 - Xác nhận nộp (A3) và lời giải (A4) dùng panel phải ≥768px/bottom sheet mobile, có nền inert, Escape/đóng và trả focus.
 
@@ -34,3 +34,7 @@ Cập nhật 14/12/2026 (Asia/Bangkok). Phiên A và B hoàn tất ở mức cod
 
 - A6/A7 14/12: lint/build đạt, npm test 10/10, test:ui 40/40; ảnh `test-results/auth-login-*/`. Chưa kiểm Preview/Production/Supabase thật (máy dev không truy cập được GitHub/Supabase lúc làm).
 - B 14/12: lint/tsc/build đạt, npm test 23/23, test:ui 48 case (46 đạt lần đầu; 2 case home/results chỉnh theo đường dẫn content và tab-order mới, đã chạy lại đạt). Ảnh: `test-results/core-*/` (draft-error, recover, history-page1, trial-account; 1280/390px).
+
+- C 16/12: lint/tsc/build đạt, npm test 31/31 (study.test.mjs 8 test: RLS/anon, SRS, sổ lỗi sai, streak, tra cứu), test:ui 68/68. Ảnh: `test-results/study-*/` (today, review, mistake, lesson, search, nav 6 mục; 1280/390px).
+- **Cần người xác nhận trước production:** giấy phép từ vựng C1 (MIT bộ CSV; gốc tanos.co.uk CC BY chưa xác minh trực tiếp; cần ghi công), nghĩa hiện tiếng Anh, bộ N3 tự biên soạn vẫn cần chuyên gia rà soát.
+- Chưa kiểm: Preview/Production, Supabase thật (RPC trả jsonb qua PostgREST), múi giờ `app_today()` trên Postgres thật, hiệu năng tra cứu ILIKE trên bảng lớn (chưa có index trigram), iOS thật.

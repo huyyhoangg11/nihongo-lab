@@ -97,3 +97,10 @@ Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số c
 - Server page chỉ render Client Component `Results` khi RPC trả trạng thái `submitted`; nhánh làm bài vẫn dùng Quiz, không truyền key/lời giải trước nộp. Điểm tổng kết lấy nguyên `correct_count/total_count`; so sánh đáp án chỉ để hiển thị trạng thái từng câu sau nộp.
 - Results giữ câu đang xem trong state, mở native dialog; CSS dùng chung hình dạng/chuyển động với xác nhận A3. Panel phải từ 768px/bottom sheet mobile giữ nội dung khi resize; header/nút đóng sticky, phần lời giải cuộn, nền inert/khóa scroll, Tab/Shift+Tab và Escape/đóng trả focus đúng nút mở.
 - Điểm có count-up 450ms; accessible name luôn là điểm cuối, reduced motion hiển thị ngay và dừng animation nếu tùy chọn đổi. Trang attempts có skeleton Suspense và retry GET cho lỗi đọc; fixture bổ sung lỗi/chậm get_attempt. Không đổi SQL, action, auth hoặc dependency; bằng chứng và giới hạn ở STATUS/CHANGELOG.
+
+## Học hằng ngày C — 16/12/2026
+
+- Route mới: `/today`, `/study`, `/study/[level]`, `/lessons/[id]`, `/review`, `/mistakes`, `/search`; trang riêng tư dùng `requireUser`, trang đọc dùng `studyClient()` (phiên tuỳ chọn). Mọi dữ liệu runtime nằm trong Suspense, gọi `connection()` trước RPC (Cache Components). `src/proxy.ts` mở rộng matcher để làm mới cookie.
+- Client component chỉ cho phiên tương tác (`review/session.tsx`, `mistakes/session.tsx`, form ghi); ghi qua server action → RPC, không gửi đáp án sổ lỗi sai xuống trước khi chọn.
+- Mock `scripts/mock-supabase.mjs` thêm RPC học, `/test/study-reset` và mode `study-error`.
+

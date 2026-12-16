@@ -4,14 +4,17 @@ import { readFileSync } from 'node:fs';
 import { loadContent, validatePractice, validateLessons } from '../scripts/content/validate.mjs';
 
 const sets = () => JSON.parse(readFileSync('content/practice/n3-starter.json', 'utf8'));
-const lessons = () => JSON.parse(readFileSync('content/lessons/n5-vocab-sample.json', 'utf8'));
+const lessons = () => JSON.parse(readFileSync('tests/fixtures/lesson-sample.json', 'utf8'));
 
-test('repository content passes validation: 3 × 10 questions, one sample lesson', () => {
+test('repository content passes validation: 3 × 10 questions, N5–N1 vocabulary lessons', () => {
   const { practice, lessons: l, errors } = loadContent();
   assert.deepEqual(errors, []);
   assert.equal(practice[0].data.length, 3);
   for (const set of practice[0].data) assert.equal(set.questions.length, 10);
-  assert.equal(l[0].data.length, 1);
+  const all = l.flatMap(f => f.data);
+  assert.deepEqual([...new Set(all.map(x => x.level))].sort(), ['N1', 'N2', 'N3', 'N4', 'N5']);
+  assert(all.every(x => x.status === 'published' && x.source && x.license));
+  assert(all.reduce((n, x) => n + x.items.length, 0) > 7000);
 });
 
 test('practice validator rejects duplicate ids, bad keys, thin explanations and wrong option counts', () => {

@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Shell } from "@/components/shell";
+import { StartForm } from "@/components/start-form";
+import { ListSkeleton, LoadError, Progress, cardClass } from "@/components/study-ui";
+import { UUID, rpcJson, studyClient, type LessonDetail } from "@/lib/study/data";
+import { EnrollForm } from "../enroll-form";
+
+export const metadata: Metadata = { title: "Bài học" };
+type Params = Promise<{ id: string }>;
+type Search = Promise<Record<string, string | string[] | undefined>>;
+
+async function Lesson({ params, searchParams }: { params: Params; searchParams: Search }) {
+  const { id } = await params;
+  if (!UUID.test(id)) notFound();
+  const rawAdded = (await searchParams).added;
+  const added = typeof rawAdded === "string" && /^\d{1,4}$/.test(rawAdded) ? Number(rawAdded) : null;
+  let lesson: LessonDetail | null, signedIn: boolean;
+  try {
+    const { client, user } = await studyClient();
+    signedIn = !!user;
+    lesson = await rpcJson<LessonDetail | null>(client, "get_lesson", { p_lesson: id });
+  } catch {
+    return <LoadError href={`/lessons/${id}`} title="Chưa tải được bài học" />;
+  }
+  if (!lesson) notFound();
+
+  const total = lesson.items.length;
+  const learned = lesson.items.filter((i) => i.learned).length;
+  const enrolled = lesson.items.filter((i) => i.enrolled).length;
+  const finished = total > 0 && learned === total;
+
+  return <>
+    <p className="-mt-2"><Link className="font-semibold text-primary-pressed underline" href={`/study/${lesson.level}`}>‹ Bài học {lesson.level}</Link></p>
+    <section className={`${cardClass} p-5 sm:p-7`}>
+      <p className="text-detail font-semibold text-primary-pressed">JLPT {lesson.level}</p>
+      <h2 className="mt-1 break-words text-title font-semibold">{lesson.title}</h2>
+      {lesson.description && <p className="mt-2 text-text-muted">{lesson.description}</p>}
+
+      {lesson.practice_set_id && <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-detail text-text-muted">{lesson.question_count} câu trắc nghiệm · xem điểm và lời giải sau khi nộp.</p>
+        <StartForm id={lesson.practice_set_id} />
+      </div>}
+
+      {total > 0 && <div className="mt-5 space-y-4">
+        <div>
+          <p className="flex items-baseline justify-between text-detail"><span className="font-semibold">{finished ? "✓ Đã học xong bài này" : "Tiến độ bài"}</span><span className="tabular-nums text-text-muted">{learned}/{total} từ</span></p>
+          <div className="mt-2"><Progress value={learned} max={total} label={`Đã học ${learned}/${total} từ`} /></div>
+        </div>
+        {added !== null && <p role="status" className="notice text-detail">{added > 0 ? `Đã thêm ${added} thẻ vào hàng ôn. ` : "Bài này đã có trong hàng ôn. "}<Link className="font-semibold text-primary-pressed underline" href="/review">Ôn ngay</Link></p>}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          {!signedIn ? <Link className="button" href="/login">Đăng nhập để học bài này</Link>
+            : enrolled < total ? <EnrollForm id={lesson.id} label={enrolled ? "Thêm các từ còn lại vào hàng ôn" : "Thêm bài vào hàng ôn"} />
+            : <Link className="button" href="/review">Ôn thẻ đến hạn</Link>}
+        </div>
+      </div>}
+    </section>
+
+    {total > 0 && <section aria-labelledby="checklist">
+      <h2 id="checklist" className="mb-3 text-heading font-semibold">Danh sách từ</h2>
+      <ul aria-label="Checklist từ vựng" className={`${cardClass} divide-y divide-border overflow-hidden`}>
+        {lesson.items.map((item) => <li key={item.id} className="flex items-start gap-4 px-5 py-4">
+          <span aria-hidden="true" className={`mt-1 grid size-6 shrink-0 place-items-center rounded-full text-sm ${item.learned ? "result-correct" : "border border-border text-text-muted"}`}>{item.learned ? "✓" : ""}</span>
+          <span className="min-w-0 flex-1">
+            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span lang="ja" className="break-words font-ja text-heading font-semibold">{item.term}</span>
+              {item.reading && <span lang="ja" className="font-ja text-text-muted">{item.reading}</span>}
+            </span>
+            <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
+          </span>
+          <span className="sr-only">{item.learned ? "Đã học" : item.enrolled ? "Đang trong hàng ôn" : "Chưa học"}</span>
+          {item.enrolled && !item.learned && <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 text-caption font-semibold text-primary-pressed" aria-hidden="true">Trong hàng ôn</span>}
+        </li>)}
+      </ul>
+      <p className="mt-3 text-caption text-text-muted">Nguồn: {lesson.source} · Giấy phép: {lesson.license}. Nghĩa tiếng Anh theo nguồn.</p>
+    </section>}
+  </>;
+}
+
+export default function LessonPage({ params, searchParams }: { params: Params; searchParams: Search }) {
+  return <Shell title="Bài học"><Suspense fallback={<ListSkeleton rows={6} label="Đang tải bài học…" />}><Lesson params={params} searchParams={searchParams} /></Suspense></Shell>;
+}

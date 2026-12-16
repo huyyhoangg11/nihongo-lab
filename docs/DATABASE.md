@@ -95,3 +95,11 @@ Thêm 3 bảng (tổng 11): `levels` (N5…N1), `lessons`, `items` (kind vocab/k
 - Test: `tests/attempt-drafts.test.mjs` (5). Apply sau 0004; không có thay đổi phá hủy. Chưa apply cloud.
 - B8: người dùng ẩn danh là vai trò `authenticated` với `is_anonymous=true`; profile do trigger tạo như thường. Dọn định kỳ xem mục 0004.
 
+## 16/12/2026 — migration 0006 học hằng ngày (chỉ local PGlite)
+
+- Bảng mới (RLS bật; authenticated chỉ SELECT dòng của mình, không INSERT/UPDATE/DELETE): `study_cards(user,item,box 0–6,due_on,reps,lapses)`, `mistake_book(user,question,wrong_count,box,due_on,resolved)`, `review_log(kind card|mistake, rating)`. Cột `profiles.daily_goal` 1–200 (không GRANT UPDATE; đổi qua `set_daily_goal`).
+- Trigger `attempts_record_mistakes` (AFTER UPDATE OF status → submitted) ghi câu chọn sai vào sổ; bỏ trống không tính; migration backfill các lượt đã nộp. `record_attempt_mistakes` không cấp cho web.
+- RPC jsonb. Anon+authenticated (SECURITY DEFINER, tự lọc published/owner NULL và chỉ ghép tiến độ `auth.uid()`): `list_level_overview`, `list_lessons`, `get_lesson`; `search_vocab` (invoker). Chỉ authenticated: `enroll_lesson`, `due_cards`, `review_card` (chỉ thẻ đến hạn), `mistake_reviews` (không trả key), `answer_mistake` (trả key/lời giải sau khi chọn), `set_daily_goal`, `today_summary`.
+- `app_today()` = ngày theo Asia/Ho_Chi_Minh; khoảng cách hộp `srs_interval`: 0,1,3,7,14,30,60 ngày. Apply sau 0005, không phá hủy; rollback: DROP trigger/hàm/bảng mới và cột `daily_goal`.
+- Seed 0003 nay 8.034 mục vocab: vị trí bài từ vựng = max(vị trí bài luyện cùng cấp) + position trong content. Test: `tests/study.test.mjs`. Chưa apply cloud; `search_vocab` dùng ILIKE (chưa index trigram).
+

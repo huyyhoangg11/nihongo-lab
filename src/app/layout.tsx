@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <Suspense fallback={
               <div className="app-navigation navigation-loading" role="status" aria-label="Đang tải điều hướng">
-                <span className="skeleton" /><span className="skeleton" /><span className="skeleton" />
+                {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="skeleton" />)}
               </div>
             }>
               <Navigation />

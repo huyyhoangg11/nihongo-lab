@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** C  ← cập nhật dòng này khi chuyển phiên (A, B xong ở mức local; còn việc cloud ở STATUS)
+**Phiên hiện tại:** D  ← cập nhật dòng này khi chuyển phiên (A, B, C xong ở mức local; còn việc cloud ở STATUS)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -50,14 +50,15 @@ Xong khi: schema mới có RLS + test, import dữ liệu chạy được, lõi 
 - [x] B8 Làm thử không đăng nhập (quyết định cách: Supabase anonymous sign-in hay lưu cục bộ) — **code + UI fixture, 14/12/2026: quyết định Supabase anonymous sign-in (ROADMAP); nút làm thử, nâng cấp tài khoản giữ user id, cảnh báo mất lịch sử. Cần bật Anonymous sign-ins + CAPTCHA trên Supabase; chưa kiểm cloud**
 
 ## Phiên C: Học hằng ngày
-Xong khi: người dùng mới vào, học từ vựng theo bài, ôn câu sai và thấy mục tiêu ngày.
-- [ ] C1 Import dữ liệu từ vựng N5–N1 từ nguồn mở (kiểm tra giấy phép, ghi `source`/`license`)
-- [ ] C2 Trang "Học": chọn cấp độ → danh sách bài
-- [ ] C3 Từ vựng: danh sách + thẻ ôn lặp lại cách quãng (SRS)
-- [ ] C4 Sổ lỗi sai: câu sai tự vào hàng ôn
-- [ ] C5 Trang "Hôm nay": mục tiêu ngày, streak, số mục cần ôn
-- [ ] C6 Checklist hoàn thành bài/điểm học
-- [ ] C7 Tra cứu từ/Kanji (tìm theo Kanji, kana, nghĩa)
+Xong khi: người dùng mới vào, học từ vựng theo bài, ôn câu sai và thấy mục tiêu ngày. **Trạng thái 16/12/2026: C1–C7 xong ở mức code + local test (PGlite + UI fixture); chưa apply 0006/seed 0003 mới lên Supabase, chưa kiểm Preview.**
+- [x] C1 Import từ vựng N5–N1 từ nguồn mở — **code + local test, 16/12/2026**: `scripts/content/import-vocab.mjs` đọc CSV open-anki-jlpt-decks (MIT, commit 1ad6673; gốc tanos.co.uk/J. Waller) → `content/lessons/n{1-5}-vocab.json`: 8.034 từ, 323 bài (25 từ/bài), `source`/`license` trên từng bài, trùng giữa cấp giữ ở cấp thấp nhất. **Giới hạn:** nghĩa tiếng Anh (chưa có tiếng Việt); giấy phép gốc CC BY của tanos.co.uk **không xác minh được trực tiếp** (site không truy cập được lúc làm) — cần người phụ trách xác nhận trước khi apply lên production.
+- [x] C2 Trang "Học": cấp độ → danh sách bài — **code + UI fixture, 16/12/2026**: `/study`, `/study/[level]`, `/lessons/[id]` (RPC `list_level_overview/list_lessons/get_lesson`, đọc được khi chưa đăng nhập); bài luyện N3 mở bằng StartForm; not-found tiếng Việt; loading/lỗi/rỗng.
+- [x] C3 Từ vựng + thẻ ôn SRS — **code + PGlite + UI fixture, 16/12/2026**: migration 0006 (`study_cards`, hộp Leitner 0–6: 0/1/3/7/14/30/60 ngày), `enroll_lesson`, `due_cards`, `review_card`; `/review` Lại/Tốt/Dễ (phím Space,1–3), thẻ "Lại" về cuối lượt, lỗi lưu giữ nguyên thẻ.
+- [x] C4 Sổ lỗi sai — **code + PGlite + UI fixture, 16/12/2026**: trigger `attempts` → `mistake_book` khi nộp (chỉ câu chọn sai, bỏ trống không tính; backfill lượt cũ), `/mistakes`, `answer_mistake` chỉ lộ đáp án/lời giải sau khi chọn; đúng 3 lần liên tiếp thì rời sổ.
+- [x] C5 Trang "Hôm nay" — **code + PGlite + UI fixture, 16/12/2026**: `/today` mục tiêu ngày (`profiles.daily_goal`, 1–200, mặc định 10), streak, thẻ/câu sai đến hạn. Ngày tính theo giờ Việt Nam ở server (`app_today()`); mục tính khi chọn Tốt/Dễ hoặc đúng câu sai, mỗi mục một lần/ngày.
+- [x] C6 Checklist hoàn thành bài — **code + UI fixture, 16/12/2026**: checklist từng từ (✓ đã học = đã ôn ≥1 lần), tiến độ bài/cấp, nhãn "Đã học xong". "Điểm học" hiểu là từng mục học; chưa có điểm số riêng.
+- [x] C7 Tra cứu từ — **code + PGlite + UI fixture, 16/12/2026**: `/search` + `search_vocab` theo chữ Hán/kana/nghĩa (tiếng Anh), xếp khớp đúng/đầu từ trước, ký tự `%`/`_` đúng nghĩa đen, tối đa 30 kết quả. Chưa có tra Kanji riêng (phiên D1/D2); chưa tìm bằng romaji/tiếng Việt.
+Kiểm thử C: npm test 31/31 (`tests/study.test.mjs` 8 test mới), `tests/ui/study.spec.ts` 10 case × 2 viewport; test:ui đủ bộ 68/68. Nav có 6 mục (tab bar 6 cột trên mobile).
 
 ## Phiên D: Kanji, ngữ pháp, ghi chú, tiến độ
 - [ ] D1 Import dữ liệu Kanji (KANJIDIC2) và nét viết (KanjiVG), kiểm tra giấy phép

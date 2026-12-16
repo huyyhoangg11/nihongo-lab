@@ -106,3 +106,7 @@
 - Migration 0005: `draft_answers`, `save_attempt_draft`, `validate_attempt_answers`; sửa `get_attempt` (ORDER BY theo snapshot) và `start_attempt` (nhận lượt cũ chưa có snapshot). UI tự lưu nháp; lịch sử 20 lượt/trang; `/login/recover`, `/login/reset`; làm thử bằng anonymous sign-in + nâng cấp tài khoản.
 - Test: npm test 23/23 (PGlite: nháp, owner, snapshot), UI `core.spec.ts` 8 case. Fixture mock thêm recover/resend/verify/anonymous/phân trang. Chưa apply 0004/0005 cloud, chưa kiểm email/anonymous/CAPTCHA thật.
 
+## 16/12/2026 — C1–C7 học hằng ngày (local)
+- C1: `import-vocab.mjs` + 8.034 từ N5–N1 (323 bài) từ open-anki-jlpt-decks; seed 0003 sinh multi-row, bài từ vựng xếp sau bài luyện cùng cấp. Migration 0006: `study_cards`, `mistake_book`, `review_log`, `profiles.daily_goal`, trigger sổ lỗi sai, 11 RPC. UI: /today, /study, /lessons, /review, /mistakes, /search; nav 6 mục.
+- Test: npm test 31/31 (study.test.mjs mới; content-model/content cập nhật cho dữ liệu thật), lint/tsc/build đạt, test:ui đủ bộ 68/68 (study.spec.ts 20). Phát hiện khi test: RPC đọc bài chạy invoker bị anon từ chối study_cards → đổi SECURITY DEFINER có lọc published. Giấy phép gốc tanos.co.uk chưa xác minh; chưa apply cloud/Preview.
+

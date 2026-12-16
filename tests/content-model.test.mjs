@@ -35,10 +35,12 @@ test('migration backfills one lesson per practice set and one question item per 
 
 test('anon reads levels and published shared content only; no drafts, no private lessons', () => as('anon', null, async () => {
   assert.equal(await count('SELECT count(*) n FROM public.levels'), 5);
-  const titles = (await db.query('SELECT title FROM public.lessons ORDER BY title')).rows.map(r => r.title);
-  assert.equal(titles.length, 3);
-  assert(titles.every(t => t.startsWith('N3')));
-  assert.equal(await count('SELECT count(*) n FROM public.items'), 30);
+  // 3 bài luyện N3 (từ practice_sets) + 323 bài từ vựng N5–N1; chỉ thấy bản đã xuất bản.
+  assert.equal(await count('SELECT count(*) n FROM public.lessons'), 326);
+  assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE practice_set_id IS NOT NULL"), 3);
+  assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE status<>'published' OR owner_id IS NOT NULL"), 0);
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='question'"), 30);
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab'"), 8034);
   await assert.rejects(db.query("INSERT INTO public.lessons(level,title,position) VALUES ('N5','x',1)"), /permission denied/);
   await assert.rejects(db.query('UPDATE public.items SET status=\'draft\''), /permission denied/);
   await assert.rejects(db.query('DELETE FROM public.levels'), /permission denied/);
@@ -61,7 +63,7 @@ test('owner sees own private lesson/items; another user and anon do not', async 
   });
   await as('authenticated', B, async () => {
     assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE owner_id IS NOT NULL"), 0);
-    assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab'"), 0);
+    assert.equal(await count("SELECT count(*) n FROM public.items WHERE owner_id IS NOT NULL"), 0);
   });
   await as('anon', null, async () => assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE owner_id IS NOT NULL"), 0));
   await as('authenticated', A, async () => {
@@ -85,7 +87,9 @@ test('constraints: item owner follows lesson; kind/content, question ref and pro
   await db.query(`INSERT INTO public.lessons(level,title,position,owner_id) VALUES ('N5','private dup',60,$1)`, [B]);
 });
 
-test('seed 0003 loads the sample lesson as draft and stays hidden from anon', async () => {
-  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab' AND content->>'term'='水'"), 1);
-  await as('anon', null, async () => assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab'"), 0));
+test('seed 0003 loads published N5–N1 vocabulary with provenance, after the practice lessons', async () => {
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab' AND status='published' AND btrim(source)<>'' AND btrim(license)<>''"), 8034);
+  assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE level='N3' AND practice_set_id IS NULL AND position<=3"), 0);
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab' AND content->>'term'='学校'"), 1);
+  await as('anon', null, async () => assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab'"), 8034));
 });

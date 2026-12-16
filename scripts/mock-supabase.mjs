@@ -27,6 +27,12 @@ async function handle(req,res){
   anonymous=false;return send(200,{access_token:token(),refresh_token:'local-test-refresh',expires_in:3600,token_type:'bearer',user:currentUser()});
  }
  if(url.pathname==='/test/reset'){await db.exec('DELETE FROM public.attempts');anonymous=false;mode='normal';return send(200,{ok:true});}
+ if(url.pathname==='/test/study-reset'){
+  await db.exec("DELETE FROM public.study_cards; DELETE FROM public.mistake_book; DELETE FROM public.review_log; DELETE FROM public.attempts; UPDATE public.profiles SET daily_goal=10");
+  for(let i=0;i<(body.mistakes??0);i++)await db.query("INSERT INTO public.mistake_book(user_id,question_id,due_on,last_wrong_on) SELECT $1,question_id,public.app_today(),public.app_today() FROM public.practice_set_questions WHERE practice_set_id='d5d9a7e3-57bc-5989-92ab-cdc1eb07f50a' ORDER BY position LIMIT 1 OFFSET $2",[uid,i]);
+  if(body.streakDays)await db.query("INSERT INTO public.review_log(user_id,kind,ref_id,rating,reviewed_on) SELECT $1,'card',$1,'good',public.app_today()-n FROM generate_series(1,$2::int) n",[uid,body.streakDays]);
+  anonymous=false;mode='normal';return send(200,{ok:true});
+ }
  if(url.pathname==='/test/attempts'){
   await db.exec("DELETE FROM public.attempts");
   for(let i=0;i<(body.count??0);i++)await db.query("INSERT INTO public.attempts(user_id,practice_set_id,status,started_at,submitted_at,correct_count,total_count) VALUES($1,'d5d9a7e3-57bc-5989-92ab-cdc1eb07f50a','submitted',now()-($2||' minutes')::interval,now()-($2||' minutes')::interval,$3,10)",[uid,String(i+1),i%11]);
@@ -47,7 +53,10 @@ async function handle(req,res){
     if(name==='submit_attempt' && mode==='submit-error')return send(503,{message:'fixture offline'});
     if(name==='get_attempt' && mode==='attempt-error')return send(503,{message:'fixture offline'});
     if(name==='get_attempt' && mode==='attempt-slow')await new Promise(r=>setTimeout(r,1500));
-    const allowed={start_attempt:['p_set'],get_attempt:['p_attempt'],submit_attempt:['p_attempt','p_answers'],save_attempt_draft:['p_attempt','p_answers']};
+    const allowed={start_attempt:['p_set'],get_attempt:['p_attempt'],submit_attempt:['p_attempt','p_answers'],save_attempt_draft:['p_attempt','p_answers'],
+     list_level_overview:[],list_lessons:['p_level'],get_lesson:['p_lesson'],search_vocab:['p_query','p_limit'],enroll_lesson:['p_lesson'],due_cards:['p_limit'],
+     review_card:['p_item','p_rating'],mistake_reviews:['p_limit'],answer_mistake:['p_question','p_option'],set_daily_goal:['p_goal'],today_summary:[]};
+    if(mode==='study-error' && allowed[name] && !['start_attempt','get_attempt','submit_attempt','save_attempt_draft'].includes(name))return send(503,{message:'fixture offline'});
     if(name==='save_attempt_draft' && mode==='draft-error')return send(503,{message:'fixture offline'});
     if(!allowed[name])return send(404,{});
     const args=allowed[name].map(k=>k==='p_answers'?JSON.stringify(body[k]):body[k]);
