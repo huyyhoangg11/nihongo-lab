@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** D  ← cập nhật dòng này khi chuyển phiên (A, B, C xong ở mức local; còn việc cloud ở STATUS)
+**Phiên hiện tại:** E  ← cập nhật dòng này khi chuyển phiên (A–D xong ở mức local; còn việc cloud ở STATUS; E cần khóa Gemini, G cần quyền production)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -61,12 +61,12 @@ Xong khi: người dùng mới vào, học từ vựng theo bài, ôn câu sai v
 Kiểm thử C: npm test 31/31 (`tests/study.test.mjs` 8 test mới), `tests/ui/study.spec.ts` 10 case × 2 viewport; test:ui đủ bộ 68/68. Nav có 6 mục (tab bar 6 cột trên mobile).
 
 ## Phiên D: Kanji, ngữ pháp, ghi chú, tiến độ
-- [ ] D1 Import dữ liệu Kanji (KANJIDIC2) và nét viết (KanjiVG), kiểm tra giấy phép
-- [ ] D2 Trang Kanji: nghĩa, âm, thứ tự nét
-- [ ] D3 Ngữ pháp: điểm ngữ pháp theo bài, ví dụ do bạn soạn/duyệt
-- [ ] D4 Ghi chú gắn với từng mục học
-- [ ] D5 Trang "Tiến độ" theo cấp độ và chủ đề
-- [ ] D6 Bật/tắt furigana toàn app
+- [x] D1 Import dữ liệu Kanji (KANJIDIC2) và nét viết (KanjiVG), kiểm tra giấy phép — **code + PGlite local, 17/12/2026**: `scripts/content/import-kanji.mjs` → 2.211 Kanji N5–N1 (223 bài × 10 chữ; N5 79, N4 166, N3 367, N2 367, N1 1.232) + `content/kanji/strokes.json` (2.211 chữ, KanjiVG r20260714); migration 0007 (`kanji_strokes`), seed 0004. **Giấy phép:** KANJIDIC2 CC BY-SA 4.0, KanjiVG CC BY-SA 3.0 (bắt buộc ghi công, chia sẻ tương tự — người phụ trách cần cân nhắc với CSDL/seed phát hành); danh sách cấp N lấy từ `jlpt_new` của kanji-data (MIT, gốc tanos.co.uk chưa xác minh). Nghĩa tiếng Anh.
+- [x] D2 Trang Kanji: nghĩa, âm, thứ tự nét — **code + PGlite + UI fixture, 17/12/2026**: `/kanji/[character]` (âm On/Kun, số nét, `StrokeViewer` từng nét/phát lại, tắt phát tự động khi reduced-motion), bài Kanji trong `/lessons`, thẻ SRS cho Kanji, `search_kanji` (chữ, nghĩa, kana — hiragana khớp âm On) ở `/search`.
+- [x] D3 Ngữ pháp: điểm ngữ pháp theo bài, ví dụ do bạn soạn/duyệt — **code + PGlite + UI fixture, 17/12/2026**: item `kind=grammar` (cấu tạo, ghi chú, ví dụ có cách đọc + bản dịch), 3 bài/20 điểm N5–N4 (`content/lessons/n{5,4}-grammar.json`) do dự án soạn, validator kiểm ví dụ. **Giới hạn:** chưa có giáo viên rà soát; mới N5–N4, N3–N1 chưa có.
+- [x] D4 Ghi chú gắn với từng mục học — **code + PGlite + UI fixture, 17/12/2026**: `item_notes` + `save_item_note` (rỗng = xóa, riêng từng người), ghi chú ở bài học, trang Kanji và mặt sau thẻ ôn; test chủ sở hữu/quyền.
+- [x] D5 Trang "Tiến độ" theo cấp độ và chủ đề — **code + PGlite + UI fixture, 17/12/2026**: `/progress` (RPC `progress_overview`): cấp độ × từ vựng/Kanji/ngữ pháp (đã học, trong hàng ôn, thuộc sâu hộp ≥4) và độ chính xác luyện đề theo `skill` (câu bỏ trống không tính). Truy cập từ /today và /study (nav vẫn 6 mục).
+- [x] D6 Bật/tắt furigana toàn app — **code + UI fixture, 17/12/2026**: nút ở thanh bên/đầu trang, `<ruby>` ở danh sách từ, dòng đọc câu ví dụ; nhớ bằng localStorage, script đặt trước khi vẽ. **Giới hạn:** chỉ theo trình duyệt (chưa theo tài khoản); ruby gắn cả từ (không tách okurigana); đáp án cách đọc ở thẻ ôn luôn hiện.
 
 ## Phiên E: AI (Gemini)
 Xong khi: AI chạy chỉ phía server, có hạn mức, test bằng mock, không lộ đáp án trước khi nộp.
@@ -90,7 +90,7 @@ Xong khi: AI chạy chỉ phía server, có hạn mức, test bằng mock, khôn
 
 ## Phiên G: Hoàn thiện và deploy production
 Xong khi: Production chạy ổn, có Preview đã kiểm, có kế hoạch quay lui.
-- [ ] G1 Trang "Nguồn và ghi công", điều khoản, chính sách riêng tư
+- [x] G1 Trang "Nguồn và ghi công", điều khoản, chính sách riêng tư — **code + UI fixture, 25/12/2026**: `/sources` (KANJIDIC2, KanjiVG, từ vựng, nội dung tự soạn + giấy phép), `/terms`, `/privacy` (bản nháp, đã ghi chú cần rà soát pháp lý), liên kết ở chân trang chung; `tests/ui/legal.spec.ts`. **Giới hạn:** văn bản pháp lý chưa được người có chuyên môn duyệt; chưa có kênh liên hệ thật.
 - [ ] G2 Biến môi trường trên Vercel (Preview/Production tách riêng); secret chỉ ở server
 - [ ] G3 Supabase Auth: Site URL, Redirect URLs cho Production + Preview, email xác nhận
 - [ ] G4 Áp migration lên Supabase production theo ledger (cần quyền riêng, sao lưu trước)

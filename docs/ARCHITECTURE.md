@@ -104,3 +104,9 @@ Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số c
 - Client component chỉ cho phiên tương tác (`review/session.tsx`, `mistakes/session.tsx`, form ghi); ghi qua server action → RPC, không gửi đáp án sổ lỗi sai xuống trước khi chọn.
 - Mock `scripts/mock-supabase.mjs` thêm RPC học, `/test/study-reset` và mode `study-error`.
 
+## Kanji, ngữ pháp, ghi chú, tiến độ D — 17/12/2026
+
+- Route mới: `/kanji/[character]` (chi tiết + `StrokeViewer` client: từng nét từ KanjiVG, phát tự động tắt khi reduced-motion), `/progress` (cấp độ × loại mục, độ chính xác luyện đề theo `skill`). `/search` gọi song song `search_vocab` + `search_kanji`.
+- Furigana toàn app: thuộc tính `data-furigana` trên `<html>` do script inline đặt trước khi vẽ (từ localStorage `nl-furigana`) + nút `FuriganaToggle` (`useSyncExternalStore`); CSS ẩn `rt/rp/.furigana-line`. Chỉ lưu ở trình duyệt, chưa đồng bộ theo tài khoản. Cách đọc ở thẻ ôn là đáp án nên luôn hiện.
+- Ghi chú: `NoteForm` (client) → server action `saveNote` → RPC `save_item_note`; trang đọc nằm trong Suspense và nhận `note` từ `get_lesson/get_kanji/due_cards`.
+- Content: `scripts/content/import-kanji.mjs` sinh `content/lessons/nX-kanji.json` + `content/kanji/strokes.json`; validator kiểm Kanji/ví dụ ngữ pháp/độ phủ nét; `seed:generate` sinh thêm `0004_kanji_strokes.sql`.

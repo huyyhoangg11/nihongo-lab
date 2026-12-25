@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { StartForm } from "@/components/start-form";
 import { ListSkeleton, LoadError, Progress, cardClass } from "@/components/study-ui";
-import { UUID, rpcJson, studyClient, type LessonDetail } from "@/lib/study/data";
+import { JaWord } from "@/components/ja-word";
+import { NoteForm } from "@/components/note-form";
+import { KIND_LABEL, UUID, rpcJson, studyClient, type GrammarContent, type KanjiContent, type LessonDetail, type LessonItem } from "@/lib/study/data";
 import { EnrollForm } from "../enroll-form";
 
 export const metadata: Metadata = { title: "Bài học" };
@@ -31,6 +33,7 @@ async function Lesson({ params, searchParams }: { params: Params; searchParams: 
   const learned = lesson.items.filter((i) => i.learned).length;
   const enrolled = lesson.items.filter((i) => i.enrolled).length;
   const finished = total > 0 && learned === total;
+  const kind = KIND_LABEL[lesson.kind ?? "vocab"];
 
   return <>
     <p className="-mt-2"><Link className="font-semibold text-primary-pressed underline" href={`/study/${lesson.level}`}>‹ Bài học {lesson.level}</Link></p>
@@ -46,8 +49,8 @@ async function Lesson({ params, searchParams }: { params: Params; searchParams: 
 
       {total > 0 && <div className="mt-5 space-y-4">
         <div>
-          <p className="flex items-baseline justify-between text-detail"><span className="font-semibold">{finished ? "✓ Đã học xong bài này" : "Tiến độ bài"}</span><span className="tabular-nums text-text-muted">{learned}/{total} từ</span></p>
-          <div className="mt-2"><Progress value={learned} max={total} label={`Đã học ${learned}/${total} từ`} /></div>
+          <p className="flex items-baseline justify-between text-detail"><span className="font-semibold">{finished ? "✓ Đã học xong bài này" : "Tiến độ bài"}</span><span className="tabular-nums text-text-muted">{learned}/{total} {kind.unit}</span></p>
+          <div className="mt-2"><Progress value={learned} max={total} label={`Đã học ${learned}/${total} ${kind.unit}`} /></div>
         </div>
         {added !== null && <p role="status" className="notice text-detail">{added > 0 ? `Đã thêm ${added} thẻ vào hàng ôn. ` : "Bài này đã có trong hàng ôn. "}<Link className="font-semibold text-primary-pressed underline" href="/review">Ôn ngay</Link></p>}
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -59,24 +62,62 @@ async function Lesson({ params, searchParams }: { params: Params; searchParams: 
     </section>
 
     {total > 0 && <section aria-labelledby="checklist">
-      <h2 id="checklist" className="mb-3 text-heading font-semibold">Danh sách từ</h2>
-      <ul aria-label="Checklist từ vựng" className={`${cardClass} divide-y divide-border overflow-hidden`}>
-        {lesson.items.map((item) => <li key={item.id} className="flex items-start gap-4 px-5 py-4">
-          <span aria-hidden="true" className={`mt-1 grid size-6 shrink-0 place-items-center rounded-full text-sm ${item.learned ? "result-correct" : "border border-border text-text-muted"}`}>{item.learned ? "✓" : ""}</span>
-          <span className="min-w-0 flex-1">
-            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span lang="ja" className="break-words font-ja text-heading font-semibold">{item.term}</span>
-              {item.reading && <span lang="ja" className="font-ja text-text-muted">{item.reading}</span>}
-            </span>
-            <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
-          </span>
-          <span className="sr-only">{item.learned ? "Đã học" : item.enrolled ? "Đang trong hàng ôn" : "Chưa học"}</span>
-          {item.enrolled && !item.learned && <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 text-caption font-semibold text-primary-pressed" aria-hidden="true">Trong hàng ôn</span>}
+      <h2 id="checklist" className="mb-3 text-heading font-semibold">{kind.list}</h2>
+      <ul aria-label={`Checklist ${kind.name.toLowerCase()}`} className={`${cardClass} divide-y divide-border overflow-hidden`}>
+        {lesson.items.map((item) => <li key={item.id} className="px-5 py-4">
+          <div className="flex items-start gap-4">
+            <span aria-hidden="true" className={`mt-1 grid size-6 shrink-0 place-items-center rounded-full text-sm ${item.learned ? "result-correct" : "border border-border text-text-muted"}`}>{item.learned ? "✓" : ""}</span>
+            <ItemBody item={item} />
+            <span className="sr-only">{item.learned ? "Đã học" : item.enrolled ? "Đang trong hàng ôn" : "Chưa học"}</span>
+            {item.enrolled && !item.learned && <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 text-caption font-semibold text-primary-pressed" aria-hidden="true">Trong hàng ôn</span>}
+          </div>
+          {signedIn && <div className="pl-10"><NoteForm itemId={item.id} note={item.note} /></div>}
         </li>)}
       </ul>
-      <p className="mt-3 text-caption text-text-muted">Nguồn: {lesson.source} · Giấy phép: {lesson.license}. Nghĩa tiếng Anh theo nguồn.</p>
+      <p className="mt-3 text-caption text-text-muted">Nguồn: {lesson.source} · Giấy phép: {lesson.license}.{lesson.kind === "grammar" ? "" : " Nghĩa tiếng Anh theo nguồn."}{!signedIn && " Đăng nhập để thêm ghi chú riêng cho từng mục."}</p>
     </section>}
   </>;
+}
+
+function ItemBody({ item }: { item: LessonItem }) {
+  if (item.kind === "kanji") {
+    const k = item.content as KanjiContent;
+    return <span className="min-w-0 flex-1">
+      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <Link lang="ja" className="font-ja text-title font-semibold text-primary-pressed underline-offset-4 hover:underline" href={`/kanji/${encodeURIComponent(item.term)}`} aria-label={`${item.term}: xem chi tiết và thứ tự nét`}>{item.term}</Link>
+        {k.strokes && <span className="text-caption text-text-muted">{k.strokes} nét</span>}
+      </span>
+      {item.reading && <span lang="ja" className="mt-1 block break-words font-ja text-detail">{item.reading}</span>}
+      <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
+    </span>;
+  }
+  if (item.kind === "grammar") {
+    const g = item.content as GrammarContent;
+    return <span className="min-w-0 flex-1">
+      <span lang="ja" className="block break-words font-ja text-heading font-semibold">{item.term}</span>
+      <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
+      <details className="mt-2">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-detail font-semibold text-primary-pressed">Cách dùng và ví dụ</summary>
+        <div className="space-y-3 pb-1">
+          {g.connection && <p className="text-detail"><span className="font-semibold">Cấu tạo: </span><span lang="ja" className="font-ja">{g.connection}</span></p>}
+          {g.notes && <p className="text-detail text-text-muted">{g.notes}</p>}
+          {g.examples?.length ? <ul aria-label="Ví dụ" className="space-y-3">
+            {g.examples.map((e, i) => <li key={i} className="rounded-control border border-border bg-surface-2/60 px-3 py-2">
+              <span lang="ja" className="block break-words font-ja text-body">{e.ja}</span>
+              {e.reading && <span lang="ja" className="furigana-line block break-words font-ja text-detail text-text-muted">{e.reading}</span>}
+              <span className="mt-1 block break-words text-detail text-text-muted">{e.vi}</span>
+            </li>)}
+          </ul> : null}
+        </div>
+      </details>
+    </span>;
+  }
+  return <span className="min-w-0 flex-1">
+    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <JaWord term={item.term} reading={item.reading} className="break-words text-heading font-semibold" />
+    </span>
+    <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
+  </span>;
 }
 
 export default function LessonPage({ params, searchParams }: { params: Params; searchParams: Search }) {

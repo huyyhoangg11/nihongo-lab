@@ -63,15 +63,19 @@ export function ReviewSession({ cards, dueTotal }: { cards: DueCard[]; dueTotal:
       <Progress value={reviewed} max={cards.length} label={`Đã ôn ${reviewed}/${cards.length} thẻ`} />
     </div>
     <article className={`${cardClass} px-6 py-10 text-center sm:py-14`} aria-live="polite">
-      <p lang="ja" className="break-words font-ja text-[44px] font-semibold leading-tight">{card.term}</p>
+      <p className="break-words text-[44px] font-semibold leading-tight">
+        <span lang="ja" className="font-ja">{card.term}</span>
+      </p>
+      <p className="mt-1 text-caption text-text-muted">{card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Ngữ pháp" : "Từ vựng"}</p>
       {revealed ? <div className="mt-6 space-y-2">
-        {card.reading && <p lang="ja" className="font-ja text-heading text-text-muted">{card.reading}</p>}
+        {card.reading && <p lang="ja" className="break-words font-ja text-heading text-text-muted">{card.reading}</p>}
         <p className="break-words text-body">{card.meaning}</p>
-      </div> : <p className="mt-6 text-text-muted">Nhớ nghĩa và cách đọc rồi bấm “Hiện đáp án”.</p>}
+        {card.note && <p className="mx-auto max-w-md whitespace-pre-line break-words rounded-control border border-border bg-surface-2 px-3 py-2 text-left text-detail"><span className="font-semibold">Ghi chú: </span>{card.note}</p>}
+      </div> : <p className="mt-6 text-text-muted">{card.kind === "grammar" ? "Nhớ ý nghĩa và cách dùng rồi bấm “Hiện đáp án”." : "Nhớ nghĩa và cách đọc rồi bấm “Hiện đáp án”."}</p>}
     </article>
     {error && <p role="alert" className="notice text-detail">{error}</p>}
     {!revealed ? <button ref={revealRef} type="button" className="button w-full" onClick={() => setRevealed(true)}>Hiện đáp án <span aria-hidden="true" className="ml-2 hidden text-detail sm:inline">(Space)</span></button>
-      : <div role="group" aria-label="Bạn nhớ từ này thế nào?" className="grid grid-cols-3 gap-3">
+      : <div role="group" aria-label="Bạn nhớ thẻ này thế nào?" className="grid grid-cols-3 gap-3">
         {RATINGS.map((r) => <button key={r.rating} type="button" disabled={pending} onClick={() => rate(r.rating)}
           className={`button flex-col gap-0.5 ${r.rating === "again" ? "quiz-cancel" : ""}`}>
           <span>{r.label}<span className="sr-only"> — {r.hint}</span></span><span aria-hidden="true" className="hidden text-caption font-normal sm:block">{r.hint} · {r.key}</span>

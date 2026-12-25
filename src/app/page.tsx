@@ -88,7 +88,6 @@ export default function Home() {
           </Suspense>
         </section>
       </main>
-      <footer className="page-shell mx-auto max-w-6xl pb-8 text-detail text-text-muted">Tài liệu luyện tập bổ sung cho người học tiếng Nhật.</footer>
     </div>
   );
 }

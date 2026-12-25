@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { FuriganaToggle } from "@/components/furigana";
 import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
@@ -18,7 +19,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className="h-full antialiased">
+    <html lang="vi" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('nl-furigana')==='off')document.documentElement.dataset.furigana='off'}catch(e){}" }} />
+      </head>
       <body>
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
         <header className="site-header">
@@ -34,9 +38,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }>
               <Navigation />
             </Suspense>
+            <FuriganaToggle />
           </div>
         </header>
-        <div id="noi-dung" tabIndex={-1} className="app-content">{children}</div>
+        <div id="noi-dung" tabIndex={-1} className="app-content">{children}
+          <footer className="page-shell mx-auto w-full max-w-3xl pb-8 text-caption text-text-muted">
+            <p className="mb-2">Tài liệu luyện tập bổ sung cho người học tiếng Nhật.</p>
+            <nav aria-label="Thông tin pháp lý" className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-4">
+              <Link className="underline" href="/sources">Nguồn và ghi công</Link>
+              <Link className="underline" href="/terms">Điều khoản</Link>
+              <Link className="underline" href="/privacy">Riêng tư</Link>
+            </nav>
+          </footer>
+        </div>
       </body>
     </html>
   );

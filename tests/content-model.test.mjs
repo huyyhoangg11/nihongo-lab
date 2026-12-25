@@ -35,12 +35,14 @@ test('migration backfills one lesson per practice set and one question item per 
 
 test('anon reads levels and published shared content only; no drafts, no private lessons', () => as('anon', null, async () => {
   assert.equal(await count('SELECT count(*) n FROM public.levels'), 5);
-  // 3 bài luyện N3 (từ practice_sets) + 323 bài từ vựng N5–N1; chỉ thấy bản đã xuất bản.
-  assert.equal(await count('SELECT count(*) n FROM public.lessons'), 326);
+  // 3 bài luyện N3 (từ practice_sets) + 323 bài từ vựng + 223 bài Kanji + 3 bài ngữ pháp; chỉ thấy bản đã xuất bản.
+  assert.equal(await count('SELECT count(*) n FROM public.lessons'), 552);
   assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE practice_set_id IS NOT NULL"), 3);
   assert.equal(await count("SELECT count(*) n FROM public.lessons WHERE status<>'published' OR owner_id IS NOT NULL"), 0);
   assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='question'"), 30);
   assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='vocab'"), 8034);
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='kanji'"), 2211);
+  assert.equal(await count("SELECT count(*) n FROM public.items WHERE kind='grammar'"), 20);
   await assert.rejects(db.query("INSERT INTO public.lessons(level,title,position) VALUES ('N5','x',1)"), /permission denied/);
   await assert.rejects(db.query('UPDATE public.items SET status=\'draft\''), /permission denied/);
   await assert.rejects(db.query('DELETE FROM public.levels'), /permission denied/);

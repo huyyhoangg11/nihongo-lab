@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { Shell } from "@/components/shell";
+
+export const metadata: Metadata = { title: "Chính sách riêng tư" };
+
+export default function PrivacyPage() {
+  return <Shell title="Chính sách riêng tư">
+    <p role="note" className="text-detail text-text-muted">Bản nháp của dự án; cần người phụ trách rà soát trước khi phát hành công khai.</p>
+    <section aria-labelledby="p1" className="space-y-2"><h2 id="p1" className="text-heading font-semibold">Dữ liệu chúng tôi lưu</h2>
+      <p>Email (khi đăng ký), lịch sử làm bài, tiến độ ôn tập, sổ lỗi sai và ghi chú cá nhân của bạn. Mỗi người chỉ đọc và ghi được dữ liệu của chính mình (Row Level Security trên Supabase).</p></section>
+    <section aria-labelledby="p2" className="space-y-2"><h2 id="p2" className="text-heading font-semibold">Lưu trên trình duyệt</h2>
+      <p>Cài đặt bật/tắt furigana được lưu cục bộ (localStorage) và không gửi lên máy chủ.</p></section>
+    <section aria-labelledby="p3" className="space-y-2"><h2 id="p3" className="text-heading font-semibold">Dịch vụ bên thứ ba</h2>
+      <p>Ứng dụng chạy trên Vercel và lưu dữ liệu tại Supabase. Chưa có tính năng gửi nội dung của bạn cho dịch vụ AI; nếu bổ sung, trang này sẽ được cập nhật trước.</p></section>
+    <section aria-labelledby="p4" className="space-y-2"><h2 id="p4" className="text-heading font-semibold">Quyền của bạn</h2>
+      <p>Bạn có thể yêu cầu xuất hoặc xóa dữ liệu tài khoản bằng cách liên hệ người vận hành dịch vụ.</p></section>
+  </Shell>;
+}

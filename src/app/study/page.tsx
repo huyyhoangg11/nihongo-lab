@@ -21,8 +21,8 @@ async function Levels() {
       <Link className="group flex min-h-[84px] items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2" href={`/study/${l.level}`}>
         <span className="min-w-0 flex-1">
           <span className="block text-heading font-semibold">{l.title}</span>
-          <span className="mt-1 block text-detail text-text-muted">{l.lesson_count ? `${l.lesson_count} bài · ${l.vocab_count} từ vựng` : "Sắp có"}</span>
-          {l.vocab_count > 0 && l.learned_count > 0 && <span className="mt-2 block max-w-xs"><Progress value={l.learned_count} max={l.vocab_count} label={`${l.level}: đã học ${l.learned_count}/${l.vocab_count} từ`} /></span>}
+          <span className="mt-1 block text-detail text-text-muted">{l.lesson_count ? [`${l.lesson_count} bài`, `${l.vocab_count} từ vựng`, l.kanji_count > 0 && `${l.kanji_count} Kanji`, l.grammar_count > 0 && `${l.grammar_count} điểm ngữ pháp`].filter(Boolean).join(" · ") : "Sắp có"}</span>
+          {l.learned_count > 0 && <span className="mt-2 block max-w-xs"><Progress value={l.learned_count} max={l.vocab_count + l.kanji_count + l.grammar_count} label={`${l.level}: đã học ${l.learned_count}/${l.vocab_count + l.kanji_count + l.grammar_count} mục`} /></span>}
         </span>
         <span aria-hidden="true" className="text-xl text-text-muted transition-transform group-hover:translate-x-0.5">›</span>
       </Link>
@@ -32,8 +32,8 @@ async function Levels() {
 
 export default function StudyPage() {
   return <Shell title="Học">
-    <p className="-mt-2 text-text-muted">Chọn cấp độ, mở một bài rồi thêm từ vào hàng ôn lặp lại cách quãng.</p>
+    <p className="-mt-2 text-text-muted">Chọn cấp độ, mở một bài (từ vựng, Kanji hoặc ngữ pháp) rồi thêm vào hàng ôn lặp lại cách quãng.</p>
     <Suspense fallback={<ListSkeleton rows={5} label="Đang tải cấp độ…" />}><Levels /></Suspense>
-    <p className="text-detail text-text-muted">Muốn tìm một từ cụ thể? <Link className="font-semibold text-primary-pressed underline" href="/search">Tra cứu từ vựng</Link>.</p>
+    <p className="text-detail text-text-muted">Muốn tìm một từ hoặc chữ Kanji cụ thể? <Link className="font-semibold text-primary-pressed underline" href="/search">Tra cứu</Link>. Xem tổng quan học tập ở <Link className="font-semibold text-primary-pressed underline" href="/progress">Tiến độ</Link>.</p>
   </Shell>;
 }

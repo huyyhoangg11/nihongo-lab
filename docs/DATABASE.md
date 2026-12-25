@@ -103,3 +103,9 @@ Thêm 3 bảng (tổng 11): `levels` (N5…N1), `lessons`, `items` (kind vocab/k
 - `app_today()` = ngày theo Asia/Ho_Chi_Minh; khoảng cách hộp `srs_interval`: 0,1,3,7,14,30,60 ngày. Apply sau 0005, không phá hủy; rollback: DROP trigger/hàm/bảng mới và cột `daily_goal`.
 - Seed 0003 nay 8.034 mục vocab: vị trí bài từ vựng = max(vị trí bài luyện cùng cấp) + position trong content. Test: `tests/study.test.mjs`. Chưa apply cloud; `search_vocab` dùng ILIKE (chưa index trigram).
 
+## 17/12/2026 — migration 0007 Kanji, ngữ pháp, ghi chú, tiến độ (chỉ local PGlite)
+
+- Bảng mới (RLS bật): `kanji_strokes(character, paths jsonb, source, license)` đọc công khai, không ghi từ web; `item_notes(user,item,body ≤2000)` authenticated chỉ SELECT dòng của mình, ghi qua `save_item_note` (rỗng = xóa; chỉ mục xuất bản của bài chung).
+- Mục `kind` = `vocab|kanji|grammar` dùng chung `study_cards`. `CREATE OR REPLACE` cùng chữ ký: `list_level_overview` (+`kanji_count`,`grammar_count`), `list_lessons` (`vocab_count`→`item_count`, +`kind`), `get_lesson` (mọi loại mục, `content` đầy đủ cho Kanji/ngữ pháp, `note`), `enroll_lesson`, `due_cards` (+`kind`,`note`). Hàm mới: `item_term`, `item_reading`, `get_kanji`, `search_kanji` (anon+authenticated), `save_item_note`, `progress_overview` (authenticated).
+- Vị trí bài trong cấp: từ vựng = base+n, Kanji = base+1000+n, ngữ pháp = base+2000+n (content: `position`). Seed 0004 nạp nét viết. Nguồn: KANJIDIC2 (CC BY-SA 4.0), cấp N theo kanji-data (MIT; gốc tanos.co.uk chưa xác minh), KanjiVG r20260714 (CC BY-SA 3.0). Ngữ pháp N5/N4 (20 điểm) do dự án biên soạn, cần giáo viên rà soát.
+- Apply sau 0006; không phá hủy; rollback: DROP hàm/bảng mới, khôi phục 5 hàm từ 0006. Test: `tests/kanji-grammar.test.mjs`. Chưa apply cloud; `search_kanji` quét tuần tự ~2.200 dòng.

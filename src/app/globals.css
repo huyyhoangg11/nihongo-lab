@@ -298,3 +298,6 @@
   .button, .nav-link { transition-property: background-color, color; }
   .button:active:not(:disabled), .nav-link:active { transform: none; }
 }
+
+/* Ngoài @layer để thắng utility display:block của Tailwind. Tắt furigana: ẩn chú âm kana. */
+html[data-furigana="off"] rt, html[data-furigana="off"] rp, html[data-furigana="off"] .furigana-line { display: none; }

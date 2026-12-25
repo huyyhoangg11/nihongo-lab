@@ -1,0 +1,2979 @@
+[
+ {
+  "slug": "n4-kanji-001",
+  "level": "N4",
+  "position": 1001,
+  "title": "N4 — Kanji bài 1",
+  "description": "Kanji 1–10 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "会",
+     "meaning": "meeting, meet, party, association",
+     "on": [
+      "カイ",
+      "エ"
+     ],
+     "kun": [
+      "あ.う",
+      "あ.わせる",
+      "あつ.まる"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "同",
+     "meaning": "same, agree, equal",
+     "on": [
+      "ドウ"
+     ],
+     "kun": [
+      "おな.じ"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "事",
+     "meaning": "matter, thing, fact, business",
+     "on": [
+      "ジ",
+      "ズ"
+     ],
+     "kun": [
+      "こと",
+      "つか.う",
+      "つか.える"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "自",
+     "meaning": "oneself",
+     "on": [
+      "ジ",
+      "シ"
+     ],
+     "kun": [
+      "みずか.ら",
+      "おの.ずから",
+      "おの.ずと"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "社",
+     "meaning": "company, firm, office, association",
+     "on": [
+      "シャ"
+     ],
+     "kun": [
+      "やしろ"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "発",
+     "meaning": "departure, discharge, publish, emit",
+     "on": [
+      "ハツ",
+      "ホツ"
+     ],
+     "kun": [
+      "た.つ",
+      "あば.く",
+      "おこ.る",
+      "つか.わす",
+      "はな.つ"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "者",
+     "meaning": "someone, person",
+     "on": [
+      "シャ"
+     ],
+     "kun": [
+      "もの"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "地",
+     "meaning": "ground, earth",
+     "on": [
+      "チ",
+      "ジ"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "業",
+     "meaning": "business, vocation, arts, performance",
+     "on": [
+      "ギョウ",
+      "ゴウ"
+     ],
+     "kun": [
+      "わざ"
+     ],
+     "strokes": 13,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "方",
+     "meaning": "direction, person, alternative",
+     "on": [
+      "ホウ"
+     ],
+     "kun": [
+      "かた",
+      "-かた",
+      "-がた"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-002",
+  "level": "N4",
+  "position": 1002,
+  "title": "N4 — Kanji bài 2",
+  "description": "Kanji 11–20 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "新",
+     "meaning": "new",
+     "on": [
+      "シン"
+     ],
+     "kun": [
+      "あたら.しい",
+      "あら.た",
+      "あら-",
+      "にい-"
+     ],
+     "strokes": 13,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "場",
+     "meaning": "location, place",
+     "on": [
+      "ジョウ",
+      "チョウ"
+     ],
+     "kun": [
+      "ば"
+     ],
+     "strokes": 12,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "員",
+     "meaning": "employee, member, number, the one in charge",
+     "on": [
+      "イン"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "立",
+     "meaning": "stand up, rise, set up, erect",
+     "on": [
+      "リツ",
+      "リュウ",
+      "リットル"
+     ],
+     "kun": [
+      "た.つ",
+      "-た.つ",
+      "た.ち-",
+      "た.てる",
+      "-た.てる",
+      "た.て-",
+      "たて-",
+      "-た.て",
+      "-だ.て",
+      "-だ.てる"
+     ],
+     "strokes": 5,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "開",
+     "meaning": "open, unfold, unseal",
+     "on": [
+      "カイ"
+     ],
+     "kun": [
+      "ひら.く",
+      "ひら.き",
+      "-びら.き",
+      "ひら.ける",
+      "あ.く",
+      "あ.ける"
+     ],
+     "strokes": 12,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "手",
+     "meaning": "hand",
+     "on": [
+      "シュ",
+      "ズ"
+     ],
+     "kun": [
+      "て",
+      "て-",
+      "-て",
+      "た-"
+     ],
+     "strokes": 4,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "力",
+     "meaning": "power, strength, strong, strain",
+     "on": [
+      "リョク",
+      "リキ",
+      "リイ"
+     ],
+     "kun": [
+      "ちから"
+     ],
+     "strokes": 2,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "問",
+     "meaning": "question, ask, problem",
+     "on": [
+      "モン"
+     ],
+     "kun": [
+      "と.う",
+      "と.い",
+      "とん"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "代",
+     "meaning": "substitute, change, convert, replace",
+     "on": [
+      "ダイ",
+      "タイ"
+     ],
+     "kun": [
+      "か.わる",
+      "かわ.る",
+      "かわ.り",
+      "か.わり",
+      "-がわ.り",
+      "-が.わり",
+      "か.える",
+      "よ",
+      "しろ"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "明",
+     "meaning": "bright, light",
+     "on": [
+      "メイ",
+      "ミョウ",
+      "ミン"
+     ],
+     "kun": [
+      "あ.かり",
+      "あか.るい",
+      "あか.るむ",
+      "あか.らむ",
+      "あき.らか",
+      "あ.ける",
+      "-あ.け",
+      "あ.く",
+      "あ.くる",
+      "あ.かす"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-003",
+  "level": "N4",
+  "position": 1003,
+  "title": "N4 — Kanji bài 3",
+  "description": "Kanji 21–30 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "動",
+     "meaning": "move, motion, change, confusion",
+     "on": [
+      "ドウ"
+     ],
+     "kun": [
+      "うご.く",
+      "うご.かす"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "京",
+     "meaning": "capital, 10**16",
+     "on": [
+      "キョウ",
+      "ケイ",
+      "キン"
+     ],
+     "kun": [
+      "みやこ"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "目",
+     "meaning": "eye, class, look, insight",
+     "on": [
+      "モク",
+      "ボク"
+     ],
+     "kun": [
+      "め",
+      "-め",
+      "ま-"
+     ],
+     "strokes": 5,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "通",
+     "meaning": "traffic, pass through, avenue, commute",
+     "on": [
+      "ツウ",
+      "ツ"
+     ],
+     "kun": [
+      "とお.る",
+      "とお.り",
+      "-とお.り",
+      "-どお.り",
+      "とお.す",
+      "とお.し",
+      "-どお.し",
+      "かよ.う"
+     ],
+     "strokes": 10,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "言",
+     "meaning": "say, word",
+     "on": [
+      "ゲン",
+      "ゴン"
+     ],
+     "kun": [
+      "い.う",
+      "こと"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "理",
+     "meaning": "logic, arrangement, reason, justice",
+     "on": [
+      "リ"
+     ],
+     "kun": [
+      "ことわり"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "体",
+     "meaning": "body, substance, object, reality",
+     "on": [
+      "タイ",
+      "テイ"
+     ],
+     "kun": [
+      "からだ",
+      "かたち"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "田",
+     "meaning": "rice field, rice paddy",
+     "on": [
+      "デン"
+     ],
+     "kun": [
+      "た"
+     ],
+     "strokes": 5,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "主",
+     "meaning": "lord, chief, master, main thing",
+     "on": [
+      "シュ",
+      "ス",
+      "シュウ"
+     ],
+     "kun": [
+      "ぬし",
+      "おも",
+      "あるじ"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "題",
+     "meaning": "topic, subject",
+     "on": [
+      "ダイ"
+     ],
+     "strokes": 18,
+     "grade": 3
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-004",
+  "level": "N4",
+  "position": 1004,
+  "title": "N4 — Kanji bài 4",
+  "description": "Kanji 31–40 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "意",
+     "meaning": "idea, mind, heart, taste",
+     "on": [
+      "イ"
+     ],
+     "strokes": 13,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "不",
+     "meaning": "negative, non-, bad, ugly",
+     "on": [
+      "フ",
+      "ブ"
+     ],
+     "strokes": 4,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "作",
+     "meaning": "make, production, prepare, build",
+     "on": [
+      "サク",
+      "サ"
+     ],
+     "kun": [
+      "つく.る",
+      "つく.り",
+      "-づく.り"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "用",
+     "meaning": "utilize, business, service, use",
+     "on": [
+      "ヨウ"
+     ],
+     "kun": [
+      "もち.いる"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "度",
+     "meaning": "degrees, occurrence, time, counter for occurrences",
+     "on": [
+      "ド",
+      "ト",
+      "タク"
+     ],
+     "kun": [
+      "たび",
+      "-た.い"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "強",
+     "meaning": "strong",
+     "on": [
+      "キョウ",
+      "ゴウ"
+     ],
+     "kun": [
+      "つよ.い",
+      "つよ.まる",
+      "つよ.める",
+      "し.いる",
+      "こわ.い"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "公",
+     "meaning": "public, prince, official, governmental",
+     "on": [
+      "コウ",
+      "ク"
+     ],
+     "kun": [
+      "おおやけ"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "持",
+     "meaning": "hold, have",
+     "on": [
+      "ジ"
+     ],
+     "kun": [
+      "も.つ",
+      "-も.ち",
+      "も.てる"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "野",
+     "meaning": "plains, field, rustic, civilian life",
+     "on": [
+      "ヤ",
+      "ショ"
+     ],
+     "kun": [
+      "の",
+      "の-"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "以",
+     "meaning": "by means of, because, in view of, compared with",
+     "on": [
+      "イ"
+     ],
+     "kun": [
+      "もっ.て"
+     ],
+     "strokes": 5,
+     "grade": 4
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-005",
+  "level": "N4",
+  "position": 1005,
+  "title": "N4 — Kanji bài 5",
+  "description": "Kanji 41–50 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "思",
+     "meaning": "think",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "おも.う",
+      "おもえら.く",
+      "おぼ.す"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "家",
+     "meaning": "house, home, family, professional",
+     "on": [
+      "カ",
+      "ケ"
+     ],
+     "kun": [
+      "いえ",
+      "や",
+      "うち"
+     ],
+     "strokes": 10,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "世",
+     "meaning": "generation, world, society, public",
+     "on": [
+      "セイ",
+      "セ",
+      "ソウ"
+     ],
+     "kun": [
+      "よ"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "多",
+     "meaning": "many, frequent, much",
+     "on": [
+      "タ"
+     ],
+     "kun": [
+      "おお.い",
+      "まさ.に",
+      "まさ.る"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "正",
+     "meaning": "correct, justice, righteous, 10**40",
+     "on": [
+      "セイ",
+      "ショウ"
+     ],
+     "kun": [
+      "ただ.しい",
+      "ただ.す",
+      "まさ",
+      "まさ.に"
+     ],
+     "strokes": 5,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "安",
+     "meaning": "relax, cheap, low, quiet",
+     "on": [
+      "アン"
+     ],
+     "kun": [
+      "やす.い",
+      "やす.まる",
+      "やす",
+      "やす.らか"
+     ],
+     "strokes": 6,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "院",
+     "meaning": "Inst., institution, temple, mansion",
+     "on": [
+      "イン"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "心",
+     "meaning": "heart, mind, spirit, heart radical (no. 61)",
+     "on": [
+      "シン"
+     ],
+     "kun": [
+      "こころ",
+      "-ごころ"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "界",
+     "meaning": "world, boundary",
+     "on": [
+      "カイ"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "教",
+     "meaning": "teach, faith, doctrine",
+     "on": [
+      "キョウ"
+     ],
+     "kun": [
+      "おし.える",
+      "おそ.わる"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-006",
+  "level": "N4",
+  "position": 1006,
+  "title": "N4 — Kanji bài 6",
+  "description": "Kanji 51–60 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "文",
+     "meaning": "sentence, literature, style, art",
+     "on": [
+      "ブン",
+      "モン"
+     ],
+     "kun": [
+      "ふみ",
+      "あや"
+     ],
+     "strokes": 4,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "元",
+     "meaning": "beginning, former time, origin",
+     "on": [
+      "ゲン",
+      "ガン"
+     ],
+     "kun": [
+      "もと"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "重",
+     "meaning": "heavy, important, esteem, respect",
+     "on": [
+      "ジュウ",
+      "チョウ"
+     ],
+     "kun": [
+      "え",
+      "おも.い",
+      "おも.り",
+      "おも.なう",
+      "かさ.ねる",
+      "かさ.なる",
+      "おも"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "近",
+     "meaning": "near, early, akin, tantamount",
+     "on": [
+      "キン",
+      "コン"
+     ],
+     "kun": [
+      "ちか.い"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "考",
+     "meaning": "consider, think over",
+     "on": [
+      "コウ"
+     ],
+     "kun": [
+      "かんが.える",
+      "かんが.え"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "画",
+     "meaning": "brush-stroke, picture",
+     "on": [
+      "ガ",
+      "カク",
+      "エ",
+      "カイ"
+     ],
+     "kun": [
+      "えが.く",
+      "かく.する",
+      "かぎ.る",
+      "はかりごと",
+      "はか.る"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "海",
+     "meaning": "sea, ocean",
+     "on": [
+      "カイ"
+     ],
+     "kun": [
+      "うみ"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "売",
+     "meaning": "sell",
+     "on": [
+      "バイ"
+     ],
+     "kun": [
+      "う.る",
+      "う.れる"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "知",
+     "meaning": "know, wisdom",
+     "on": [
+      "チ"
+     ],
+     "kun": [
+      "し.る",
+      "し.らせる"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "道",
+     "meaning": "road-way, street, district, journey",
+     "on": [
+      "ドウ",
+      "トウ"
+     ],
+     "kun": [
+      "みち",
+      "いう"
+     ],
+     "strokes": 12,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-007",
+  "level": "N4",
+  "position": 1007,
+  "title": "N4 — Kanji bài 7",
+  "description": "Kanji 61–70 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "集",
+     "meaning": "gather, meet, congregate, swarm",
+     "on": [
+      "シュウ"
+     ],
+     "kun": [
+      "あつ.まる",
+      "あつ.める",
+      "つど.う"
+     ],
+     "strokes": 12,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "別",
+     "meaning": "separate, branch off, diverge, fork",
+     "on": [
+      "ベツ"
+     ],
+     "kun": [
+      "わか.れる",
+      "わ.ける"
+     ],
+     "strokes": 7,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "物",
+     "meaning": "thing, object, matter",
+     "on": [
+      "ブツ",
+      "モツ"
+     ],
+     "kun": [
+      "もの",
+      "もの-"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "使",
+     "meaning": "use, send on a mission, order, messenger",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "つか.う",
+      "つか.い",
+      "-つか.い",
+      "-づか.い"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "品",
+     "meaning": "goods, refinement, dignity, article",
+     "on": [
+      "ヒン",
+      "ホン"
+     ],
+     "kun": [
+      "しな"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "計",
+     "meaning": "plot, plan, scheme, measure",
+     "on": [
+      "ケイ"
+     ],
+     "kun": [
+      "はか.る",
+      "はか.らう"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "死",
+     "meaning": "death, die",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "し.ぬ",
+      "し.に-"
+     ],
+     "strokes": 6,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "特",
+     "meaning": "special",
+     "on": [
+      "トク"
+     ],
+     "strokes": 10,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "私",
+     "meaning": "private, I, me",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "わたくし",
+      "わたし"
+     ],
+     "strokes": 7,
+     "grade": 6
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "始",
+     "meaning": "commence, begin",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "はじ.める",
+      "-はじ.める",
+      "はじ.まる"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-008",
+  "level": "N4",
+  "position": 1008,
+  "title": "N4 — Kanji bài 8",
+  "description": "Kanji 71–80 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "朝",
+     "meaning": "morning, dynasty, regime, epoch",
+     "on": [
+      "チョウ"
+     ],
+     "kun": [
+      "あさ"
+     ],
+     "strokes": 12,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "運",
+     "meaning": "carry, luck, destiny, fate",
+     "on": [
+      "ウン"
+     ],
+     "kun": [
+      "はこ.ぶ"
+     ],
+     "strokes": 12,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "終",
+     "meaning": "end, finish",
+     "on": [
+      "シュウ"
+     ],
+     "kun": [
+      "お.わる",
+      "-お.わる",
+      "おわ.る",
+      "お.える",
+      "つい",
+      "つい.に"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "台",
+     "meaning": "pedestal, a stand, counter for machines and vehicles",
+     "on": [
+      "ダイ",
+      "タイ"
+     ],
+     "kun": [
+      "うてな",
+      "われ",
+      "つかさ"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "広",
+     "meaning": "wide, broad, spacious",
+     "on": [
+      "コウ"
+     ],
+     "kun": [
+      "ひろ.い",
+      "ひろ.まる",
+      "ひろ.める",
+      "ひろ.がる",
+      "ひろ.げる"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "住",
+     "meaning": "dwell, reside, live, inhabit",
+     "on": [
+      "ジュウ",
+      "ヂュウ",
+      "チュウ"
+     ],
+     "kun": [
+      "す.む",
+      "す.まう",
+      "-ず.まい"
+     ],
+     "strokes": 7,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "真",
+     "meaning": "true, reality, Buddhist sect",
+     "on": [
+      "シン"
+     ],
+     "kun": [
+      "ま",
+      "ま-",
+      "まこと"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "有",
+     "meaning": "possess, have, exist, happen",
+     "on": [
+      "ユウ",
+      "ウ"
+     ],
+     "kun": [
+      "あ.る"
+     ],
+     "strokes": 6,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "口",
+     "meaning": "mouth",
+     "on": [
+      "コウ",
+      "ク"
+     ],
+     "kun": [
+      "くち"
+     ],
+     "strokes": 3,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "少",
+     "meaning": "few, little",
+     "on": [
+      "ショウ"
+     ],
+     "kun": [
+      "すく.ない",
+      "すこ.し"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-009",
+  "level": "N4",
+  "position": 1009,
+  "title": "N4 — Kanji bài 9",
+  "description": "Kanji 81–90 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "町",
+     "meaning": "town, village, block, street",
+     "on": [
+      "チョウ"
+     ],
+     "kun": [
+      "まち"
+     ],
+     "strokes": 7,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "料",
+     "meaning": "fee, materials",
+     "on": [
+      "リョウ"
+     ],
+     "strokes": 10,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "工",
+     "meaning": "craft, construction, katakana e radical (no. 48)",
+     "on": [
+      "コウ",
+      "ク",
+      "グ"
+     ],
+     "strokes": 3,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "建",
+     "meaning": "build",
+     "on": [
+      "ケン",
+      "コン"
+     ],
+     "kun": [
+      "た.てる",
+      "た.て",
+      "-だ.て",
+      "た.つ"
+     ],
+     "strokes": 9,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "空",
+     "meaning": "empty, sky, void, vacant",
+     "on": [
+      "クウ"
+     ],
+     "kun": [
+      "そら",
+      "あ.く",
+      "あ.き",
+      "あ.ける",
+      "から",
+      "す.く",
+      "す.かす",
+      "むな.しい"
+     ],
+     "strokes": 8,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "急",
+     "meaning": "hurry, emergency, sudden, steep",
+     "on": [
+      "キュウ"
+     ],
+     "kun": [
+      "いそ.ぐ",
+      "いそ.ぎ",
+      "せ.く"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "止",
+     "meaning": "stop, halt",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "と.まる",
+      "-ど.まり",
+      "と.める",
+      "-と.める",
+      "-ど.め",
+      "とど.める",
+      "とど.め",
+      "とど.まる",
+      "や.める",
+      "や.む",
+      "-や.む",
+      "よ.す",
+      "-さ.す",
+      "-さ.し"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "送",
+     "meaning": "escort, send",
+     "on": [
+      "ソウ"
+     ],
+     "kun": [
+      "おく.る"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "切",
+     "meaning": "cut, cutoff, be sharp",
+     "on": [
+      "セツ",
+      "サイ"
+     ],
+     "kun": [
+      "き.る",
+      "-き.る",
+      "き.り",
+      "-き.り",
+      "-ぎ.り",
+      "き.れる",
+      "-き.れる",
+      "き.れ",
+      "-き.れ",
+      "-ぎ.れ"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "転",
+     "meaning": "revolve, turn around, change",
+     "on": [
+      "テン"
+     ],
+     "kun": [
+      "ころ.がる",
+      "ころ.げる",
+      "ころ.がす",
+      "ころ.ぶ",
+      "まろ.ぶ",
+      "うたた",
+      "うつ.る",
+      "くる.めく"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-010",
+  "level": "N4",
+  "position": 1010,
+  "title": "N4 — Kanji bài 10",
+  "description": "Kanji 91–100 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "研",
+     "meaning": "polish, study of, sharpen",
+     "on": [
+      "ケン"
+     ],
+     "kun": [
+      "と.ぐ"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "足",
+     "meaning": "leg, foot, be sufficient, counter for pairs of footwear",
+     "on": [
+      "ソク"
+     ],
+     "kun": [
+      "あし",
+      "た.りる",
+      "た.る",
+      "た.す"
+     ],
+     "strokes": 7,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "究",
+     "meaning": "research, study",
+     "on": [
+      "キュウ",
+      "ク"
+     ],
+     "kun": [
+      "きわ.める"
+     ],
+     "strokes": 7,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "楽",
+     "meaning": "music, comfort, ease",
+     "on": [
+      "ガク",
+      "ラク",
+      "ゴウ"
+     ],
+     "kun": [
+      "たの.しい",
+      "たの.しむ",
+      "この.む"
+     ],
+     "strokes": 13,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "起",
+     "meaning": "rouse, wake up, get up",
+     "on": [
+      "キ"
+     ],
+     "kun": [
+      "お.きる",
+      "お.こる",
+      "お.こす",
+      "おこ.す",
+      "た.つ"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "着",
+     "meaning": "don, arrive, wear, counter for suits of clothing",
+     "on": [
+      "チャク",
+      "ジャク"
+     ],
+     "kun": [
+      "き.る",
+      "き.せる",
+      "つ.く",
+      "つ.ける"
+     ],
+     "strokes": 12,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "店",
+     "meaning": "store, shop",
+     "on": [
+      "テン"
+     ],
+     "kun": [
+      "みせ",
+      "たな"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "病",
+     "meaning": "ill, sick",
+     "on": [
+      "ビョウ",
+      "ヘイ"
+     ],
+     "kun": [
+      "や.む",
+      "-や.み",
+      "やまい"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "質",
+     "meaning": "substance, quality, matter, temperament",
+     "on": [
+      "シツ",
+      "シチ",
+      "チ"
+     ],
+     "kun": [
+      "たち",
+      "ただ.す",
+      "もと",
+      "わりふ"
+     ],
+     "strokes": 15,
+     "grade": 5
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "待",
+     "meaning": "wait, depend on",
+     "on": [
+      "タイ"
+     ],
+     "kun": [
+      "ま.つ",
+      "-ま.ち"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-011",
+  "level": "N4",
+  "position": 1011,
+  "title": "N4 — Kanji bài 11",
+  "description": "Kanji 101–110 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "試",
+     "meaning": "test, try, attempt, experiment",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "こころ.みる",
+      "ため.す"
+     ],
+     "strokes": 13,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "族",
+     "meaning": "tribe, family",
+     "on": [
+      "ゾク"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "銀",
+     "meaning": "silver",
+     "on": [
+      "ギン"
+     ],
+     "kun": [
+      "しろがね"
+     ],
+     "strokes": 14,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "早",
+     "meaning": "early, fast",
+     "on": [
+      "ソウ",
+      "サッ"
+     ],
+     "kun": [
+      "はや.い",
+      "はや",
+      "はや-",
+      "はや.まる",
+      "はや.める",
+      "さ-"
+     ],
+     "strokes": 6,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "映",
+     "meaning": "reflect, reflection, projection",
+     "on": [
+      "エイ"
+     ],
+     "kun": [
+      "うつ.る",
+      "うつ.す",
+      "は.える",
+      "-ば.え"
+     ],
+     "strokes": 9,
+     "grade": 6
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "親",
+     "meaning": "parent, intimacy, relative, familiarity",
+     "on": [
+      "シン"
+     ],
+     "kun": [
+      "おや",
+      "おや-",
+      "した.しい",
+      "した.しむ"
+     ],
+     "strokes": 16,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "験",
+     "meaning": "verification, effect, testing",
+     "on": [
+      "ケン",
+      "ゲン"
+     ],
+     "kun": [
+      "あかし",
+      "しるし",
+      "ため.す",
+      "ためし"
+     ],
+     "strokes": 18,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "英",
+     "meaning": "England, English, hero, outstanding",
+     "on": [
+      "エイ"
+     ],
+     "kun": [
+      "はなぶさ"
+     ],
+     "strokes": 8,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "医",
+     "meaning": "doctor, medicine",
+     "on": [
+      "イ"
+     ],
+     "kun": [
+      "い.やす",
+      "い.する",
+      "くすし"
+     ],
+     "strokes": 7,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "仕",
+     "meaning": "attend, doing, official, serve",
+     "on": [
+      "シ",
+      "ジ"
+     ],
+     "kun": [
+      "つか.える"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-012",
+  "level": "N4",
+  "position": 1012,
+  "title": "N4 — Kanji bài 12",
+  "description": "Kanji 111–120 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "去",
+     "meaning": "gone, past, quit, leave",
+     "on": [
+      "キョ",
+      "コ"
+     ],
+     "kun": [
+      "さ.る",
+      "-さ.る"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "味",
+     "meaning": "flavor, taste",
+     "on": [
+      "ミ"
+     ],
+     "kun": [
+      "あじ",
+      "あじ.わう"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "写",
+     "meaning": "copy, be photographed, describe",
+     "on": [
+      "シャ",
+      "ジャ"
+     ],
+     "kun": [
+      "うつ.す",
+      "うつ.る",
+      "うつ-",
+      "うつ.し"
+     ],
+     "strokes": 5,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "字",
+     "meaning": "character, letter, word, section of village",
+     "on": [
+      "ジ"
+     ],
+     "kun": [
+      "あざ",
+      "あざな",
+      "-な"
+     ],
+     "strokes": 6,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "答",
+     "meaning": "solution, answer",
+     "on": [
+      "トウ"
+     ],
+     "kun": [
+      "こた.える",
+      "こた.え"
+     ],
+     "strokes": 12,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "夜",
+     "meaning": "night, evening",
+     "on": [
+      "ヤ"
+     ],
+     "kun": [
+      "よ",
+      "よる"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "音",
+     "meaning": "sound, noise",
+     "on": [
+      "オン",
+      "イン",
+      "-ノン"
+     ],
+     "kun": [
+      "おと",
+      "ね"
+     ],
+     "strokes": 9,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "注",
+     "meaning": "pour, irrigate, shed (tears), flow into",
+     "on": [
+      "チュウ"
+     ],
+     "kun": [
+      "そそ.ぐ",
+      "さ.す",
+      "つ.ぐ"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "帰",
+     "meaning": "homecoming, arrive at, lead to, result in",
+     "on": [
+      "キ"
+     ],
+     "kun": [
+      "かえ.る",
+      "かえ.す",
+      "おく.る",
+      "とつ.ぐ"
+     ],
+     "strokes": 10,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "古",
+     "meaning": "old",
+     "on": [
+      "コ"
+     ],
+     "kun": [
+      "ふる.い",
+      "ふる-",
+      "-ふる.す"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-013",
+  "level": "N4",
+  "position": 1013,
+  "title": "N4 — Kanji bài 13",
+  "description": "Kanji 121–130 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "歌",
+     "meaning": "song, sing",
+     "on": [
+      "カ"
+     ],
+     "kun": [
+      "うた",
+      "うた.う"
+     ],
+     "strokes": 14,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "買",
+     "meaning": "buy",
+     "on": [
+      "バイ"
+     ],
+     "kun": [
+      "か.う"
+     ],
+     "strokes": 12,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "悪",
+     "meaning": "bad, vice, rascal, false",
+     "on": [
+      "アク",
+      "オ"
+     ],
+     "kun": [
+      "わる.い",
+      "わる-",
+      "あ.し",
+      "にく.い",
+      "-にく.い",
+      "ああ",
+      "いずくに",
+      "いずくんぞ",
+      "にく.む"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "図",
+     "meaning": "map, drawing, plan, extraordinary",
+     "on": [
+      "ズ",
+      "ト"
+     ],
+     "kun": [
+      "え",
+      "はか.る"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "週",
+     "meaning": "week",
+     "on": [
+      "シュウ"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "室",
+     "meaning": "room, apartment, chamber, greenhouse",
+     "on": [
+      "シツ"
+     ],
+     "kun": [
+      "むろ"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "歩",
+     "meaning": "walk, counter for steps",
+     "on": [
+      "ホ",
+      "ブ",
+      "フ"
+     ],
+     "kun": [
+      "ある.く",
+      "あゆ.む"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "風",
+     "meaning": "wind, air, style, manner",
+     "on": [
+      "フウ",
+      "フ"
+     ],
+     "kun": [
+      "かぜ",
+      "かざ-"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "紙",
+     "meaning": "paper",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "かみ"
+     ],
+     "strokes": 10,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "黒",
+     "meaning": "black",
+     "on": [
+      "コク"
+     ],
+     "kun": [
+      "くろ",
+      "くろ.ずむ",
+      "くろ.い"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-014",
+  "level": "N4",
+  "position": 1014,
+  "title": "N4 — Kanji bài 14",
+  "description": "Kanji 131–140 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "花",
+     "meaning": "flower",
+     "on": [
+      "カ",
+      "ケ"
+     ],
+     "kun": [
+      "はな"
+     ],
+     "strokes": 7,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "春",
+     "meaning": "springtime, spring (season)",
+     "on": [
+      "シュン"
+     ],
+     "kun": [
+      "はる"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "赤",
+     "meaning": "red",
+     "on": [
+      "セキ",
+      "シャク"
+     ],
+     "kun": [
+      "あか",
+      "あか-",
+      "あか.い",
+      "あか.らむ",
+      "あか.らめる"
+     ],
+     "strokes": 7,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "青",
+     "meaning": "blue, green",
+     "on": [
+      "セイ",
+      "ショウ"
+     ],
+     "kun": [
+      "あお",
+      "あお-",
+      "あお.い"
+     ],
+     "strokes": 8,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "館",
+     "meaning": "building, mansion, large building, palace",
+     "on": [
+      "カン"
+     ],
+     "kun": [
+      "やかた",
+      "たて"
+     ],
+     "strokes": 16,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "屋",
+     "meaning": "roof, house, shop, dealer",
+     "on": [
+      "オク"
+     ],
+     "kun": [
+      "や"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "色",
+     "meaning": "color",
+     "on": [
+      "ショク",
+      "シキ"
+     ],
+     "kun": [
+      "いろ"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "走",
+     "meaning": "run",
+     "on": [
+      "ソウ"
+     ],
+     "kun": [
+      "はし.る"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "秋",
+     "meaning": "autumn",
+     "on": [
+      "シュウ"
+     ],
+     "kun": [
+      "あき",
+      "とき"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "夏",
+     "meaning": "summer",
+     "on": [
+      "カ",
+      "ガ",
+      "ゲ"
+     ],
+     "kun": [
+      "なつ"
+     ],
+     "strokes": 10,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-015",
+  "level": "N4",
+  "position": 1015,
+  "title": "N4 — Kanji bài 15",
+  "description": "Kanji 141–150 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "習",
+     "meaning": "learn",
+     "on": [
+      "シュウ",
+      "ジュ"
+     ],
+     "kun": [
+      "なら.う",
+      "なら.い"
+     ],
+     "strokes": 11,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "駅",
+     "meaning": "station",
+     "on": [
+      "エキ"
+     ],
+     "strokes": 14,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "洋",
+     "meaning": "ocean, sea, foreign, Western style",
+     "on": [
+      "ヨウ"
+     ],
+     "strokes": 9,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "旅",
+     "meaning": "trip, travel",
+     "on": [
+      "リョ"
+     ],
+     "kun": [
+      "たび"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "服",
+     "meaning": "clothing, admit, obey, discharge",
+     "on": [
+      "フク"
+     ],
+     "strokes": 8,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "夕",
+     "meaning": "evening",
+     "on": [
+      "セキ"
+     ],
+     "kun": [
+      "ゆう"
+     ],
+     "strokes": 3,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "借",
+     "meaning": "borrow, rent",
+     "on": [
+      "シャク"
+     ],
+     "kun": [
+      "か.りる"
+     ],
+     "strokes": 10,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "曜",
+     "meaning": "weekday",
+     "on": [
+      "ヨウ"
+     ],
+     "strokes": 18,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "飲",
+     "meaning": "drink, smoke, take",
+     "on": [
+      "イン",
+      "オン"
+     ],
+     "kun": [
+      "の.む",
+      "-の.み"
+     ],
+     "strokes": 12,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "肉",
+     "meaning": "meat",
+     "on": [
+      "ニク"
+     ],
+     "kun": [
+      "しし"
+     ],
+     "strokes": 6,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-016",
+  "level": "N4",
+  "position": 1016,
+  "title": "N4 — Kanji bài 16",
+  "description": "Kanji 151–160 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "貸",
+     "meaning": "lend",
+     "on": [
+      "タイ"
+     ],
+     "kun": [
+      "か.す",
+      "か.し-",
+      "かし-"
+     ],
+     "strokes": 12,
+     "grade": 5
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "堂",
+     "meaning": "public chamber, hall",
+     "on": [
+      "ドウ"
+     ],
+     "strokes": 11,
+     "grade": 5
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "鳥",
+     "meaning": "bird, chicken",
+     "on": [
+      "チョウ"
+     ],
+     "kun": [
+      "とり"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "飯",
+     "meaning": "meal, boiled rice",
+     "on": [
+      "ハン"
+     ],
+     "kun": [
+      "めし"
+     ],
+     "strokes": 12,
+     "grade": 4
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "勉",
+     "meaning": "exertion, endeavour, encourage, strive",
+     "on": [
+      "ベン"
+     ],
+     "kun": [
+      "つと.める"
+     ],
+     "strokes": 10,
+     "grade": 3
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "冬",
+     "meaning": "winter",
+     "on": [
+      "トウ"
+     ],
+     "kun": [
+      "ふゆ"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "昼",
+     "meaning": "daytime, noon",
+     "on": [
+      "チュウ"
+     ],
+     "kun": [
+      "ひる"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "茶",
+     "meaning": "tea",
+     "on": [
+      "チャ",
+      "サ"
+     ],
+     "strokes": 9,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "弟",
+     "meaning": "younger brother, faithful service to elders",
+     "on": [
+      "テイ",
+      "ダイ",
+      "デ"
+     ],
+     "kun": [
+      "おとうと"
+     ],
+     "strokes": 7,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "牛",
+     "meaning": "cow",
+     "on": [
+      "ギュウ"
+     ],
+     "kun": [
+      "うし"
+     ],
+     "strokes": 4,
+     "grade": 2
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-kanji-017",
+  "level": "N4",
+  "position": 1017,
+  "title": "N4 — Kanji bài 17",
+  "description": "Kanji 161–166 trong 166 chữ N4 (nghĩa tiếng Anh, xếp theo độ thông dụng).",
+  "status": "published",
+  "source": "Kanji JLPT: KANJIDIC2 (EDRDG) + danh sách cấp theo kanji-data (davidluzgouveia), cấp gốc tanos.co.uk",
+  "license": "CC BY-SA 4.0 (KANJIDIC2, © EDRDG); danh sách cấp: MIT / CC BY (J. Waller) chưa xác minh",
+  "items": [
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "魚",
+     "meaning": "fish",
+     "on": [
+      "ギョ"
+     ],
+     "kun": [
+      "うお",
+      "さかな",
+      "-ざかな"
+     ],
+     "strokes": 11,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "兄",
+     "meaning": "elder brother, big brother",
+     "on": [
+      "ケイ",
+      "キョウ"
+     ],
+     "kun": [
+      "あに"
+     ],
+     "strokes": 5,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "犬",
+     "meaning": "dog",
+     "on": [
+      "ケン"
+     ],
+     "kun": [
+      "いぬ",
+      "いぬ-"
+     ],
+     "strokes": 4,
+     "grade": 1
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "妹",
+     "meaning": "younger sister",
+     "on": [
+      "マイ"
+     ],
+     "kun": [
+      "いもうと"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "姉",
+     "meaning": "elder sister",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "あね",
+      "はは"
+     ],
+     "strokes": 8,
+     "grade": 2
+    }
+   },
+   {
+    "kind": "kanji",
+    "content": {
+     "character": "漢",
+     "meaning": "Sino-, China",
+     "on": [
+      "カン"
+     ],
+     "strokes": 13,
+     "grade": 3
+    }
+   }
+  ]
+ }
+]

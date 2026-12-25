@@ -1,0 +1,182 @@
+[
+ {
+  "slug": "n4-grammar-001",
+  "level": "N4",
+  "position": 2001,
+  "title": "N4 — Ngữ pháp bài 1: kinh nghiệm, ý kiến, bắt buộc",
+  "description": "Từng làm gì, làm đồng thời, nêu suy nghĩ, nghĩa vụ, xin phép, nhận định.",
+  "status": "published",
+  "source": "Nihongo Lab tự biên soạn (ví dụ gốc), cần giáo viên tiếng Nhật rà soát trước khi phát hành rộng",
+  "license": "Nội dung gốc của dự án Nihongo Lab (chủ dự án quyết định giấy phép phát hành)",
+  "items": [
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜たことがあります",
+     "meaning": "Đã từng làm gì (kinh nghiệm)",
+     "connection": "Động từ thể た + ことがあります",
+     "notes": "Phủ định: 〜たことがありません (chưa từng).",
+     "examples": [
+      {
+       "ja": "富士山に登ったことがあります。",
+       "reading": "ふじさんにのぼったことがあります。",
+       "vi": "Tôi đã từng leo núi Phú Sĩ."
+      },
+      {
+       "ja": "すしを食べたことがありません。",
+       "reading": "すしをたべたことがありません。",
+       "vi": "Tôi chưa từng ăn sushi."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ながら",
+     "meaning": "Vừa … vừa … (hai hành động đồng thời)",
+     "connection": "Động từ bỏ ます + ながら",
+     "notes": "Hành động chính nằm ở vế sau; cùng một chủ thể.",
+     "examples": [
+      {
+       "ja": "音楽を聞きながら勉強します。",
+       "reading": "おんがくをききながらべんきょうします。",
+       "vi": "Tôi vừa nghe nhạc vừa học."
+      },
+      {
+       "ja": "歩きながら電話しないでください。",
+       "reading": "あるきながらでんわしないでください。",
+       "vi": "Xin đừng vừa đi bộ vừa nghe điện thoại."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜と思います",
+     "meaning": "Tôi nghĩ rằng …",
+     "connection": "Thể thường + と思います",
+     "notes": "Dùng để nêu ý kiến hoặc phỏng đoán của người nói.",
+     "examples": [
+      {
+       "ja": "明日は雨が降ると思います。",
+       "reading": "あしたはあめがふるとおもいます。",
+       "vi": "Tôi nghĩ ngày mai trời sẽ mưa."
+      },
+      {
+       "ja": "この店は安いと思います。",
+       "reading": "このみせはやすいとおもいます。",
+       "vi": "Tôi nghĩ quán này rẻ."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜なければなりません",
+     "meaning": "Phải làm …",
+     "connection": "Động từ thể ない bỏ い + ければなりません",
+     "notes": "Nghĩa vụ; hội thoại thường nói 〜なきゃ.",
+     "examples": [
+      {
+       "ja": "薬を飲まなければなりません。",
+       "reading": "くすりをのまなければなりません。",
+       "vi": "Tôi phải uống thuốc."
+      },
+      {
+       "ja": "明日、早く起きなければなりません。",
+       "reading": "あした、はやくおきなければなりません。",
+       "vi": "Ngày mai tôi phải dậy sớm."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜てもいいです",
+     "meaning": "Được phép làm …; làm … cũng được",
+     "connection": "Động từ thể て + もいいです",
+     "notes": "Câu hỏi 〜てもいいですか dùng để xin phép.",
+     "examples": [
+      {
+       "ja": "ここで写真を撮ってもいいですか。",
+       "reading": "ここでしゃしんをとってもいいですか。",
+       "vi": "Tôi chụp ảnh ở đây được không?"
+      },
+      {
+       "ja": "はい、撮ってもいいですよ。",
+       "reading": "はい、とってもいいですよ。",
+       "vi": "Vâng, bạn chụp được."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ようになります",
+     "meaning": "Trở nên có thể / bắt đầu làm được …",
+     "connection": "Động từ thể từ điển (hoặc khả năng) + ようになります",
+     "notes": "Diễn tả thay đổi trạng thái theo thời gian.",
+     "examples": [
+      {
+       "ja": "日本語が話せるようになりました。",
+       "reading": "にほんごがはなせるようになりました。",
+       "vi": "Tôi đã nói được tiếng Nhật."
+      },
+      {
+       "ja": "毎朝、走るようになりました。",
+       "reading": "まいあさ、はしるようになりました。",
+       "vi": "Tôi đã thành thói quen chạy mỗi sáng."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜そうです (様子)",
+     "meaning": "Trông có vẻ …",
+     "connection": "Tính từ い bỏ い / Tính từ な bỏ な + そうです",
+     "notes": "Dựa vào quan sát trực tiếp. Ngoại lệ: いい → よさそう.",
+     "examples": [
+      {
+       "ja": "この料理はおいしそうです。",
+       "reading": "このりょうりはおいしそうです。",
+       "vi": "Món ăn này trông ngon quá."
+      },
+      {
+       "ja": "彼は元気そうです。",
+       "reading": "かれはげんきそうです。",
+       "vi": "Anh ấy trông có vẻ khỏe."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ので",
+     "meaning": "Vì … nên …",
+     "connection": "Thể thường + ので (danh từ/tính từ な dùng なので)",
+     "notes": "Lý do khách quan, mềm hơn から.",
+     "examples": [
+      {
+       "ja": "雨が降っているので、家にいます。",
+       "reading": "あめがふっているので、いえにいます。",
+       "vi": "Vì trời đang mưa nên tôi ở nhà."
+      },
+      {
+       "ja": "今日は休みなので、ゆっくり寝ました。",
+       "reading": "きょうはやすみなので、ゆっくりねました。",
+       "vi": "Hôm nay được nghỉ nên tôi đã ngủ thong thả."
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

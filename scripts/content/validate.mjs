@@ -1,5 +1,5 @@
 // Kiểm tra dữ liệu content/ trước khi sinh seed. Không phụ thuộc thư viện ngoài.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
@@ -35,6 +35,30 @@ export function validatePractice(sets, file = 'practice') {
   return errors;
 }
 
+const isStrings = (v, max = 20) => Array.isArray(v) && v.length <= max && v.every(x => text(x, 60));
+
+// Kiểm tra phần giàu thông tin của Kanji (âm, số nét) và ngữ pháp (ví dụ).
+function validateRichContent(item, where, file) {
+  const errors = [], c = item.content ?? {};
+  const err = msg => errors.push(`${file}: ${where}: ${msg}`);
+  if (item.kind === 'kanji') {
+    if ([...c.character ?? ''].length !== 1) err('content.character phải đúng một chữ');
+    for (const k of ['on', 'kun']) if (c[k] !== undefined && !isStrings(c[k])) err(`content.${k} phải là mảng chuỗi ngắn`);
+    if (c.strokes !== undefined && !(Number.isInteger(c.strokes) && c.strokes >= 1 && c.strokes <= 40)) err('content.strokes phải là số nguyên 1–40');
+  }
+  if (item.kind === 'grammar') {
+    for (const k of ['connection', 'notes']) if (c[k] !== undefined && !text(c[k], 500)) err(`content.${k} nếu có phải là chuỗi không rỗng`);
+    if (c.examples !== undefined) {
+      if (!Array.isArray(c.examples) || c.examples.length > 8) err('content.examples phải là mảng ≤8 ví dụ');
+      else c.examples.forEach((e, i) => {
+        if (!text(e?.ja, 300) || !text(e?.vi, 300)) err(`ví dụ ${i + 1} cần ja và vi`);
+        if (e?.reading !== undefined && !text(e.reading, 300)) err(`ví dụ ${i + 1}: reading nếu có phải là chuỗi không rỗng`);
+      });
+    }
+  }
+  return errors;
+}
+
 export function validateLesson(lesson, file = 'lesson') {
   const errors = [];
   const err = (where, msg) => errors.push(`${file}: ${where}: ${msg}`);
@@ -51,6 +75,7 @@ export function validateLesson(lesson, file = 'lesson') {
     if (!KINDS[item.kind]) return err(w, `kind phải thuộc ${Object.keys(KINDS).join('/')} (câu hỏi nằm ở content/practice)`);
     if (!STATUSES.includes(item.status ?? lesson.status)) err(w, 'status không hợp lệ');
     for (const key of KINDS[item.kind]) if (!text(item.content?.[key], 500)) err(w, `content.${key} bắt buộc`);
+    errors.push(...validateRichContent(item, w, file));
     if ((item.status ?? lesson.status) === 'published' && !provenance) err(w, 'mục published bắt buộc có source/license ở bài');
   });
   return errors;
@@ -67,6 +92,19 @@ export function validateLessons(lessons, file = 'lessons') {
   return errors;
 }
 
+// Nét viết: mỗi chữ Kanji trong bài phải có ≥1 nét, và nguồn/giấy phép bắt buộc.
+export function validateStrokes(data, lessons, file = 'content/kanji/strokes.json') {
+  const errors = [];
+  if (!text(data?.source, 500) || !text(data?.license, 100)) errors.push(`${file}: thiếu source/license`);
+  const map = data?.strokes ?? {};
+  for (const [ch, paths] of Object.entries(map)) {
+    if ([...ch].length !== 1) errors.push(`${file}: khóa ${ch} phải là một chữ`);
+    if (!Array.isArray(paths) || !paths.length || paths.length > 40 || !paths.every(d => typeof d === 'string' && /^[MmCcSsLlHhVvQqTtAaZz0-9.,\s-]+$/.test(d))) errors.push(`${file}: nét viết của ${ch} không hợp lệ`);
+  }
+  for (const l of lessons) for (const it of l.items) if (it.kind === 'kanji' && !map[it.content.character]) errors.push(`${file}: thiếu nét viết cho ${it.content.character}`);
+  return errors;
+}
+
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const jsonIn = dir => readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => join(dir, f));
 
@@ -77,11 +115,13 @@ export function loadContent(root = 'content') {
     ...practice.flatMap(f => validatePractice(f.data, f.path)),
     ...validateLessons(lessons.flatMap(f => f.data), join(root, 'lessons')),
   ];
-  return { practice, lessons, errors };
+  const kanji = existsSync(join(root, 'kanji', 'strokes.json')) ? readJson(join(root, 'kanji', 'strokes.json')) : null;
+  if (kanji) errors.push(...validateStrokes(kanji, lessons.flatMap(f => f.data)));
+  return { practice, lessons, kanji, errors };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { practice, lessons, errors } = loadContent();
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-  console.log(`content OK: ${practice.length} tệp đề, ${lessons.length} bài`);
+  console.log(`content OK: ${practice.length} tệp đề, ${lessons.reduce((n, f) => n + f.data.length, 0)} bài, ${lessons.reduce((n, f) => n + f.data.reduce((m, l) => m + l.items.length, 0), 0)} mục`);
 }

@@ -131,7 +131,7 @@ Apply thủ công bằng DataGrip: xác định đúng project, kiểm tra hiệ
 
 Anon đọc metadata published; authenticated chỉ đọc profile/lịch sử của mình và gọi RPC theo owner. Các cột snapshot có key không được GRANT SELECT. Không mở answer_keys; không tắt RLS để chữa lỗi quyền.
 
-`npm run seed:generate` kiểm `content/` rồi sinh lại `db/seeds/0002_n3_starter.sql` và `0003_lessons.sql`, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
+`npm run seed:generate` kiểm `content/` rồi sinh lại `db/seeds/0002_n3_starter.sql`, `0003_lessons.sql` và `0004_kanji_strokes.sql`, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
 
 ## Màn hình và API
 
@@ -141,6 +141,7 @@ Anon đọc metadata published; authenticated chỉ đọc profile/lịch sử c
 | `/login`, `/login/recover`, `/login/reset` | Đăng nhập/đăng ký, làm thử, quên mật khẩu/gửi lại xác nhận, đặt mật khẩu mới |
 | `/history` | Hồ sơ cơ bản, đăng xuất, lịch sử phân trang 20 lượt |
 | `/attempts/[id]` | Làm bài khi in_progress; điểm/lời giải khi submitted |
+| `/study`, `/lessons/[id]`, `/kanji/[character]`, `/search`, `/progress` | Bài học (từ vựng, Kanji, ngữ pháp), chi tiết Kanji + thứ tự nét, tra cứu, tiến độ; nút Furigana ở thanh bên |
 | `GET /api/practice-sets` | JSON `{data}` metadata/ready; lỗi chung HTTP 500; no-store |
 | `GET /auth/confirm` | Xác nhận token_hash với type=email rồi redirect cố định |
 

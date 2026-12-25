@@ -110,3 +110,11 @@
 - C1: `import-vocab.mjs` + 8.034 từ N5–N1 (323 bài) từ open-anki-jlpt-decks; seed 0003 sinh multi-row, bài từ vựng xếp sau bài luyện cùng cấp. Migration 0006: `study_cards`, `mistake_book`, `review_log`, `profiles.daily_goal`, trigger sổ lỗi sai, 11 RPC. UI: /today, /study, /lessons, /review, /mistakes, /search; nav 6 mục.
 - Test: npm test 31/31 (study.test.mjs mới; content-model/content cập nhật cho dữ liệu thật), lint/tsc/build đạt, test:ui đủ bộ 68/68 (study.spec.ts 20). Phát hiện khi test: RPC đọc bài chạy invoker bị anon từ chối study_cards → đổi SECURITY DEFINER có lọc published. Giấy phép gốc tanos.co.uk chưa xác minh; chưa apply cloud/Preview.
 
+## 17/12/2026 — D1–D6 Kanji, ngữ pháp, ghi chú, tiến độ, furigana (local)
+- Migration 0007 (`kanji_strokes`, `item_notes`, `get_kanji/search_kanji/save_item_note/progress_overview`, mở rộng `get_lesson/list_lessons/enroll_lesson/due_cards`), seed 0004; import 2.211 Kanji N5–N1 + nét KanjiVG; 20 điểm ngữ pháp N5–N4; `/kanji/[character]`, `/progress`, ghi chú, nút Furigana, tra Kanji ở `/search`.
+- Test: lint/tsc/build đạt, npm test 38/38, test:ui 82/82 (kanji.spec.ts mới). Phát hiện khi test: utility Tailwind đè rule ẩn furigana (chuyển ra ngoài @layer); form React 19 làm ô ghi chú quay về giá trị cũ sau khi lưu (đổi sang ô có điều khiển).
+- Chưa apply cloud/Preview; giấy phép CC BY-SA (KanjiVG, KANJIDIC2) và nội dung ngữ pháp cần người xác nhận.
+
+## 25/12/2026 — G1 Nguồn, điều khoản, riêng tư (local)
+- Thêm `/sources`, `/terms`, `/privacy` và footer pháp lý ở layout (gộp footer trang chủ để không trùng `<footer>`); `tests/ui/legal.spec.ts`.
+- Điều khoản/riêng tư là bản nháp, cần người phụ trách duyệt. Chưa kiểm Preview/Production.

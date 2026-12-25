@@ -64,6 +64,8 @@ async function Today() {
       <div className="rounded-[var(--radius-control)] border border-border bg-surface p-4"><p className="text-detail text-text-muted">Câu sai đang theo dõi</p><p className="mt-1 text-title font-semibold tabular-nums">{s.open_mistakes}</p></div>
     </section>
 
+    <p className="text-detail text-text-muted">Muốn xem bức tranh lớn hơn? <Link className="font-semibold text-primary-pressed underline" href="/progress">Xem tiến độ theo cấp độ và chủ đề</Link>.</p>
+
     <section aria-labelledby="goal-setting" className={`${cardClass} p-5`}>
       <h2 id="goal-setting" className="mb-3 text-heading font-semibold">Điều chỉnh mục tiêu</h2>
       <GoalForm goal={s.goal} />

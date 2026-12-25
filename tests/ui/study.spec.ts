@@ -35,7 +35,7 @@ test('C2/C6: anonymous browses level → lessons → checklist; login prompt rep
 
   await page.getByRole('link', { name: /JLPT N3/ }).click();
   const lessons = page.getByRole('list', { name: 'Bài học N3' });
-  await expect(lessons.getByRole('listitem')).toHaveCount(85);
+  await expect(lessons.getByRole('listitem')).toHaveCount(122);
   await expect(lessons.getByText('Bộ luyện tập · 10 câu').first()).toBeVisible();
   expect(await noOverflow(page)).toBe(true);
 
@@ -77,8 +77,8 @@ test('C7: search by kanji, kana and meaning; empty, no hit and error states', as
   await expect(hits.getByRole('link', { name: /^学校 がっこう/ })).toBeVisible();
   await page.goto('/search?q=school');
   await expect(hits.getByRole('link').first()).toBeVisible();
-  await page.goto('/search?q=%25');
-  await expect(page.getByText('Không thấy “%”')).toBeVisible();
+  await page.goto('/search?q=_');
+  await expect(page.getByText('Không thấy “_”')).toBeVisible();
   await hits.getByRole('link').count();
 
   await page.goto('/search?q=学校');
@@ -112,7 +112,7 @@ test('C3/C5/C6: enroll a lesson, review with keyboard, goal and streak update', 
   await expect(page.getByRole('button', { name: /^Tốt/ })).toHaveCount(0); // chưa lật thì chưa chấm
   await page.screenshot({ path: testInfo.outputPath('review-front.png'), scale: 'css', caret: 'initial' });
   await reveal.click();
-  await expect(page.getByRole('group', { name: 'Bạn nhớ từ này thế nào?' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Bạn nhớ thẻ này thế nào?' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('review-back.png'), scale: 'css', caret: 'initial' });
 
   // "Lại" đưa thẻ về cuối lượt: số thẻ còn lại không giảm.
@@ -152,7 +152,7 @@ test('C3: keyboard Space/1–3 drive the review and a failed save keeps the card
   await page.goto('/review');
   await expect(page.getByRole('button', { name: /Hiện đáp án/ })).toBeFocused(); // đã hydrate
   await page.keyboard.press('Space');
-  await expect(page.getByRole('group', { name: 'Bạn nhớ từ này thế nào?' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Bạn nhớ thẻ này thế nào?' })).toBeVisible();
   await request.post(`${mock}/test/mode`, { data: { mode: 'study-error' } });
   await page.keyboard.press('2');
   await expect(page.getByRole('alert').filter({ hasText: 'Chưa lưu được kết quả' })).toBeVisible();

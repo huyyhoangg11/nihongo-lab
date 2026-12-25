@@ -25,9 +25,10 @@ test('anon browses levels, lessons, lesson items and search; learner RPCs are cl
   const levels = await rpc('list_level_overview');
   assert.deepEqual(levels.map(l => l.level), ['N5', 'N4', 'N3', 'N2', 'N1']);
   assert.equal(levels[0].vocab_count, 716);
-  assert.equal(levels[2].lesson_count, 3 + 82); // 3 bài luyện + 82 bài từ vựng
+  assert.equal(levels[2].lesson_count, 3 + 82 + 37); // 3 bài luyện + 82 bài từ vựng + 37 bài Kanji
+  assert.deepEqual([levels[0].kanji_count, levels[0].grammar_count, levels[1].grammar_count, levels[2].grammar_count], [79, 12, 8, 0]);
   const lessons = await rpc('list_lessons', ['N3']);
-  assert.equal(lessons.length, 85);
+  assert.equal(lessons.length, 122);
   assert.equal(lessons.filter(l => l.practice_set_id).length, 3);
   assert(lessons.every(l => l.enrolled_count === 0 && l.learned_count === 0));
   const detail = await rpc('get_lesson', [lesson]);
