@@ -1,9 +1,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PGlite } from '@electric-sql/pglite';
-const db = new PGlite();
-const sets = JSON.parse(readFileSync('content/n3-starter.json','utf8'));
+import { createDb } from '../scripts/lib/pglite.mjs';
+let db;
+const sets = JSON.parse(readFileSync('content/practice/n3-starter.json','utf8'));
 const A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 async function asUser(user, fn) {
   await db.exec(`SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${user}',false)`);
@@ -12,18 +12,10 @@ async function asUser(user, fn) {
 const rpc = async (name, args=[]) => (await db.query(`SELECT public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) AS value`,args)).rows[0].value;
 let attempt;
 before(async () => {
-  await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth;
-  CREATE TABLE auth.users(id uuid PRIMARY KEY,raw_user_meta_data jsonb);
-  CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
-  GRANT USAGE ON SCHEMA auth TO anon,authenticated; GRANT EXECUTE ON FUNCTION auth.uid() TO anon,authenticated;`);
-  for (const path of ['db/migrations/0001_initial.sql','db/migrations/0002_practice_sets_read_policy.sql','db/migrations/0003_auth_practice.sql','db/seeds/0001_practice_sets_demo.sql','db/seeds/0002_n3_starter.sql']) await db.exec(readFileSync(path,'utf8'));
+  db = await createDb();
   await db.query('INSERT INTO auth.users VALUES ($1,$2),($3,$4)',[A,JSON.stringify({display_name:'  '}),B,JSON.stringify({display_name:'B'})]);
 });
 after(async()=>db.close());
-test('content: 3 × 10, four distinct choices, valid key and explanation',()=>{
- assert.equal(sets.length,3);const ids=new Set();
- for(const s of sets){assert.equal(s.questions.length,10);for(const q of s.questions){assert(!ids.has(q.id));ids.add(q.id);assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(o=>o.content)).size,4);assert(q.options.some(o=>o.id===q.correct_option_id));assert(q.explanation.length>20);}}
-});
 test('anon: only published N3 metadata, empty demo not ready; no answers or RPC grading',async()=>{
  await db.exec('SET ROLE anon');
  try {

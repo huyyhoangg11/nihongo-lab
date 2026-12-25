@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { StartForm } from "@/components/start-form";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { readPublishedN3Sets } from "@/lib/practice-sets/read";
+import { readPublishedN3Sets } from "@/lib/practice/sets";
 
 function PracticeSetsSkeleton() {
   return (
@@ -78,7 +79,7 @@ export default function Home() {
         <h1 className="page-title mt-3 max-w-3xl">Cùng luyện tiếng Nhật N3</h1>
         <p className="mt-4 max-w-2xl text-text-muted">Ôn ngữ pháp, từ vựng và đọc hiểu qua những bộ câu hỏi ngắn.</p>
         <aside className="mt-6 rounded-card border border-border bg-surface-2 p-5 text-detail">
-          Chọn bộ bài, đăng nhập và bắt đầu luyện tập. Bạn sẽ xem điểm và giải thích sau khi nộp.
+          Chọn bộ bài, đăng nhập và bắt đầu luyện tập. Bạn sẽ xem điểm và giải thích sau khi nộp. Chưa muốn đăng ký? <Link href="/login" className="font-semibold text-primary-pressed underline">Làm thử không cần tài khoản</Link>.
         </aside>
         <section id="bo-bai" aria-labelledby="sets-heading" className="mt-8 scroll-mt-28 md:scroll-mt-6">
           <h2 id="sets-heading" className="mb-4 text-heading font-semibold">Bộ bài N3</h2>
@@ -87,7 +88,6 @@ export default function Home() {
           </Suspense>
         </section>
       </main>
-      <footer className="page-shell mx-auto max-w-6xl pb-8 text-detail text-text-muted">Tài liệu luyện tập bổ sung cho người học tiếng Nhật.</footer>
     </div>
   );
 }

@@ -53,6 +53,7 @@ Layout hiện dùng font hệ thống, build không còn tải Google Fonts. `np
 | --- | --- | --- |
 | NEXT_PUBLIC_SUPABASE_URL | Địa chỉ API của project Supabase | `.env.local`; Vercel Preview và Production riêng |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public API key, quyền dữ liệu vẫn do GRANT/RLS/RPC quyết định | `.env.local`; Vercel Preview và Production riêng |
+| GEMINI_API_KEY (+ `GEMINI_MODEL`, hoặc `AI_PROVIDER=openai` + `AI_*`) | Khóa AI, **chỉ server**, không tiền tố NEXT_PUBLIC_ | `.env.local`; Vercel Preview và Production riêng (xem docs/RELEASE.md) |
 
 Không cần service role cho luồng app này. Không commit `.env.local`; không đưa secret vào biến `NEXT_PUBLIC_*`. Env local không tự đồng bộ lên Vercel; thay env Vercel cần deployment mới. Nhánh Git/Preview không tự tạo database riêng.
 
@@ -65,10 +66,10 @@ Không cần service role cho luồng app này. Không commit `.env.local`; khô
 | 3 bộ × 10 câu, bốn lựa chọn và giải thích | JSON nguồn và seed N3 | Test cấu trúc; cần rà chuyên môn mức N3 trước phát hành rộng |
 | Bắt đầu/làm bài/nộp/chấm | Server Actions + SQL RPC transaction | SQL test hai user, sai option, điểm giả, nộp lại; chưa test race nhiều kết nối cloud |
 | Snapshot và lời giải sau nộp | Cột riêng tư trong attempts, RPC có owner check | SQL test sửa đề không đổi kết quả; không cấp đọc answer_keys |
-| Lịch sử cá nhân | `/history`, owner RLS | Fixture kiểm luồng; 50 lượt gần nhất, chưa phân trang |
+| Lịch sử cá nhân | `/history`, owner RLS | Fixture kiểm luồng; 20 lượt/trang, tổng và số đã nộp bằng count |
 | Preview/Production mới | Chưa xác minh | Lần kiểm production 02/11 chỉ xác nhận API baseline trả demo |
 
-MVP ưu tiên luồng hoàn chỉnh và nội dung đúng. Chưa có lưu nháp lựa chọn: reload trước nộp sẽ mất lựa chọn, UI có nhắc. Chưa reset password/resend email UI, công cụ soạn đề, backup/restore được xác minh hoặc CI migration. AI/OCR/nghe/flashcard/lập lịch học/tiếng Anh để sau MVP; tự luận nếu có chỉ là luyện bổ sung, không gọi là phần thi viết JLPT chính thức.
+MVP ưu tiên luồng hoàn chỉnh và nội dung đúng. Lựa chọn tự lưu nháp (migration 0005); có quên mật khẩu/gửi lại xác nhận và làm thử ẩn danh (cần cấu hình Supabase, chưa kiểm cloud). Chưa có công cụ soạn đề, backup/restore được xác minh hoặc CI migration. AI/OCR/nghe/flashcard/lập lịch học/tiếng Anh để sau MVP; tự luận nếu có chỉ là luyện bổ sung, không gọi là phần thi viết JLPT chính thức.
 
 ## Công nghệ và kiến trúc
 
@@ -102,14 +103,14 @@ src/
   components/          Shell điều hướng, form bắt đầu
   lib/supabase/        Anonymous client và SSR session client
   lib/practice/        Xác minh user và kiểu dữ liệu lượt làm
-  lib/practice-sets/   Hàm đọc metadata dùng chung
+  lib/practice/        Kiểu, requireUser và đọc danh sách bộ bài
   proxy.ts             Refresh session cho các đường dẫn riêng tư
-content/               n3-starter.json: nguồn biên soạn (có đáp án, không import vào UI)
-db/migrations/         SQL cấu trúc và quyền, thứ tự 0001 → 0002 → 0003
+content/               practice/ (đề có đáp án, không import vào UI), lessons/ (bài từ vựng/Kanji/ngữ pháp); kiểm bằng npm run content:check
+db/migrations/         SQL cấu trúc và quyền, thứ tự 0001 → 0002 → 0003 → 0004
 db/seeds/              Seed demo viết tay; seed N3 sinh tự động
 scripts/               Demo, API/Auth fixture, generator seed
 tests/                 Test PostgreSQL và test browser desktop/mobile
-public/                Static assets; còn SVG starter cần chủ dự án quyết định giữ/xóa
+public/                Static assets (đã xóa SVG starter không dùng)
 docs/                  Vận hành, kiến trúc, DB, nhật ký, lịch sử và học tập
 AGENTS.md              Quy tắc cộng tác và cập nhật báo cáo
 ```
@@ -123,6 +124,7 @@ Có 8 bảng: `profiles`, `practice_sets`, `questions`, `question_options`, `ans
 | 0001_initial.sql | 8 bảng, constraints/index, bật RLS, revoke quyền web | Cloud theo bàn giao; local test |
 | 0002_practice_sets_read_policy.sql | SELECT metadata published cho anon/authenticated | Cloud theo bàn giao; baseline API từng chạy; local test |
 | 0003_auth_practice.sql | Profile, owner policies, grants theo cột, snapshot/RPC | Local test; cloud chưa có bằng chứng apply |
+| 0004_content_model.sql | levels/lessons/items, RLS, đồng bộ từ practice_sets | Local test (PGlite); chưa apply cloud |
 | Seed 0001 | Một demo published và một draft | Cloud theo bàn giao; local test |
 | Seed 0002 N3 | 30 câu từ JSON | Local test; cloud chưa có bằng chứng apply |
 
@@ -130,16 +132,17 @@ Apply thủ công bằng DataGrip: xác định đúng project, kiểm tra hiệ
 
 Anon đọc metadata published; authenticated chỉ đọc profile/lịch sử của mình và gọi RPC theo owner. Các cột snapshot có key không được GRANT SELECT. Không mở answer_keys; không tắt RLS để chữa lỗi quyền.
 
-`npm run seed:generate` sinh lại `db/seeds/0002_n3_starter.sql` từ JSON, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
+`npm run seed:generate` kiểm `content/` rồi sinh lại `db/seeds/0002_n3_starter.sql`, `0003_lessons.sql` và `0004_kanji_strokes.sql`, **không apply DB**. Seed dùng ON CONFLICT DO NOTHING nên sửa JSON không cập nhật bản ghi đã tồn tại. File seed sinh tự động được giữ nguyên trong lượt format SQL này.
 
 ## Màn hình và API
 
 | Đường dẫn | Chức năng |
 | --- | --- |
 | `/` | Danh sách N3 và bắt đầu/tiếp tục bộ ready |
-| `/login` | Form đăng nhập hoặc đăng ký |
-| `/history` | Hồ sơ cơ bản, đăng xuất, 50 lượt gần nhất |
+| `/login`, `/login/recover`, `/login/reset` | Đăng nhập/đăng ký, làm thử, quên mật khẩu/gửi lại xác nhận, đặt mật khẩu mới |
+| `/history` | Hồ sơ cơ bản, đăng xuất, lịch sử phân trang 20 lượt |
 | `/attempts/[id]` | Làm bài khi in_progress; điểm/lời giải khi submitted |
+| `/study`, `/lessons/[id]`, `/kanji/[character]`, `/search`, `/progress` | Bài học (từ vựng, Kanji, ngữ pháp), chi tiết Kanji + thứ tự nét, tra cứu, tiến độ; nút Furigana ở thanh bên |
 | `GET /api/practice-sets` | JSON `{data}` metadata/ready; lỗi chung HTTP 500; no-store |
 | `GET /auth/confirm` | Xác nhận token_hash với type=email rồi redirect cố định |
 
@@ -158,7 +161,8 @@ Các script thật trong `package.json`:
 | `npm run test:ui` | Playwright desktop và mobile với fixture |
 | `npm run build` | Production build, gồm TypeScript |
 | `npm start` | Phục vụ bản build local |
-| `npm run seed:generate` | Sinh file seed N3 từ JSON |
+| `npm run content:check` | Kiểm schema dữ liệu `content/` |
+| `npm run seed:generate` | Kiểm rồi sinh seed N3 + bài học |
 
 Trước browser test, cài browser nếu thiếu bằng `npx playwright install chromium`, dừng demo trên cổng 3100/54339 rồi chạy `npm run test:ui`. Tests không apply cloud. Kết quả và ngày chạy ghi trong [STATUS](docs/STATUS.md), [CHANGELOG](docs/CHANGELOG.md); không dùng kết quả fixture thay xác minh email/JWT/PostgREST/race cloud.
 

@@ -1,0 +1,278 @@
+[
+ {
+  "slug": "n5-grammar-001",
+  "level": "N5",
+  "position": 2001,
+  "title": "N5 — Ngữ pháp bài 1: câu cơ bản",
+  "description": "Câu khẳng định, câu hỏi, sở hữu, tân ngữ, di chuyển và sở thích.",
+  "status": "published",
+  "source": "Nihongo Lab tự biên soạn (ví dụ gốc), cần giáo viên tiếng Nhật rà soát trước khi phát hành rộng",
+  "license": "Nội dung gốc của dự án Nihongo Lab (chủ dự án quyết định giấy phép phát hành)",
+  "items": [
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "N1 は N2 です",
+     "meaning": "N1 là N2 (câu khẳng định lịch sự)",
+     "connection": "Danh từ + は + danh từ + です",
+     "notes": "は đọc là \"wa\" khi làm trợ từ chủ đề.",
+     "examples": [
+      {
+       "ja": "わたしは学生です。",
+       "reading": "わたしはがくせいです。",
+       "vi": "Tôi là học sinh."
+      },
+      {
+       "ja": "これは本です。",
+       "reading": "これはほんです。",
+       "vi": "Đây là quyển sách."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ですか",
+     "meaning": "Câu hỏi lịch sự (thêm か ở cuối câu)",
+     "connection": "Câu lịch sự + か",
+     "notes": "Không cần dấu hỏi; か đã báo hiệu câu hỏi.",
+     "examples": [
+      {
+       "ja": "田中さんは先生ですか。",
+       "reading": "たなかさんはせんせいですか。",
+       "vi": "Anh Tanaka là giáo viên phải không?"
+      },
+      {
+       "ja": "これは何ですか。",
+       "reading": "これはなんですか。",
+       "vi": "Đây là cái gì?"
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "N1 の N2",
+     "meaning": "N2 của N1 (sở hữu, thuộc về)",
+     "connection": "Danh từ + の + danh từ",
+     "notes": "の nối hai danh từ, danh từ thứ hai là phần chính.",
+     "examples": [
+      {
+       "ja": "これはわたしの本です。",
+       "reading": "これはわたしのほんです。",
+       "vi": "Đây là sách của tôi."
+      },
+      {
+       "ja": "先生の名前は山田です。",
+       "reading": "せんせいのなまえはやまだです。",
+       "vi": "Tên của thầy/cô giáo là Yamada."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "N を V",
+     "meaning": "Trợ từ を đánh dấu tân ngữ của động từ",
+     "connection": "Danh từ + を + động từ",
+     "notes": "を phát âm là \"o\".",
+     "examples": [
+      {
+       "ja": "毎日、水を飲みます。",
+       "reading": "まいにち、みずをのみます。",
+       "vi": "Mỗi ngày tôi uống nước."
+      },
+      {
+       "ja": "朝ご飯を食べます。",
+       "reading": "あさごはんをたべます。",
+       "vi": "Tôi ăn sáng."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "N に 行きます",
+     "meaning": "Đi đến nơi chốn N",
+     "connection": "Danh từ chỉ nơi + に + 行きます",
+     "notes": "Có thể dùng へ thay に với nghĩa gần như nhau.",
+     "examples": [
+      {
+       "ja": "明日、学校に行きます。",
+       "reading": "あした、がっこうにいきます。",
+       "vi": "Ngày mai tôi đi đến trường."
+      },
+      {
+       "ja": "日曜日に図書館へ行きます。",
+       "reading": "にちようびにとしょかんへいきます。",
+       "vi": "Chủ nhật tôi đi thư viện."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "N が 好きです",
+     "meaning": "Thích N",
+     "connection": "Danh từ + が + 好きです",
+     "notes": "Đối tượng được thích đi với が, không dùng を.",
+     "examples": [
+      {
+       "ja": "わたしは犬が好きです。",
+       "reading": "わたしはいぬがすきです。",
+       "vi": "Tôi thích chó."
+      },
+      {
+       "ja": "妹は音楽が好きです。",
+       "reading": "いもうとはおんがくがすきです。",
+       "vi": "Em gái tôi thích âm nhạc."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n5-grammar-002",
+  "level": "N5",
+  "position": 2002,
+  "title": "N5 — Ngữ pháp bài 2: mời, muốn, nhờ",
+  "description": "Rủ rê, bày tỏ mong muốn, nhờ vả và hành động đang diễn ra.",
+  "status": "published",
+  "source": "Nihongo Lab tự biên soạn (ví dụ gốc), cần giáo viên tiếng Nhật rà soát trước khi phát hành rộng",
+  "license": "Nội dung gốc của dự án Nihongo Lab (chủ dự án quyết định giấy phép phát hành)",
+  "items": [
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ませんか",
+     "meaning": "Mời nhẹ nhàng: \"…không?\"",
+     "connection": "Động từ bỏ ます + ませんか",
+     "notes": "Mềm hơn ましょう vì để người nghe quyết định.",
+     "examples": [
+      {
+       "ja": "一緒に食べませんか。",
+       "reading": "いっしょにたべませんか。",
+       "vi": "Cùng ăn không?"
+      },
+      {
+       "ja": "明日、映画を見ませんか。",
+       "reading": "あした、えいがをみませんか。",
+       "vi": "Ngày mai cùng xem phim không?"
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ましょう",
+     "meaning": "Rủ cùng làm: \"…nhé / cùng … nào\"",
+     "connection": "Động từ bỏ ます + ましょう",
+     "notes": "Dùng khi đề xuất mạnh hơn ませんか.",
+     "examples": [
+      {
+       "ja": "一緒に行きましょう。",
+       "reading": "いっしょにいきましょう。",
+       "vi": "Cùng đi nào."
+      },
+      {
+       "ja": "ここで休みましょう。",
+       "reading": "ここでやすみましょう。",
+       "vi": "Nghỉ ở đây nhé."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜たいです",
+     "meaning": "Muốn làm gì (mong muốn của người nói)",
+     "connection": "Động từ bỏ ます + たいです",
+     "notes": "Thường dùng cho ngôi thứ nhất; tân ngữ có thể dùng が hoặc を.",
+     "examples": [
+      {
+       "ja": "日本に行きたいです。",
+       "reading": "にほんにいきたいです。",
+       "vi": "Tôi muốn đi Nhật Bản."
+      },
+      {
+       "ja": "水を飲みたいです。",
+       "reading": "みずをのみたいです。",
+       "vi": "Tôi muốn uống nước."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜てください",
+     "meaning": "Hãy làm …, xin hãy …",
+     "connection": "Động từ thể て + ください",
+     "notes": "Lời nhờ vả lịch sự nhưng khá trực tiếp.",
+     "examples": [
+      {
+       "ja": "ここに名前を書いてください。",
+       "reading": "ここになまえをかいてください。",
+       "vi": "Xin hãy viết tên vào đây."
+      },
+      {
+       "ja": "ゆっくり話してください。",
+       "reading": "ゆっくりはなしてください。",
+       "vi": "Xin hãy nói chậm thôi."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ています",
+     "meaning": "Đang làm gì (hành động đang diễn ra)",
+     "connection": "Động từ thể て + います",
+     "notes": "Còn dùng để chỉ trạng thái kéo dài, ví dụ 住んでいます (đang sống).",
+     "examples": [
+      {
+       "ja": "今、本を読んでいます。",
+       "reading": "いま、ほんをよんでいます。",
+       "vi": "Bây giờ tôi đang đọc sách."
+      },
+      {
+       "ja": "東京に住んでいます。",
+       "reading": "とうきょうにすんでいます。",
+       "vi": "Tôi đang sống ở Tokyo."
+      }
+     ]
+    }
+   },
+   {
+    "kind": "grammar",
+    "content": {
+     "pattern": "〜ないでください",
+     "meaning": "Xin đừng làm …",
+     "connection": "Động từ thể ない + でください",
+     "notes": "Dùng khi nhắc nhở hoặc cấm đoán lịch sự.",
+     "examples": [
+      {
+       "ja": "ここで写真を撮らないでください。",
+       "reading": "ここでしゃしんをとらないでください。",
+       "vi": "Xin đừng chụp ảnh ở đây."
+      },
+      {
+       "ja": "教室で食べないでください。",
+       "reading": "きょうしつでたべないでください。",
+       "vi": "Xin đừng ăn trong lớp học."
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

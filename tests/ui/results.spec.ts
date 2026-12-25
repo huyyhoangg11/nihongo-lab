@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
 // Answer keys stay in the Node test runner, never imported by app/browser code.
-const sets = JSON.parse(readFileSync('content/n3-starter.json', 'utf8')) as {
+const sets = JSON.parse(readFileSync('content/practice/n3-starter.json', 'utf8')) as {
   questions: { id: string; correct_option_id: string; explanation: string; options: { id: string; content: string }[] }[]
 }[];
 const questions = sets.flatMap(set => set.questions);
@@ -65,7 +65,12 @@ test('mixed result opens the right explanation with focus, resize and scroll sup
   await expect(dialog.getByText(/^Bạn chọn:/)).toContainText(wrong.content);
   await expect(dialog.getByText(/^Đáp án:/)).toContainText(second.options.find(option => option.id === second.correct_option_id)!.content);
   await expect(dialog.getByRole('region', { name: 'Giải thích' })).toContainText(second.explanation);
-  for (const key of ['Tab', 'Shift+Tab']) { await page.keyboard.press(key); await expect(close).toBeFocused(); }
+  // Focus xoay vòng giữa Đóng và Hỏi AI, không thoát ra nền.
+  const askAi = dialog.getByRole('button', { name: 'Hỏi AI giải thích' });
+  await page.keyboard.press('Tab'); await expect(askAi).toBeFocused();
+  await page.keyboard.press('Tab'); await expect(close).toBeFocused();
+  await page.keyboard.press('Shift+Tab'); await expect(askAi).toBeFocused();
+  await page.keyboard.press('Shift+Tab'); await expect(close).toBeFocused();
   await page.locator('.nav-link').first().evaluate((link: HTMLElement) => link.focus());
   await expect(close).toBeFocused();
   await expect(dialog).toHaveCSS('transform', 'none');

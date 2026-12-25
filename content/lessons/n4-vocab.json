@@ -1,0 +1,5545 @@
+[
+ {
+  "slug": "n4-vocab-001",
+  "level": "N4",
+  "position": 1,
+  "title": "N4 — Từ vựng bài 1",
+  "description": "Từ 1–25 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "踏む",
+     "meaning": "to step on, to tread on",
+     "reading": "ふむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～区",
+     "meaning": "~ district, ~ ward, ~ borough",
+     "reading": "～く"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "すっと",
+     "meaning": "straight, quickly"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "盗む",
+     "meaning": "to steal; to rob",
+     "reading": "ぬすむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "大抵",
+     "meaning": "generally, usually",
+     "reading": "たいてい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "とうとう",
+     "meaning": "finally, at last"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ガソリン",
+     "meaning": "gasoline, petrol"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "鳴る",
+     "meaning": "to sound, to ring (v.i.)",
+     "reading": "なる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "しっかり",
+     "meaning": "firmly, steady"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "生きる",
+     "meaning": "to live",
+     "reading": "いきる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "苦い",
+     "meaning": "bitter",
+     "reading": "にがい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "沸く",
+     "meaning": "to boil, to grow hot",
+     "reading": "わく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "意見",
+     "meaning": "opinion, view, idea",
+     "reading": "いけん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "やはり; やっぱり",
+     "meaning": "as I thought, absolutely"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "漫画",
+     "meaning": "comic (book), cartoon",
+     "reading": "まんが"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ステレオ",
+     "meaning": "stereo"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "医学",
+     "meaning": "medical science",
+     "reading": "いがく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "テキスト",
+     "meaning": "text; text book"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～月",
+     "meaning": "month",
+     "reading": "～つき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "折る",
+     "meaning": "to snap, to break; to bend",
+     "reading": "おる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～会",
+     "meaning": "~ meeting",
+     "reading": "～かい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "うかがう",
+     "meaning": "to ask"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "聞こえる",
+     "meaning": "to be heard, to be audible",
+     "reading": "きこえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "僕",
+     "meaning": "I (used by men towards those of equal or lower status)",
+     "reading": "ぼく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "必ず",
+     "meaning": "surely, certainly",
+     "reading": "かならず"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-002",
+  "level": "N4",
+  "position": 2,
+  "title": "N4 — Từ vựng bài 2",
+  "description": "Từ 26–50 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "壊す",
+     "meaning": "to break, to break down",
+     "reading": "こわす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "怒る",
+     "meaning": "to get angry; to scold angrily",
+     "reading": "おこる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "床屋",
+     "meaning": "barber's (shop)",
+     "reading": "とこや"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "オートバイ",
+     "meaning": "motorcycle (lit: auto-bi(ke))"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "運動",
+     "meaning": "exercise",
+     "reading": "うんどうする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "止む",
+     "meaning": "to cease, to stop",
+     "reading": "やむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "もし",
+     "meaning": "if"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "表",
+     "meaning": "surface; front; outside",
+     "reading": "おもて"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "大学生",
+     "meaning": "college student, university student",
+     "reading": "だいがくせい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "運転手",
+     "meaning": "driver (by occupation)",
+     "reading": "うんてんしゅ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "予習",
+     "meaning": "preparation of lessons (for class)",
+     "reading": "よしゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "心配",
+     "meaning": "worry, concern",
+     "reading": "しんぱいする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "別",
+     "meaning": "distinction, different",
+     "reading": "べつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "非常に",
+     "meaning": "extremely; very",
+     "reading": "ひじょうに"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お宅",
+     "meaning": "(someone else's) house; home -- polite word for 家 (いえ) --",
+     "reading": "おたく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "柔らかい",
+     "meaning": "soft (in reference to texture), tender",
+     "reading": "やわらかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "拾う",
+     "meaning": "to pick up (something), to find",
+     "reading": "ひろう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～ございます",
+     "meaning": "to be (polite), to exist"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "気",
+     "meaning": "spirit, mood",
+     "reading": "き"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "比べる",
+     "meaning": "to compare",
+     "reading": "くらべる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ほとんど",
+     "meaning": "mostly, almost"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "つもり",
+     "meaning": "intention, plan"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "郊外",
+     "meaning": "suburb, outskirts",
+     "reading": "こうがい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "だめ",
+     "meaning": "useless, no good, hopeless"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "売り場",
+     "meaning": "place where things are sold",
+     "reading": "うりば"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-003",
+  "level": "N4",
+  "position": 3,
+  "title": "N4 — Từ vựng bài 3",
+  "description": "Từ 51–75 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "正月",
+     "meaning": "New Year, New Year's Day",
+     "reading": "しょうがつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "規則",
+     "meaning": "rule, regulation",
+     "reading": "きそく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "うん",
+     "meaning": "yes (informal), all right (ok)"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "発音",
+     "meaning": "pronunciation",
+     "reading": "はつおん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "焼く",
+     "meaning": "to bake, to grill",
+     "reading": "やく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "屋上",
+     "meaning": "rooftop",
+     "reading": "おくじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "失礼",
+     "meaning": "discourtesy, impoliteness; Excuse me",
+     "reading": "しつれい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ごみ",
+     "meaning": "trash, garbage"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アフリカ",
+     "meaning": "Africa"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "点",
+     "meaning": "mark, score, grade; point, dot",
+     "reading": "てん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "一生懸命",
+     "meaning": "very hard (as in \"to work hard\"), with utmost effort",
+     "reading": "いっしょうけんめい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "今度",
+     "meaning": "now, this time, near future, one of these days, next time",
+     "reading": "こんど"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "機会",
+     "meaning": "chance, opportunity",
+     "reading": "きかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "建てる",
+     "meaning": "to build",
+     "reading": "たてる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "複雑",
+     "meaning": "complexity, complication",
+     "reading": "ふくざつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "彼",
+     "meaning": "he, boyfriend",
+     "reading": "かれ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "いらっしゃる",
+     "meaning": "-- honorific expression for いく, くる, and いる --"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "布団",
+     "meaning": "futon",
+     "reading": "ふとん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "大事",
+     "meaning": "important, valuable, serious matter",
+     "reading": "だいじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "贈り物",
+     "meaning": "a gift; a present",
+     "reading": "おくりもの"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "泥棒",
+     "meaning": "thief; burglar",
+     "reading": "どろぼう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～製",
+     "meaning": "made in ~",
+     "reading": "～せい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "注意",
+     "meaning": "caution, attention",
+     "reading": "ちゅうい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "台風",
+     "meaning": "typhoon",
+     "reading": "たいふう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "日",
+     "meaning": "sun, sunshine, day",
+     "reading": "ひ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-004",
+  "level": "N4",
+  "position": 4,
+  "title": "N4 — Từ vựng bài 4",
+  "description": "Từ 76–100 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～軒",
+     "meaning": "counter for houses",
+     "reading": "～けん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "そう",
+     "meaning": "really, (is that) so; yes, right"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "通る",
+     "meaning": "to pass (by), to go through",
+     "reading": "とおる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "過ぎる",
+     "meaning": "to exceed, to go beyond",
+     "reading": "すぎる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "レポート; リポート",
+     "meaning": "report"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "葉",
+     "meaning": "leaf",
+     "reading": "は"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "必要",
+     "meaning": "necessary",
+     "reading": "ひつよう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "課長",
+     "meaning": "section manager",
+     "reading": "かちょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "地震",
+     "meaning": "earthquake",
+     "reading": "じしん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "すると",
+     "meaning": "and, then"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "止める",
+     "meaning": "to end, to stop",
+     "reading": "やめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ガラス",
+     "meaning": "glass, pane"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～学部",
+     "meaning": "department of a university",
+     "reading": "～がくぶ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "厳しい",
+     "meaning": "hard; rigorous; strict",
+     "reading": "きびしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "エスカレーター",
+     "meaning": "escalator"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "人口",
+     "meaning": "population",
+     "reading": "じんこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "月",
+     "meaning": "moon",
+     "reading": "つき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "絹",
+     "meaning": "silk",
+     "reading": "きぬ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ちっとも",
+     "meaning": "not at all (neg. verb)"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "深い",
+     "meaning": "deep, profound",
+     "reading": "ふかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "壊れる",
+     "meaning": "to be broken, to break",
+     "reading": "こわれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "揺れる",
+     "meaning": "to shake, to sway",
+     "reading": "ゆれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "落る",
+     "meaning": "to fall, to drop",
+     "reading": "おちる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "できるだけ",
+     "meaning": "if at all possible, as much as possible"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "悲しい",
+     "meaning": "sad, sorrowful",
+     "reading": "かなしい"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-005",
+  "level": "N4",
+  "position": 5,
+  "title": "N4 — Từ vựng bài 5",
+  "description": "Từ 101–125 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "中学校",
+     "meaning": "junior high school pupil",
+     "reading": "ちゅうがっこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ガス",
+     "meaning": "gas"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "祈る",
+     "meaning": "to pray; to wish",
+     "reading": "いのる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "盛ん",
+     "meaning": "prosperous, active, thriving",
+     "reading": "さかん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アルバイト",
+     "meaning": "part-time job"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "起こす",
+     "meaning": "to wake (someone) up",
+     "reading": "おこす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "致す",
+     "meaning": "-- extra-modest expression for する --",
+     "reading": "いたす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "噛む",
+     "meaning": "to bite, to chew",
+     "reading": "かむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "赤ちゃん",
+     "meaning": "baby, infant",
+     "reading": "あかちゃん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "浅い",
+     "meaning": "shallow, superficial",
+     "reading": "あさい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "嘘",
+     "meaning": "lie",
+     "reading": "うそ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "小説",
+     "meaning": "novel",
+     "reading": "しょうせつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "親",
+     "meaning": "a parent",
+     "reading": "おや"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "それに",
+     "meaning": "moreover; besides"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "西洋",
+     "meaning": "the West, Western countries",
+     "reading": "せいよう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "思う",
+     "meaning": "to think, to feel",
+     "reading": "おもう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "パート (タイム)",
+     "meaning": "part time (esp. female part time employees)"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "時代",
+     "meaning": "age, period, epoch, era",
+     "reading": "じだい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "申し上げる",
+     "meaning": "(humble)to say, to tell",
+     "reading": "もうしあげる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～式",
+     "meaning": "~ ceremony; ~ style",
+     "reading": "～しき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "出席",
+     "meaning": "attendance",
+     "reading": "しゅっせきする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～家",
+     "meaning": "person who is specialized in ~",
+     "reading": "～か"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "迎える",
+     "meaning": "to welcome; to meet; to greet",
+     "reading": "むかえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "触る",
+     "meaning": "to touch, to feel",
+     "reading": "さわる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "建て",
+     "meaning": "~ storied, separate housing",
+     "reading": "～だて"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-006",
+  "level": "N4",
+  "position": 6,
+  "title": "N4 — Từ vựng bài 6",
+  "description": "Từ 126–150 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "社長",
+     "meaning": "president of a company",
+     "reading": "しゃちょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "動物園",
+     "meaning": "zoo",
+     "reading": "どうぶつえん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "捕まえる",
+     "meaning": "to catch, to arrest",
+     "reading": "つかまえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "季節",
+     "meaning": "season (in reference to weather)",
+     "reading": "きせつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "寄る",
+     "meaning": "to stop by",
+     "reading": "よる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "決まる",
+     "meaning": "to be set; fixed (v.i.)",
+     "reading": "きまる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "開く",
+     "meaning": "to open; to hold (an event)",
+     "reading": "ひらく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "逃げる",
+     "meaning": "to escape, to run away",
+     "reading": "にげる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "だから",
+     "meaning": "so; therefore"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "残念",
+     "meaning": "regret; regrettable",
+     "reading": "ざんねん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "畳",
+     "meaning": "tatami mat (Japanese straw mat)",
+     "reading": "たたみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "丁寧",
+     "meaning": "polite, courteous, careful",
+     "reading": "ていねい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "地理",
+     "meaning": "geography",
+     "reading": "ちり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "さっき",
+     "meaning": "a little while ago"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "怖い",
+     "meaning": "scary, frightening",
+     "reading": "こわい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "包む",
+     "meaning": "to wrap, to cover",
+     "reading": "つつむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "なるべく",
+     "meaning": "if possible, as much as possible"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "無理",
+     "meaning": "unreasonable, impossible",
+     "reading": "むり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "サンドイッチ",
+     "meaning": "sandwich"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "会議室",
+     "meaning": "conference room",
+     "reading": "かいぎしつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "品物",
+     "meaning": "goods",
+     "reading": "しなもの"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "人形",
+     "meaning": "doll, figure",
+     "reading": "にんぎょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "利用",
+     "meaning": "use, utilization",
+     "reading": "りよう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "飾る",
+     "meaning": "to decorate, to adorn",
+     "reading": "かざる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "止める",
+     "meaning": "to stop (something)",
+     "reading": "とめる"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-007",
+  "level": "N4",
+  "position": 7,
+  "title": "N4 — Từ vựng bài 7",
+  "description": "Từ 151–175 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "恥ずかしい",
+     "meaning": "ashamed, embarrassed",
+     "reading": "はずかしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "いくら～ても",
+     "meaning": "however much one may ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "用事",
+     "meaning": "business to take care of; tasks; errands",
+     "reading": "ようじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ビル",
+     "meaning": "(abbr.) building"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "けんかする",
+     "meaning": "quarrel"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "頑張る",
+     "meaning": "to try one's best, to try hard, to persist",
+     "reading": "がんばる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "投げる",
+     "meaning": "to pitch, to cast away",
+     "reading": "なげる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "故障",
+     "meaning": "breakdown",
+     "reading": "こしょうする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "力",
+     "meaning": "strength, power",
+     "reading": "ちから"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "受ける",
+     "meaning": "to take (an examination, interview, etc.); to receive",
+     "reading": "うける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "気分",
+     "meaning": "feeling, mood",
+     "reading": "きぶん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "間違える",
+     "meaning": "to make a mistake",
+     "reading": "まちがえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "そんな",
+     "meaning": "such, like that, that sort of"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "星",
+     "meaning": "star",
+     "reading": "ほし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "場合",
+     "meaning": "case, situation",
+     "reading": "ばあい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "やっと",
+     "meaning": "at last, finally"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "足りる",
+     "meaning": "to be sufficient; to be enough",
+     "reading": "たりる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "行う",
+     "meaning": "to carry out; to conduct (typically used in written language)",
+     "reading": "おこなう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ぶどう",
+     "meaning": "grapes"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "無くなる",
+     "meaning": "to disappear, to get lost",
+     "reading": "なくなる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "準備",
+     "meaning": "prepare",
+     "reading": "じゅんびする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "世界",
+     "meaning": "world",
+     "reading": "せかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "住所",
+     "meaning": "address; place of residence",
+     "reading": "じゅうしょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "再来月",
+     "meaning": "the month after next",
+     "reading": "さらいげつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "林",
+     "meaning": "woods, forest",
+     "reading": "はやし"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-008",
+  "level": "N4",
+  "position": 8,
+  "title": "N4 — Từ vựng bài 8",
+  "description": "Từ 176–200 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "倍",
+     "meaning": "double",
+     "reading": "ばい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "痩せる",
+     "meaning": "to lose weight",
+     "reading": "やせる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "線",
+     "meaning": "line, wire",
+     "reading": "せん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "戦争",
+     "meaning": "war",
+     "reading": "せんそう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "決める",
+     "meaning": "to decide (v.t.)",
+     "reading": "きめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "調べる",
+     "meaning": "to check; to look up; to inquire; to search",
+     "reading": "しらべる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "寝坊",
+     "meaning": "sleeping in late",
+     "reading": "ねぼう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "パパ",
+     "meaning": "papa, daddy"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "光る",
+     "meaning": "to shine, to glitter",
+     "reading": "ひかる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "夫",
+     "meaning": "husband",
+     "reading": "おっと"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "雲",
+     "meaning": "cloud",
+     "reading": "くも"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "坂",
+     "meaning": "slope, hill",
+     "reading": "さか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～(て) しまう",
+     "meaning": "to end up ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "飛行場",
+     "meaning": "airport",
+     "reading": "ひこうじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "柔道",
+     "meaning": "judo",
+     "reading": "じゅうどう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "決して",
+     "meaning": "never",
+     "reading": "けっして"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "事務所",
+     "meaning": "office",
+     "reading": "じむしょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "連絡",
+     "meaning": "communication, contact, connection",
+     "reading": "れんらく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "小学校",
+     "meaning": "elementary school",
+     "reading": "しょうがっこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "客",
+     "meaning": "guest, customer",
+     "reading": "きゃく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "昔",
+     "meaning": "old days; past",
+     "reading": "むかし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "美しい",
+     "meaning": "beautiful, lovely",
+     "reading": "うつくしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "捨てる",
+     "meaning": "throw away (trash), dump, discard",
+     "reading": "すてる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "なさる",
+     "meaning": "-- honorific expression for する --"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "事",
+     "meaning": "thing(s), matter(s), fact",
+     "reading": "こと"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-009",
+  "level": "N4",
+  "position": 9,
+  "title": "N4 — Từ vựng bài 9",
+  "description": "Từ 201–225 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "どんどん",
+     "meaning": "quickly and steadily; at a rapid pace"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "試合",
+     "meaning": "match, game, competition",
+     "reading": "しあい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "適当",
+     "meaning": "fitness, suitability",
+     "reading": "てきとう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "素晴らしい",
+     "meaning": "wonderful; terrific",
+     "reading": "すばらしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "美術館",
+     "meaning": "art gallery, art museum",
+     "reading": "びじゅつかん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "文法",
+     "meaning": "grammar",
+     "reading": "ぶんぽう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "終わり",
+     "meaning": "end",
+     "reading": "おわり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "壁",
+     "meaning": "wall",
+     "reading": "かべ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "一度",
+     "meaning": "once, one time",
+     "reading": "いちど"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お礼",
+     "meaning": "expression of gratitude; thanking; gift of appreciation; bow",
+     "reading": "おれい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "親切",
+     "meaning": "kindness",
+     "reading": "しんせつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "知らせる",
+     "meaning": "to notify",
+     "reading": "しらせる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "歯医者",
+     "meaning": "dentist",
+     "reading": "はいしゃ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "熱心",
+     "meaning": "enthusiasm",
+     "reading": "ねっしん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "始める",
+     "meaning": "to start, to begin",
+     "reading": "はじめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "もらう",
+     "meaning": "to receive"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "泣く",
+     "meaning": "to cry",
+     "reading": "なく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "治る",
+     "meaning": "to get better; to recover from illness (v.i.)",
+     "reading": "なおる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "熱",
+     "meaning": "fever, temperature",
+     "reading": "ねつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お祭り",
+     "meaning": "festival",
+     "reading": "おまつり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "水道",
+     "meaning": "water service, water line",
+     "reading": "すいどう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "匂い",
+     "meaning": "odor, smell",
+     "reading": "におい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ベル",
+     "meaning": "bell"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "赤ん坊",
+     "meaning": "baby",
+     "reading": "あかんぼう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おかしい",
+     "meaning": "strange; odd; funny"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-010",
+  "level": "N4",
+  "position": 10,
+  "title": "N4 — Từ vựng bài 10",
+  "description": "Từ 226–250 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "事故",
+     "meaning": "accident",
+     "reading": "じこ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "変",
+     "meaning": "strange, odd",
+     "reading": "へん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "辞典",
+     "meaning": "encyclopedia, reference book",
+     "reading": "じてん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "残る",
+     "meaning": "to remain (v.i.), to be left",
+     "reading": "のこる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "立てる",
+     "meaning": "to stand (something) up, to erect (something)",
+     "reading": "たてる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "くれる",
+     "meaning": "to give, to do for"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～員",
+     "meaning": "member of ~",
+     "reading": "～いん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "原因",
+     "meaning": "cause, origin, source",
+     "reading": "げんいん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "驚く",
+     "meaning": "to be surprised, to be astonished",
+     "reading": "おどろく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "いただく",
+     "meaning": "-- extra-modest expression for たべる and のむ; humble expression for もらう --",
+     "reading": "頂く"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "祖母",
+     "meaning": "grandmother",
+     "reading": "そぼ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "場所",
+     "meaning": "place, location",
+     "reading": "ばしょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "答",
+     "meaning": "answer, response",
+     "reading": "こたえ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "もちろん",
+     "meaning": "certainly, of course"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "漬ける",
+     "meaning": "to soak, to moisten, to pickle",
+     "reading": "つける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "受付",
+     "meaning": "reception(ist) desk",
+     "reading": "うけつけ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "内",
+     "meaning": "within, inside",
+     "reading": "うち"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "スクリーン",
+     "meaning": "screen"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "増える",
+     "meaning": "to increase, to multiply",
+     "reading": "ふえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "または",
+     "meaning": "or, otherwise"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "けがする",
+     "meaning": "injury (to animate object), hurt"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "以下",
+     "meaning": "less than, below",
+     "reading": "いか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "選ぶ",
+     "meaning": "to choose; to select",
+     "reading": "えらぶ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～ばかり",
+     "meaning": "just did ~, only"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "心",
+     "meaning": "heart, mind",
+     "reading": "こころ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-011",
+  "level": "N4",
+  "position": 11,
+  "title": "N4 — Từ vựng bài 11",
+  "description": "Từ 251–275 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～だす",
+     "meaning": "to start doing ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "サラダ",
+     "meaning": "salad"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "届ける",
+     "meaning": "to deliver (v.t.)",
+     "reading": "とどける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "挨拶",
+     "meaning": "greet(ing)",
+     "reading": "あいさつする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "景色",
+     "meaning": "scenery, landscape",
+     "reading": "けしき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "確か",
+     "meaning": "if I remember correctly; certain, definite",
+     "reading": "たしか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ステーキ",
+     "meaning": "steak"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "食料品",
+     "meaning": "foodstuff, groceries",
+     "reading": "しょくりょうひん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "森",
+     "meaning": "forest",
+     "reading": "もり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "以内",
+     "meaning": "within, less (no more) than",
+     "reading": "いない"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "予定",
+     "meaning": "plans, arrangement, schedule",
+     "reading": "よてい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "オーバー",
+     "meaning": "overcoat; over, exceeding, exaggeration"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "乾く",
+     "meaning": "to get dry",
+     "reading": "かわく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "石",
+     "meaning": "stone",
+     "reading": "いし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "思い出す",
+     "meaning": "to recall, to remember",
+     "reading": "おもいだす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "踊る",
+     "meaning": "to dance",
+     "reading": "おどる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "細かい",
+     "meaning": "small; fine, minute",
+     "reading": "こまかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "塗る",
+     "meaning": "to paint, to plaster",
+     "reading": "ぬる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ご主人",
+     "meaning": "(your, her) husband",
+     "reading": "ごしゅじん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "珍しい",
+     "meaning": "unusual, rare",
+     "reading": "めずらしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "用",
+     "meaning": "errand, task, business (to take care of)",
+     "reading": "よう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "公務員",
+     "meaning": "government worker, public servant",
+     "reading": "こうむいん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お嬢さん",
+     "meaning": "(someone's) daughter (polite)",
+     "reading": "おじょうさん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "用意",
+     "meaning": "preparation",
+     "reading": "ようい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "探す",
+     "meaning": "to search, to seek, to look for",
+     "reading": "さがす"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-012",
+  "level": "N4",
+  "position": 12,
+  "title": "N4 — Từ vựng bài 12",
+  "description": "Từ 276–300 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "形",
+     "meaning": "shape",
+     "reading": "かたち"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "運転",
+     "meaning": "driving",
+     "reading": "うんてんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "すっかり",
+     "meaning": "all, completely"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アナウンサー",
+     "meaning": "announcer"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お土産",
+     "meaning": "souvenir",
+     "reading": "おみやげ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "消しゴム",
+     "meaning": "eraser",
+     "reading": "けしゴム"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "旅館",
+     "meaning": "a Japanese inn",
+     "reading": "りょかん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "海岸",
+     "meaning": "coast, seashore",
+     "reading": "かいがん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "寂しい",
+     "meaning": "lonely, lonesome",
+     "reading": "さびしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "火",
+     "meaning": "fire",
+     "reading": "ひ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "育てる",
+     "meaning": "to raise (v.t.); to bring up",
+     "reading": "そだてる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "味噌",
+     "meaning": "miso, bean paste",
+     "reading": "みそ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お祝い",
+     "meaning": "congratulation, celebration",
+     "reading": "おいわい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "乗り物",
+     "meaning": "vehicle",
+     "reading": "のりもの"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "案内",
+     "meaning": "information, guidance",
+     "reading": "あんないする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "通う",
+     "meaning": "to go back and forth; to commute",
+     "reading": "かよう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "連れる",
+     "meaning": "to lead, to take (a person)",
+     "reading": "つれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "技術",
+     "meaning": "technique, technology, skill",
+     "reading": "ぎじゅつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "小鳥",
+     "meaning": "small bird",
+     "reading": "ことり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "下宿",
+     "meaning": "lodging, boarding house",
+     "reading": "げしゅく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ジャム",
+     "meaning": "jam"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "招待",
+     "meaning": "invitation",
+     "reading": "しょうたいする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "鏡",
+     "meaning": "mirror",
+     "reading": "かがみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "はず",
+     "meaning": "it should be so"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "法律",
+     "meaning": "law",
+     "reading": "ほうりつ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-013",
+  "level": "N4",
+  "position": 13,
+  "title": "N4 — Từ vựng bài 13",
+  "description": "Từ 301–325 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "進む",
+     "meaning": "to advance, to proceed",
+     "reading": "すすむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "楽む",
+     "meaning": "to enjoy",
+     "reading": "たのしむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "貿易",
+     "meaning": "trade",
+     "reading": "ぼうえき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "反対",
+     "meaning": "oppose, opposition, resistance",
+     "reading": "はんたい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おる",
+     "meaning": "-- extra-modest expression for いる --"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "申す",
+     "meaning": "-- extra-modest (humble) expression for 言う (いう) --",
+     "reading": "もうす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "試験",
+     "meaning": "an exam",
+     "reading": "しけん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "真面目",
+     "meaning": "diligent, serious",
+     "reading": "まじめ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ごらんになる",
+     "meaning": "-- honorific expression for みる --"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "店員",
+     "meaning": "clerk; shop-employee",
+     "reading": "てんいん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "泊まる",
+     "meaning": "to stay (over night) (v.i.)",
+     "reading": "とまる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "よろしい",
+     "meaning": "(hon.) good, OK, all right"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "今夜",
+     "meaning": "this evening, tonight",
+     "reading": "こんや"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おつり",
+     "meaning": "change; balance of money returned to the purchaser"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "チェックする",
+     "meaning": "check"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "会話",
+     "meaning": "conversation",
+     "reading": "かいわ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "空気",
+     "meaning": "air, atmosphere",
+     "reading": "くうき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "交通",
+     "meaning": "traffic, transportation",
+     "reading": "こうつう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ワープロ",
+     "meaning": "word processor"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "喜ぶ",
+     "meaning": "to rejoice, to be delighted, to be glad",
+     "reading": "よろこぶ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "急行",
+     "meaning": "express train or bus",
+     "reading": "きゅうこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "皆",
+     "meaning": "everyone",
+     "reading": "みな"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "味",
+     "meaning": "flavor, taste",
+     "reading": "あじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "空港",
+     "meaning": "airport",
+     "reading": "くうこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "手袋",
+     "meaning": "glove(s)",
+     "reading": "てぶくろ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-014",
+  "level": "N4",
+  "position": 14,
+  "title": "N4 — Từ vựng bài 14",
+  "description": "Từ 326–350 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "校長",
+     "meaning": "principal, headmaster",
+     "reading": "こうちょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ごちそう",
+     "meaning": "feast, treating (someone)"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "踊り",
+     "meaning": "dance",
+     "reading": "おどり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "興味",
+     "meaning": "interest (in something)",
+     "reading": "きょうみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "引っ越す",
+     "meaning": "to move to a new place of residence",
+     "reading": "ひっこす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "冷房",
+     "meaning": "cooling, air conditioning",
+     "reading": "れいぼう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "都合",
+     "meaning": "circumstances, convenience",
+     "reading": "つごう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "遠慮",
+     "meaning": "restraint, reserve, hesitate",
+     "reading": "えんりょする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "亡くなる",
+     "meaning": "to pass away",
+     "reading": "なくなる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "科学",
+     "meaning": "science",
+     "reading": "かがく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "はっきり",
+     "meaning": "clearly, distinctly"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "差し上げる",
+     "meaning": "-- humble expression for あげる --",
+     "reading": "さしあげる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "気持ち",
+     "meaning": "feeling, sensation, mood",
+     "reading": "きもち"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "祖父",
+     "meaning": "grandfather",
+     "reading": "そふ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "港",
+     "meaning": "harbor, port",
+     "reading": "みなと"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "予約",
+     "meaning": "reservation",
+     "reading": "よやく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "凄い",
+     "meaning": "terrific, great",
+     "reading": "すごい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "入学",
+     "meaning": "entry to school or university",
+     "reading": "にゅうがくする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "片付ける",
+     "meaning": "to (clean) tidy up (v.t.), to put away",
+     "reading": "かたづける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "写す",
+     "meaning": "to copy (v.t.); to photograph",
+     "reading": "うつす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "パソコン",
+     "meaning": "(personal) computer"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "部長",
+     "meaning": "department (division) manager",
+     "reading": "ぶちょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "火事",
+     "meaning": "fire",
+     "reading": "かじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "足す",
+     "meaning": "to add (numbers)",
+     "reading": "たす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "教会",
+     "meaning": "church",
+     "reading": "きょうかい"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-015",
+  "level": "N4",
+  "position": 15,
+  "title": "N4 — Từ vựng bài 15",
+  "description": "Từ 351–375 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "彼ら",
+     "meaning": "they (usually male)",
+     "reading": "かれら"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "一杯",
+     "meaning": "full, to the utmost",
+     "reading": "いっぱい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アメリカ",
+     "meaning": "America, U.S.A."
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "男性",
+     "meaning": "man; male",
+     "reading": "だんせい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "理由",
+     "meaning": "reason",
+     "reading": "りゆう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "生産",
+     "meaning": "production; to produce",
+     "reading": "せいさんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "着物",
+     "meaning": "kimono; Japanese traditional dress",
+     "reading": "きもの"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おもちゃ",
+     "meaning": "a toy"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "暮れる",
+     "meaning": "to get dark, to come to an end",
+     "reading": "くれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "釣る",
+     "meaning": "to fish",
+     "reading": "つる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～ちゃん",
+     "meaning": "suffix for familiar (female) person"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "打つ",
+     "meaning": "to hit, to strike",
+     "reading": "うつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "あんな",
+     "meaning": "such, like that"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "謝る",
+     "meaning": "to apologize",
+     "reading": "あやまる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "昼間",
+     "meaning": "daytime, during the day",
+     "reading": "ひるま"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "教育",
+     "meaning": "education",
+     "reading": "きょういく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "女性",
+     "meaning": "woman",
+     "reading": "じょせい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "米",
+     "meaning": "uncooked rice",
+     "reading": "こめ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "邪魔",
+     "meaning": "hindrance, intrusion",
+     "reading": "じゃま"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "国際",
+     "meaning": "international",
+     "reading": "こくさい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "隅",
+     "meaning": "corner",
+     "reading": "すみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "伺う",
+     "meaning": "humble form of 行く (いく), 聞く (きく) and 来る (くる)",
+     "reading": "うかがう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "再来週",
+     "meaning": "the week after next",
+     "reading": "さらいしゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "夢",
+     "meaning": "a dream",
+     "reading": "ゆめ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "喉",
+     "meaning": "throat",
+     "reading": "のど"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-016",
+  "level": "N4",
+  "position": 16,
+  "title": "N4 — Từ vựng bài 16",
+  "description": "Từ 376–400 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "最近",
+     "meaning": "recently, nowadays, in recent years, most recent, latest",
+     "reading": "さいきん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "周り",
+     "meaning": "surroundings",
+     "reading": "まわり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "歴史",
+     "meaning": "history",
+     "reading": "れきし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "不便",
+     "meaning": "inconvenience",
+     "reading": "ふべん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "血",
+     "meaning": "blood",
+     "reading": "ち"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～続ける",
+     "meaning": "to continue doing ~",
+     "reading": "～つづける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "毛",
+     "meaning": "hair, fur",
+     "reading": "け"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ひどい",
+     "meaning": "terrible, awful, unfair, cruel"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "例えば",
+     "meaning": "for example, e.g.",
+     "reading": "たとえば"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "中々",
+     "meaning": "very, considerably, quite",
+     "reading": "なかなか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "随分",
+     "meaning": "extremely",
+     "reading": "ずいぶん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～やすい",
+     "meaning": "easy to do ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "押し入れ",
+     "meaning": "closet",
+     "reading": "おしいれ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "電灯",
+     "meaning": "electric light",
+     "reading": "でんとう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "叱る",
+     "meaning": "to scold",
+     "reading": "しかる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "サンダル",
+     "meaning": "sandal"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "びっくりする",
+     "meaning": "to be surprised"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "うまい",
+     "meaning": "delicious; skillful; fortunate"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "変える",
+     "meaning": "to change, to alter, to vary",
+     "reading": "かえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "講堂",
+     "meaning": "auditorium",
+     "reading": "こうどう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "子",
+     "meaning": "child",
+     "reading": "こ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "沸かす",
+     "meaning": "to boil",
+     "reading": "わかす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "レジ",
+     "meaning": "register"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "しばらく",
+     "meaning": "little while"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "特に",
+     "meaning": "particularly",
+     "reading": "とくに"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-017",
+  "level": "N4",
+  "position": 17,
+  "title": "N4 — Từ vựng bài 17",
+  "description": "Từ 401–425 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "空く",
+     "meaning": "to open, to become empty (vacant)",
+     "reading": "あく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "計画",
+     "meaning": "plan, project, schedule",
+     "reading": "けいかくする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "通り",
+     "meaning": "~ Street, ~ Avenue",
+     "reading": "とおり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "下着",
+     "meaning": "underwear",
+     "reading": "したぎ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "経済",
+     "meaning": "economics, finance, economy",
+     "reading": "けいざい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "こう",
+     "meaning": "like this, this way"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "是非",
+     "meaning": "certainly, by all means; without fail",
+     "reading": "ぜひ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "裏",
+     "meaning": "reverse side, back",
+     "reading": "うら"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "為",
+     "meaning": "good, advantage, in order to",
+     "reading": "ため"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おいでになる",
+     "meaning": "(hon.) to be"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "変わる",
+     "meaning": "to change (v.i.), to be transformed, to vary",
+     "reading": "かわる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "以外",
+     "meaning": "other than, with the exception of, excepting",
+     "reading": "いがい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "済む",
+     "meaning": "to finish, to end",
+     "reading": "すむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ハンバーグ",
+     "meaning": "hamburger steak"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "市",
+     "meaning": "city",
+     "reading": "し"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "引き出し",
+     "meaning": "drawer",
+     "reading": "ひきだし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "遊び",
+     "meaning": "play",
+     "reading": "あそび"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "支度",
+     "meaning": "preparation",
+     "reading": "したくする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～始める",
+     "meaning": "to start doing ~",
+     "reading": "～はじめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "見える",
+     "meaning": "to be visible; -- polite verb meaning 来る (くる) --",
+     "reading": "みえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "十分",
+     "meaning": "enough",
+     "reading": "じゅうぶん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "音",
+     "meaning": "sound, note",
+     "reading": "おと"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "きっと",
+     "meaning": "surely, definitely, undoubtedly, certainly"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "まず",
+     "meaning": "first (of all), to start with"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "遠く",
+     "meaning": "far away, distant",
+     "reading": "とおく"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-018",
+  "level": "N4",
+  "position": 18,
+  "title": "N4 — Từ vựng bài 18",
+  "description": "Từ 426–450 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "大体",
+     "meaning": "approximately; in most cases; in general; to begin with (same as もともと)",
+     "reading": "だいたい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "折れる",
+     "meaning": "to break, to be folded, to give in; to turn (a corner)",
+     "reading": "おれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "正しい",
+     "meaning": "correct",
+     "reading": "ただしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "輸入",
+     "meaning": "import",
+     "reading": "ゆにゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "返事",
+     "meaning": "reply, answer",
+     "reading": "へんじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "都",
+     "meaning": "metropolitan",
+     "reading": "と"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "産業",
+     "meaning": "industry",
+     "reading": "さんぎょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "伝える",
+     "meaning": "to convey (a message); to tell, to report",
+     "reading": "つたえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お金持ち",
+     "meaning": "rich person",
+     "reading": "かねもち; おかねもち"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "説明",
+     "meaning": "explanation",
+     "reading": "せつめい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "島",
+     "meaning": "island",
+     "reading": "しま"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "道具",
+     "meaning": "tool",
+     "reading": "どうぐ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "滑る",
+     "meaning": "to slide, to slip",
+     "reading": "すべる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "それほど",
+     "meaning": "to that degree; extent"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "以上",
+     "meaning": "more than; this is all",
+     "reading": "いじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～まま",
+     "meaning": "as it is"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "特急",
+     "meaning": "limited express (train faster than an express)",
+     "reading": "とっきゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "プレゼント",
+     "meaning": "present, gift"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～(に) よると",
+     "meaning": "according to ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "妻",
+     "meaning": "wife (humble)",
+     "reading": "つま"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "帰り",
+     "meaning": "return, coming back",
+     "reading": "かえり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "具合",
+     "meaning": "condition, state, health",
+     "reading": "ぐあい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "堅; 硬; 固い",
+     "meaning": "solid, hard, firm",
+     "reading": "かたい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "駐車場",
+     "meaning": "parking lot",
+     "reading": "ちゅうしゃじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "スーツ",
+     "meaning": "suit"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-019",
+  "level": "N4",
+  "position": 19,
+  "title": "N4 — Từ vựng bài 19",
+  "description": "Từ 451–475 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "危険",
+     "meaning": "danger, risk, hazard",
+     "reading": "きけん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "髪",
+     "meaning": "hair",
+     "reading": "かみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "天気予報",
+     "meaning": "weather forecast",
+     "reading": "てんきよほう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "彼女",
+     "meaning": "girlfriend; she",
+     "reading": "かのじょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "間",
+     "meaning": "space, interval",
+     "reading": "あいだ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "卒業",
+     "meaning": "graduation",
+     "reading": "そつぎょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "それで",
+     "meaning": "and (conj.), thereupon, because of that"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "枝",
+     "meaning": "branch, twig",
+     "reading": "えだ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "専門",
+     "meaning": "major; speciality",
+     "reading": "せんもん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "そろそろ",
+     "meaning": "gradually, soon"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "送る",
+     "meaning": "to send, to dispatch",
+     "reading": "おくる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "あげる",
+     "meaning": "to give"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "騒ぐ",
+     "meaning": "to make noise, to clamor",
+     "reading": "さわぐ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "尋ねる",
+     "meaning": "to inquire (same as 質問する)",
+     "reading": "たずねる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "放送",
+     "meaning": "broadcasting",
+     "reading": "ほうそうする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "政治",
+     "meaning": "politics",
+     "reading": "せいじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "市民",
+     "meaning": "citizen",
+     "reading": "しみん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ファックス",
+     "meaning": "fax"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "負ける",
+     "meaning": "to lose (a game) (v.i.), to be defeated",
+     "reading": "まける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "指輪",
+     "meaning": "(finger) ring",
+     "reading": "ゆびわ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "田舎",
+     "meaning": "rural, countryside",
+     "reading": "いなか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "見つける",
+     "meaning": "to discover, to find (v.t.)",
+     "reading": "みつける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "高校生",
+     "meaning": "high school student",
+     "reading": "こうこうせい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "講義",
+     "meaning": "a lecture",
+     "reading": "こうぎ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "そんなに",
+     "meaning": "so much, like that"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-020",
+  "level": "N4",
+  "position": 20,
+  "title": "N4 — Từ vựng bài 20",
+  "description": "Từ 476–500 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "昼休み",
+     "meaning": "lunch break, noon recess",
+     "reading": "ひるやすみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "忘れ物",
+     "meaning": "lost article, something forgotten",
+     "reading": "わすれもの"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "下りる",
+     "meaning": "to get down, to go; come down",
+     "reading": "おりる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "腕",
+     "meaning": "arm (in reference to body)",
+     "reading": "うで"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "訳",
+     "meaning": "reason; explanation",
+     "reading": "わけ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "承知",
+     "meaning": "consent, acceptance",
+     "reading": "しょうちする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "日記",
+     "meaning": "diary, journal",
+     "reading": "にっき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "高校; 高等学校",
+     "meaning": "high school; senior high school",
+     "reading": "こうこう; こうとうがっこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "似る",
+     "meaning": "to resemble, to be similar",
+     "reading": "にる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～おわる",
+     "meaning": "to finish doing ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "暖房",
+     "meaning": "heating",
+     "reading": "だんぼう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "留守",
+     "meaning": "absence; not at home",
+     "reading": "るす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "割合",
+     "meaning": "rate, ratio, percentage",
+     "reading": "わりあい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "寺",
+     "meaning": "Buddhist temple",
+     "reading": "てら"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "慣れる",
+     "meaning": "to grow accustomed to",
+     "reading": "なれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "普通",
+     "meaning": "common; usual",
+     "reading": "ふつう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "手伝う",
+     "meaning": "to help",
+     "reading": "てつだう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "なるほど",
+     "meaning": "I see; I now understand"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "くださる",
+     "meaning": "(hon.) to give, to confer"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "息子",
+     "meaning": "(humble) son",
+     "reading": "むすこ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お子さん",
+     "meaning": "(someone else's) child (polite)",
+     "reading": "おこさん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "会場",
+     "meaning": "venue, meeting place",
+     "reading": "かいじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "笑う",
+     "meaning": "to laugh, to smile",
+     "reading": "わらう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "運ぶ",
+     "meaning": "to transport, to carry",
+     "reading": "はこぶ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "文学",
+     "meaning": "literature",
+     "reading": "ぶんがく"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-021",
+  "level": "N4",
+  "position": 21,
+  "title": "N4 — Từ vựng bài 21",
+  "description": "Từ 501–525 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "光",
+     "meaning": "light",
+     "reading": "ひかり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お見舞い",
+     "meaning": "calling on someone who is ill, visit",
+     "reading": "おみまい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "席",
+     "meaning": "a seat",
+     "reading": "せき"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～様",
+     "meaning": "Mr., Mrs., Ms.",
+     "reading": "～さま"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ご存じ",
+     "meaning": "knowing, acquaintance",
+     "reading": "ごぞんじ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "下る",
+     "meaning": "to descend, to drop, to fall",
+     "reading": "さがる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "字",
+     "meaning": "letter; character",
+     "reading": "じ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アジア",
+     "meaning": "Asia"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "褒める",
+     "meaning": "to praise; to say nice things",
+     "reading": "ほめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "空く",
+     "meaning": "to be empty (in reference to people), to be less crowded",
+     "reading": "すく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "あ",
+     "meaning": "Ah"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "最も",
+     "meaning": "most",
+     "reading": "もっとも"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "合う",
+     "meaning": "to fit, to match",
+     "reading": "あう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～代",
+     "meaning": "~ age; period",
+     "reading": "～だい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "最後",
+     "meaning": "last, end",
+     "reading": "さいご"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "値段",
+     "meaning": "price",
+     "reading": "ねだん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "退院",
+     "meaning": "leaving hospital",
+     "reading": "たいいんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "展覧会",
+     "meaning": "exhibition",
+     "reading": "てんらんかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "久しぶり",
+     "meaning": "it has been a long time; for the first time in a long time",
+     "reading": "ひさしぶり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "カーテン",
+     "meaning": "curtain"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "汽車",
+     "meaning": "train (steam)",
+     "reading": "きしゃ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "遅れる",
+     "meaning": "to (be) become late",
+     "reading": "おくれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "見つかる",
+     "meaning": "to be found (v.i.), to be discovered",
+     "reading": "みつかる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "召し上がる",
+     "meaning": "-- honorific form of 食べる (たべる) and 飲む (のむ) --",
+     "reading": "めしあがる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "太る",
+     "meaning": "to gain weight",
+     "reading": "ふとる"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-022",
+  "level": "N4",
+  "position": 22,
+  "title": "N4 — Từ vựng bài 22",
+  "description": "Từ 526–550 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "注射",
+     "meaning": "injection",
+     "reading": "ちゅうしゃ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "様",
+     "meaning": "way, manner, kind",
+     "reading": "よう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～おき",
+     "meaning": "after every ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "最初",
+     "meaning": "beginning, first",
+     "reading": "さいしょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "御～",
+     "meaning": "honorable ~",
+     "reading": "ご～"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "安心",
+     "meaning": "peace of mind, relief",
+     "reading": "あんしん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "直る",
+     "meaning": "to be fixed",
+     "reading": "なおる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "集める",
+     "meaning": "to collect, to gather (v.t.), to assemble",
+     "reading": "あつめる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "直す",
+     "meaning": "to correct (v.t.); to fix",
+     "reading": "なおす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "続く",
+     "meaning": "to be continued",
+     "reading": "つづく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "先輩",
+     "meaning": "senior members of a group",
+     "reading": "せんぱい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "約束",
+     "meaning": "arrangement, appointment, promise",
+     "reading": "やくそく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "世話",
+     "meaning": "looking after; to look after",
+     "reading": "せわする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "近所",
+     "meaning": "neighborhood",
+     "reading": "きんじょ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "将来",
+     "meaning": "(in the) future; prospects",
+     "reading": "しょうらい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "億",
+     "meaning": "hundred million",
+     "reading": "おく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "数学",
+     "meaning": "mathematics",
+     "reading": "すうがく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "文化",
+     "meaning": "culture",
+     "reading": "ぶんか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "払う",
+     "meaning": "to pay",
+     "reading": "はらう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "習慣",
+     "meaning": "custom (in reference to culture)",
+     "reading": "しゅうかん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "焼ける",
+     "meaning": "to burn, to be roasted",
+     "reading": "やける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "君",
+     "meaning": "you (informal for men)",
+     "reading": "きみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "冷える",
+     "meaning": "to grow cold, to cool down",
+     "reading": "ひえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "点く",
+     "meaning": "to be started, to be switched on",
+     "reading": "つく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "この間",
+     "meaning": "the other day, recently",
+     "reading": "このあいだ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-023",
+  "level": "N4",
+  "position": 23,
+  "title": "N4 — Từ vựng bài 23",
+  "description": "Từ 551–575 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "格好",
+     "meaning": "appearance, manner, shape, form, posture",
+     "reading": "かっこう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "かまう",
+     "meaning": "to mind, to care about, to be concerned about"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "続ける",
+     "meaning": "to continue, to keep up",
+     "reading": "つづける"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "落す",
+     "meaning": "to drop, to lose",
+     "reading": "おとす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "明日",
+     "meaning": "tomorrow",
+     "reading": "あす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "出発",
+     "meaning": "departure",
+     "reading": "しゅっぱつする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "拝見",
+     "meaning": "(humble) (polite) seeing, look at",
+     "reading": "はいけんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "割れる",
+     "meaning": "to break",
+     "reading": "われる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "背中",
+     "meaning": "back (of body)",
+     "reading": "せなか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "新聞社",
+     "meaning": "newspaper company",
+     "reading": "しんぶんしゃ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "いじめる",
+     "meaning": "to bully, to torment"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "回る、回す",
+     "meaning": "to go around, to revolve",
+     "reading": "まわる、まわす"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～君",
+     "meaning": "Mr. (junior) ~, master ~",
+     "reading": "～くん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "おっしゃる",
+     "meaning": "-- honorific expression for いう --"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "眠い",
+     "meaning": "sleepy, drowsy",
+     "reading": "ねむい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "濡れる",
+     "meaning": "to get wet",
+     "reading": "ぬれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "倒れる",
+     "meaning": "to collapse, to break down",
+     "reading": "たおれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "スーパー (マーケット)",
+     "meaning": "supermarket"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アクセサリー",
+     "meaning": "accessory"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "考える",
+     "meaning": "to think (about); to consider",
+     "reading": "かんがえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "向かう",
+     "meaning": "to face, to go towards",
+     "reading": "むかう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "自由",
+     "meaning": "freedom",
+     "reading": "じゆう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "仕方",
+     "meaning": "way (of doing something)",
+     "reading": "しかた"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "首",
+     "meaning": "neck",
+     "reading": "くび"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "程",
+     "meaning": "degree, extent",
+     "reading": "ほど"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-024",
+  "level": "N4",
+  "position": 24,
+  "title": "N4 — Từ vựng bài 24",
+  "description": "Từ 576–600 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "代わり",
+     "meaning": "substitute, replacement",
+     "reading": "かわり"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "失敗",
+     "meaning": "failure, mistake",
+     "reading": "しっぱい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "工業",
+     "meaning": "(manufacturing) industry",
+     "reading": "こうぎょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "移る",
+     "meaning": "to move (from a house); to transfer (from a department); to shift",
+     "reading": "うつる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "スーツケース",
+     "meaning": "suitcase"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ひげ",
+     "meaning": "beard"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "研究室",
+     "meaning": "the professor's office; laboratory",
+     "reading": "けんきゅうしつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "工場",
+     "meaning": "factory",
+     "reading": "こうじょう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "紹介",
+     "meaning": "an introduction",
+     "reading": "しょうかい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "けれど; けれども",
+     "meaning": "but, although"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "舟",
+     "meaning": "ship, boat",
+     "reading": "ふね"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "動く",
+     "meaning": "to move",
+     "reading": "うごく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～(に) ついて",
+     "meaning": "about, concerning"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "コンサート",
+     "meaning": "concert"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "虫",
+     "meaning": "insect",
+     "reading": "むし"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "優しい",
+     "meaning": "kind (person), gentle (person), easy (problem)",
+     "reading": "やさしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "コンピュータ; コンピューター",
+     "meaning": "computer"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "植える",
+     "meaning": "to plant",
+     "reading": "うえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "両方",
+     "meaning": "both sides, both parties",
+     "reading": "りょうほう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "汚れる",
+     "meaning": "to become dirty",
+     "reading": "よごれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "水泳",
+     "meaning": "swimming",
+     "reading": "すいえい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "経験",
+     "meaning": "experience",
+     "reading": "けいけんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "勝つ",
+     "meaning": "to win",
+     "reading": "かつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "砂",
+     "meaning": "sand",
+     "reading": "すな"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "警察",
+     "meaning": "police; police station",
+     "reading": "けいさつ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-025",
+  "level": "N4",
+  "position": 25,
+  "title": "N4 — Từ vựng bài 25",
+  "description": "Từ 601–625 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "取り替える",
+     "meaning": "to exchange, to replace",
+     "reading": "とりかえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "急ぐ",
+     "meaning": "to hurry, to be in a hurry, to rush",
+     "reading": "いそぐ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "簡単",
+     "meaning": "simple",
+     "reading": "かんたん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "参る",
+     "meaning": "humble expression for 行く and 来る",
+     "reading": "まいる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "全然",
+     "meaning": "not at all; wholly, entirely",
+     "reading": "ぜんぜん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "特別",
+     "meaning": "special",
+     "reading": "とくべつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "復習",
+     "meaning": "review (of lessons), revision",
+     "reading": "ふくしゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "間に合う",
+     "meaning": "to be in time for",
+     "reading": "まにあう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "役に立つ",
+     "meaning": "to be helpful, to be useful",
+     "reading": "やくにたつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "もうすぐ",
+     "meaning": "very soon; in a few moments; days"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "真中",
+     "meaning": "middle, center",
+     "reading": "まんなか"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "戻る",
+     "meaning": "to return (v.i.); to come back",
+     "reading": "もどる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "研究",
+     "meaning": "study, research, investigation",
+     "reading": "けんきゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ケーキ",
+     "meaning": "cake"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "草",
+     "meaning": "grass",
+     "reading": "くさ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "込む",
+     "meaning": "to be crowded",
+     "reading": "こむ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "この頃",
+     "meaning": "these days, nowadays",
+     "reading": "このごろ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "訪ねる",
+     "meaning": "to visit",
+     "reading": "たずねる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "下げる",
+     "meaning": "to lower (v.t.); to hang",
+     "reading": "さげる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "花見",
+     "meaning": "cherry-blossom viewing",
+     "reading": "はなみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "途中",
+     "meaning": "on the way, midway",
+     "reading": "とちゅう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "入院",
+     "meaning": "hospitalization",
+     "reading": "にゅういんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "乗り換える",
+     "meaning": "to transfer (trains), to change (bus, train, etc.)",
+     "reading": "のりかえる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "別れる",
+     "meaning": "to part from, to separate",
+     "reading": "わかれる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～町",
+     "meaning": "the town of ~",
+     "reading": "～ちょう"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-026",
+  "level": "N4",
+  "position": 26,
+  "title": "N4 — Từ vựng bài 26",
+  "description": "Từ 626–650 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "安全",
+     "meaning": "safety, security",
+     "reading": "あんぜん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "看護婦",
+     "meaning": "(female) nurse",
+     "reading": "かんごふ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "見物",
+     "meaning": "sightseeing",
+     "reading": "けんぶつ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "相談",
+     "meaning": "consultation",
+     "reading": "そうだんする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ガソリンスタンド",
+     "meaning": "gas station, service station"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "テニス",
+     "meaning": "tennis"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "眠る",
+     "meaning": "to sleep",
+     "reading": "ねむる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "上がる",
+     "meaning": "to rise, to go up",
+     "reading": "あがる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "翻訳",
+     "meaning": "translation",
+     "reading": "ほんやく"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "食事",
+     "meaning": "meal",
+     "reading": "しょくじする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "お陰",
+     "meaning": "thanks or owing to",
+     "reading": "おかげ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "娘",
+     "meaning": "daughter (humble)",
+     "reading": "むすめ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "湯",
+     "meaning": "hot water",
+     "reading": "ゆ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "競争",
+     "meaning": "competition, contest",
+     "reading": "きょうそう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "会議",
+     "meaning": "business meeting; conference",
+     "reading": "かいぎ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "湖",
+     "meaning": "lake",
+     "reading": "みずうみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "集まる",
+     "meaning": "to gather (v.i.), to collect",
+     "reading": "あつまる"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～にくい",
+     "meaning": "difficult to do ~"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "生活",
+     "meaning": "living, life; to live",
+     "reading": "せいかつする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "糸",
+     "meaning": "thread",
+     "reading": "いと"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "関係",
+     "meaning": "relation(ship), connection",
+     "reading": "かんけい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ピアノ",
+     "meaning": "piano"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "～目",
+     "meaning": "number ~ sequence, ~nd; ~th",
+     "reading": "～め"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "番組",
+     "meaning": "broadcast program",
+     "reading": "ばんぐみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "急",
+     "meaning": "urgent, sudden; steep",
+     "reading": "きゅう"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "n4-vocab-027",
+  "level": "N4",
+  "position": 27,
+  "title": "N4 — Từ vựng bài 27",
+  "description": "Từ 651–668 trong 668 từ N4 (nghĩa tiếng Anh).",
+  "status": "published",
+  "source": "Từ vựng JLPT: open-anki-jlpt-decks (jamsinclair, commit 1ad6673), dữ liệu gốc tanos.co.uk (Jonathan Waller)",
+  "license": "MIT (bộ CSV); danh sách gốc CC BY — ghi công J. Waller / tanos.co.uk",
+  "items": [
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "棚",
+     "meaning": "shelves, rack",
+     "reading": "たな"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "木綿",
+     "meaning": "cotton",
+     "reading": "もめん"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "輸出",
+     "meaning": "export",
+     "reading": "ゆしゅつする"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "タイプ",
+     "meaning": "type, style"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "すり",
+     "meaning": "pickpocket"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "嬉しい",
+     "meaning": "to be happy; to be glad",
+     "reading": "うれしい"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "アルコール",
+     "meaning": "alcohol"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "ソフト",
+     "meaning": "soft; soft hat; software"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "神社",
+     "meaning": "Shinto shrine",
+     "reading": "じんじゃ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "大分",
+     "meaning": "fairly well, to a large extent, considerably, pretty much",
+     "reading": "だいぶ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "楽しみ",
+     "meaning": "pleasure, joy",
+     "reading": "たのしみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "趣味",
+     "meaning": "hobby; pastime",
+     "reading": "しゅみ"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "電報",
+     "meaning": "telegram",
+     "reading": "でんぽう"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "家内",
+     "meaning": "(one's own) wife",
+     "reading": "かない"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "指",
+     "meaning": "finger",
+     "reading": "ゆび"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "これから",
+     "meaning": "from now on, after this"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "たまに",
+     "meaning": "occasionally"
+    }
+   },
+   {
+    "kind": "vocab",
+    "content": {
+     "term": "社会",
+     "meaning": "society",
+     "reading": "しゃかい"
+    }
+   }
+  ]
+ }
+]

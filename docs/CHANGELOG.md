@@ -89,3 +89,40 @@
 ## 26/11/2026 — A5 lịch sử (local)
 - Thiết kế lại trang lịch sử với tổng quan, grouped list, nhãn trạng thái, skeleton, lỗi/tải lại và empty state; thêm `tests/ui/history.spec.ts`. Nâng Next.js 16.4.3 → 16.4.6 do cảnh báo bảo mật CLI.
 - Lint/build đạt, npm test 10/10, test:ui 32/32; đã xem ảnh 1440/390px tại `test-results/history-a5-{1440,390}.png`; kiểm resize 767/768/1280/1440px. Tick A5, tiếp theo A6. Chưa kiểm Preview/Production/iOS thật.
+
+## 14/12/2026 — chore: gọn cấu trúc repo
+- Gộp `lib/practice-sets` vào `lib/practice/sets.ts`; xóa 5 SVG starter không dùng; bỏ qua cache aider/tsbuildinfo.
+- `scripts/lib/pglite.mjs` thay hai bản bootstrap trùng lặp (test + mock) và tự nạp mọi `db/migrations|seeds/*.sql` theo tên. npm test 10/10, lint/tsc đạt; không đổi SQL.
+
+## 14/12/2026 — B1–B4 nền móng dữ liệu (local)
+- Thêm ROADMAP, migration 0004 (levels/lessons/items + RLS + đồng bộ từ practice_sets), seed 0003, pipeline `content/` có validator (`npm run content:check`), `content/` tách practice/lessons.
+- npm test 18/18 (thêm content-model 5 test, content 3 test), lint đạt. Không apply cloud; seed 0002 chỉ đổi dòng chú thích.
+
+## 14/12/2026 — A6/A7 đăng nhập và rà soát khả năng truy cập (local)
+- Thiết kế lại `/login`: thẻ, segmented Đăng nhập/Đăng ký, hiện/ẩn mật khẩu, giữ dữ liệu khi lỗi, panel tài khoản khi đã đăng nhập; tiêu đề trang theo route; phím 1–4 chọn đáp án; chữ phụ #6E5F61 và nhãn "Đang làm" đạt AA.
+- `tests/ui/auth.spec.ts` (4 test × 2 viewport). Lint/build đạt, npm test 10/10, test:ui 40/40; ảnh login/signup 1440/390px. Không đổi SQL/action chấm. Chưa kiểm cloud/iOS/trình đọc màn hình.
+
+## 14/12/2026 — B5–B8 lõi luyện tập (local)
+- Migration 0005: `draft_answers`, `save_attempt_draft`, `validate_attempt_answers`; sửa `get_attempt` (ORDER BY theo snapshot) và `start_attempt` (nhận lượt cũ chưa có snapshot). UI tự lưu nháp; lịch sử 20 lượt/trang; `/login/recover`, `/login/reset`; làm thử bằng anonymous sign-in + nâng cấp tài khoản.
+- Test: npm test 23/23 (PGlite: nháp, owner, snapshot), UI `core.spec.ts` 8 case. Fixture mock thêm recover/resend/verify/anonymous/phân trang. Chưa apply 0004/0005 cloud, chưa kiểm email/anonymous/CAPTCHA thật.
+
+## 16/12/2026 — C1–C7 học hằng ngày (local)
+- C1: `import-vocab.mjs` + 8.034 từ N5–N1 (323 bài) từ open-anki-jlpt-decks; seed 0003 sinh multi-row, bài từ vựng xếp sau bài luyện cùng cấp. Migration 0006: `study_cards`, `mistake_book`, `review_log`, `profiles.daily_goal`, trigger sổ lỗi sai, 11 RPC. UI: /today, /study, /lessons, /review, /mistakes, /search; nav 6 mục.
+- Test: npm test 31/31 (study.test.mjs mới; content-model/content cập nhật cho dữ liệu thật), lint/tsc/build đạt, test:ui đủ bộ 68/68 (study.spec.ts 20). Phát hiện khi test: RPC đọc bài chạy invoker bị anon từ chối study_cards → đổi SECURITY DEFINER có lọc published. Giấy phép gốc tanos.co.uk chưa xác minh; chưa apply cloud/Preview.
+
+## 17/12/2026 — D1–D6 Kanji, ngữ pháp, ghi chú, tiến độ, furigana (local)
+- Migration 0007 (`kanji_strokes`, `item_notes`, `get_kanji/search_kanji/save_item_note/progress_overview`, mở rộng `get_lesson/list_lessons/enroll_lesson/due_cards`), seed 0004; import 2.211 Kanji N5–N1 + nét KanjiVG; 20 điểm ngữ pháp N5–N4; `/kanji/[character]`, `/progress`, ghi chú, nút Furigana, tra Kanji ở `/search`.
+- Test: lint/tsc/build đạt, npm test 38/38, test:ui 82/82 (kanji.spec.ts mới). Phát hiện khi test: utility Tailwind đè rule ẩn furigana (chuyển ra ngoài @layer); form React 19 làm ô ghi chú quay về giá trị cũ sau khi lưu (đổi sang ô có điều khiển).
+- Chưa apply cloud/Preview; giấy phép CC BY-SA (KanjiVG, KANJIDIC2) và nội dung ngữ pháp cần người xác nhận.
+
+## 25/12/2026 — G1 Nguồn, điều khoản, riêng tư (local)
+- Thêm `/sources`, `/terms`, `/privacy` và footer pháp lý ở layout (gộp footer trang chủ để không trùng `<footer>`); `tests/ui/legal.spec.ts`.
+- Điều khoản/riêng tư là bản nháp, cần người phụ trách duyệt. Chưa kiểm Preview/Production.
+
+## 25/12/2026 — E1–E8 AI Gemini (local)
+- Migration 0008 (`ai_limits/usage/cache/drafts` + RPC), `src/lib/ai/core.ts`, Hỏi AI trong lời giải, panel Trợ lý AI (sửa câu viết, tạo 3 câu nháp), cảnh báo dữ liệu free tier, cập nhật /privacy; hộp thoại lời giải xoay vòng focus.
+- Test: `ai-db.test.mjs` 8 + `ai.test.mjs` 12, `ai.spec.ts` 2 case; một lần gọi Gemini thật để kiểm provider. Chưa apply cloud/Preview.
+
+## 25/12/2026 — F, H và phần code của G (local)
+- Migration 0009; `/api/ocr`, `/ocr`, `/drafts`, `/my-sets`, `/sets`, `/community`, `/moderation`; nghe phát âm, tập viết Kanji, PWA, provider OpenAI-compatible, `/api/health`, `global-error`, `docs/RELEASE.md`, `scripts/ops/verify-rls.mjs`, smoke test Preview.
+- Test mới: `private-sets.test.mjs` 10, `ai.test.mjs` +4, UI `private-sets/extras.spec.ts`. Header mobile gọn lại (Furigana rút nhãn). Chưa apply cloud/Preview.

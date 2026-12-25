@@ -13,7 +13,7 @@ Chỉ đọc khi cần chọn/triển khai token cho UI. Các bảng dưới là
 | `--primary-pressed` | `#B03A41` | Nút chính đang nhấn |
 | `--primary-tint` | `#FBE4E3` | Nền đáp án được chọn |
 | `--text` | `#2A2224` | Chữ chính |
-| `--text-muted` | `#7B6C6E` | Chữ phụ |
+| `--text-muted` | `#6E5F61` | Chữ phụ |
 | `--border` | `#F0E2E1` | Viền, vạch ngăn trang trí |
 | `--correct` | `#2F9E6B` | Đúng, kèm icon hoặc chữ |
 | `--incorrect` | `#D9822B` | Sai, kèm icon X |

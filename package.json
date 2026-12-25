@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:ui": "playwright test",
     "seed:generate": "node scripts/generate-seed.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "content:check": "node scripts/content/validate.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

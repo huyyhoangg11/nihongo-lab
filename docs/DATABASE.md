@@ -61,7 +61,7 @@ Chưa có migration runner/CI hoặc bằng chứng migration history Supabase C
 - `submit_attempt`: khóa row FOR UPDATE, kiểm chủ sở hữu, validate câu/option từ snapshot, bỏ trống tính sai, tự tính điểm. Cập nhật trạng thái/điểm/lựa chọn trong cùng transaction. Đã nộp thì trả kết quả cũ; web không có quyền update ngoài RPC.
 - Các RPC có SECURITY DEFINER + search_path rỗng, tên bảng/schema đầy đủ. Hàm nội bộ practice_content/content_ready và trigger function bị REVOKE khỏi PUBLIC/anon/authenticated. Không cấp quyền đọc trực tiếp questions/options/answer_keys; đọc câu qua RPC sở hữu lượt để không rò đáp án.
 
-`0002_n3_starter.sql` seed 3 bộ x 10 câu từ `content/n3-starter.json`, sinh bằng `npm run seed:generate`. ID ổn định, không ghi đè dữ liệu đã tồn tại. Sửa JSON rồi generate chỉ đổi file SQL, không tự cập nhật bản ghi cloud đã seed; cần migration nội dung riêng.
+`0002_n3_starter.sql` seed 3 bộ x 10 câu từ `content/practice/n3-starter.json`, sinh bằng `npm run seed:generate`. ID ổn định, không ghi đè dữ liệu đã tồn tại. Sửa JSON rồi generate chỉ đổi file SQL, không tự cập nhật bản ghi cloud đã seed; cần migration nội dung riêng.
 
 Đã apply 0001/0002/0003 và hai seed trên PGlite tạm để test. **Chưa apply 0003/seed N3 lên Supabase cloud.** PGlite test quyền hai user; chưa kiểm race với nhiều kết nối PostgreSQL thật hoặc PostgREST cloud. Backup/restore vẫn chưa xác minh.
 
@@ -74,3 +74,48 @@ Không thấy runner/checksum ledger trong repo. Việc format đổi hash byte 
 Quyền sau 0003: anon gọi list RPC và đọc metadata published; authenticated thêm SELECT profile own, SELECT các cột metadata attempts own, EXECUTE start/get/submit theo owner. Không quyền ghi trực tiếp tám bảng; không quyền SELECT snapshot/answer_keys/questions/options từ web. Definer RPC đọc nội dung bằng quyền hàm, phải có filter/owner check riêng; RLS không thay thế các kiểm tra này.
 
 Phát hiện chưa sửa: get_attempt aggregate câu chưa chỉ rõ ORDER BY; start_attempt có thể trả lượt legacy in_progress không snapshot rồi get_attempt từ chối. Chưa có dữ liệu cloud để xác minh các tình huống đó. Xem REPOSITORY_REVIEW và review nghiệp vụ ở lượt riêng.
+
+## 14/12/2026 — migration 0004 mô hình nội dung (chỉ local PGlite)
+
+Thêm 3 bảng (tổng 11): `levels` (N5…N1), `lessons`, `items` (kind vocab/kanji/grammar/question). Mô hình và kế hoạch chuyển đổi: [ROADMAP](ROADMAP.md). Không sửa bảng cũ; RPC làm bài không đổi.
+
+- `lessons`: `owner_id` NULL = nội dung chung; `practice_set_id` unique nối với bộ cũ; unique `(level, position)` cho nội dung chung; published bắt buộc `source` + `license`.
+- `items`: `content jsonb` kiểm khóa theo kind (CHECK), `question_id` bắt buộc đúng khi kind=question, unique `(lesson_id, position)`; trigger `items_sync_owner` ép `owner_id` theo bài (không tự lan khi đổi chủ bài).
+- `sync_lessons_from_practice_sets()` idempotent, REVOKE khỏi web; bộ published nhưng chưa có câu → bài `draft`. Seed `0003_lessons.sql` (sinh tự động) gọi lại hàm và nạp bài từ `content/lessons/`.
+- RLS: `levels` đọc công khai; `lessons/items` anon+authenticated đọc `published AND owner_id IS NULL`, chủ đọc bài/mục riêng; không GRANT ghi. Mục `question` không chứa đáp án; `answer_keys/questions` vẫn đóng.
+- Test: `tests/content-model.test.mjs` (backfill idempotent, anon/user A/B, hằng ràng buộc, không ghi từ web). Chưa apply cloud; thứ tự 0004 sau 0003, seed 0002 → 0003. Checksum seed 0002 đổi do dòng chú thích đường dẫn (chưa apply cloud).
+- Dọn tài khoản ẩn danh (dùng cho B8, chưa chạy): `DELETE FROM auth.users WHERE is_anonymous AND created_at < now() - interval '30 days';` — chạy bằng quyền quản trị, kiểm số dòng bằng SELECT trước.
+
+## 14/12/2026 — migration 0005 nháp đáp án (chỉ local PGlite)
+
+- `attempts.draft_answers jsonb` — không GRANT cột; đọc/ghi chỉ qua RPC chủ sở hữu. Nháp bị xóa khi nộp.
+- `save_attempt_draft(p_attempt, p_answers)`: SECURITY DEFINER, FOR UPDATE, owner + in_progress; kiểm câu/lựa chọn qua `validate_attempt_answers` (dùng chung với submit). Ghi thay toàn bộ nháp. EXECUTE chỉ authenticated.
+- `get_attempt`: `answers` = nháp khi đang làm, `answers_snapshot` khi đã nộp; câu sắp theo thứ tự snapshot (sửa phát hiện review 04/11). Không trả key/giải thích trước nộp.
+- `start_attempt`: lượt đang làm chưa có snapshot (legacy) được gắn nội dung hiện tại thay vì dẫn tới LEGACY_ATTEMPT (sửa phát hiện review). Cần bộ bài còn `ready`.
+- Test: `tests/attempt-drafts.test.mjs` (5). Apply sau 0004; không có thay đổi phá hủy. Chưa apply cloud.
+- B8: người dùng ẩn danh là vai trò `authenticated` với `is_anonymous=true`; profile do trigger tạo như thường. Dọn định kỳ xem mục 0004.
+
+## 16/12/2026 — migration 0006 học hằng ngày (chỉ local PGlite)
+
+- Bảng mới (RLS bật; authenticated chỉ SELECT dòng của mình, không INSERT/UPDATE/DELETE): `study_cards(user,item,box 0–6,due_on,reps,lapses)`, `mistake_book(user,question,wrong_count,box,due_on,resolved)`, `review_log(kind card|mistake, rating)`. Cột `profiles.daily_goal` 1–200 (không GRANT UPDATE; đổi qua `set_daily_goal`).
+- Trigger `attempts_record_mistakes` (AFTER UPDATE OF status → submitted) ghi câu chọn sai vào sổ; bỏ trống không tính; migration backfill các lượt đã nộp. `record_attempt_mistakes` không cấp cho web.
+- RPC jsonb. Anon+authenticated (SECURITY DEFINER, tự lọc published/owner NULL và chỉ ghép tiến độ `auth.uid()`): `list_level_overview`, `list_lessons`, `get_lesson`; `search_vocab` (invoker). Chỉ authenticated: `enroll_lesson`, `due_cards`, `review_card` (chỉ thẻ đến hạn), `mistake_reviews` (không trả key), `answer_mistake` (trả key/lời giải sau khi chọn), `set_daily_goal`, `today_summary`.
+- `app_today()` = ngày theo Asia/Ho_Chi_Minh; khoảng cách hộp `srs_interval`: 0,1,3,7,14,30,60 ngày. Apply sau 0005, không phá hủy; rollback: DROP trigger/hàm/bảng mới và cột `daily_goal`.
+- Seed 0003 nay 8.034 mục vocab: vị trí bài từ vựng = max(vị trí bài luyện cùng cấp) + position trong content. Test: `tests/study.test.mjs`. Chưa apply cloud; `search_vocab` dùng ILIKE (chưa index trigram).
+
+## 17/12/2026 — migration 0007 Kanji, ngữ pháp, ghi chú, tiến độ (chỉ local PGlite)
+
+- Bảng mới (RLS bật): `kanji_strokes(character, paths jsonb, source, license)` đọc công khai, không ghi từ web; `item_notes(user,item,body ≤2000)` authenticated chỉ SELECT dòng của mình, ghi qua `save_item_note` (rỗng = xóa; chỉ mục xuất bản của bài chung).
+- Mục `kind` = `vocab|kanji|grammar` dùng chung `study_cards`. `CREATE OR REPLACE` cùng chữ ký: `list_level_overview` (+`kanji_count`,`grammar_count`), `list_lessons` (`vocab_count`→`item_count`, +`kind`), `get_lesson` (mọi loại mục, `content` đầy đủ cho Kanji/ngữ pháp, `note`), `enroll_lesson`, `due_cards` (+`kind`,`note`). Hàm mới: `item_term`, `item_reading`, `get_kanji`, `search_kanji` (anon+authenticated), `save_item_note`, `progress_overview` (authenticated).
+- Vị trí bài trong cấp: từ vựng = base+n, Kanji = base+1000+n, ngữ pháp = base+2000+n (content: `position`). Seed 0004 nạp nét viết. Nguồn: KANJIDIC2 (CC BY-SA 4.0), cấp N theo kanji-data (MIT; gốc tanos.co.uk chưa xác minh), KanjiVG r20260714 (CC BY-SA 3.0). Ngữ pháp N5/N4 (20 điểm) do dự án biên soạn, cần giáo viên rà soát.
+- Apply sau 0006; không phá hủy; rollback: DROP hàm/bảng mới, khôi phục 5 hàm từ 0006. Test: `tests/kanji-grammar.test.mjs`. Chưa apply cloud; `search_kanji` quét tuần tự ~2.200 dòng.
+
+## 25/12/2026 — migration 0008 AI: hạn mức, cache, bản nháp (chỉ local PGlite)
+- Bảng `ai_limits` (1 dòng: 3/phút và 15/ngày mỗi người; 8/phút và 200/ngày toàn app; chỉnh bằng SQL), `ai_usage` (pending/ok/error/rate_limited; chỉ pending+ok tính hạn mức), `ai_cache` (riêng từng người), `ai_drafts` (tối đa 20/người). Web chỉ SELECT dòng của mình; ghi qua RPC SECURITY DEFINER `ai_reserve`, `ai_finish`, `save_ai_draft`, `list_ai_drafts`, `delete_ai_draft` (EXECUTE chỉ `authenticated`).
+- Ngày tính theo giờ Thái Bình Dương (Google đặt lại RPD nửa đêm giờ đó). `tests/ai-db.test.mjs` 8 test: giới hạn người/app/phút/ngày, hoàn lượt khi lỗi/429, cache riêng tư, cô lập chủ sở hữu, không ghi trực tiếp, anon bị chặn. **Chưa apply cloud.**
+
+## 25/12/2026 — migration 0009 bộ đề riêng, chia sẻ, đóng góp có kiểm duyệt (chỉ local PGlite)
+- `practice_sets` thêm `owner_id, source, link_shared, visibility, moderation, moderation_note` (CHECK: bộ chung không có owner; công khai chỉ khi `approved`); `profiles.is_moderator` (web không UPDATE được); bảng `set_reports`. Policy đọc `practice_sets` đổi thành `status='published' AND owner_id IS NULL` + đọc bộ của mình; bộ người dùng chỉ đi qua RPC.
+- `can_access_set` + `practice_content` (CREATE OR REPLACE) cho phép: bộ chung N3, chủ sở hữu, bộ chia sẻ link, bộ đã duyệt công khai; `list_practice_sets`/`sync_lessons_from_practice_sets` chỉ lấy bộ chung. `start_attempt` không đổi (lượt đang làm vẫn tiếp tục từ snapshot).
+- RPC: `create_private_set`, `list_my_sets`, `archive_my_set`, `set_link_sharing`, `get_set_info`, `my_trust`, `submit_for_review`, `list_community_sets` (anon được), `list_pending_sets`/`review_set`/`moderate_remove` (chỉ moderator), `report_set` (3 người khác nhau → `removed`), `get/update_ai_draft`, `save_ai_draft` thêm `p_source`. `valid_draft_questions` kiểm cấu trúc ở phía DB.
+- `tests/private-sets.test.mjs` 10 test (cách ly chủ sở hữu/anon, link, trust, kiểm duyệt, báo cáo, lưu trữ, không tự nâng quyền). Stub `auth.users` của PGlite thêm `is_anonymous`. **Chưa apply cloud.**
