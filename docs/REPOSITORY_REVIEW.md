@@ -58,6 +58,8 @@ Secret audit giới hạn: kiểm tên tracked/reachable history không có .env
 - Demo Auth giả lập không xác minh JWT thật, không thể dùng làm chứng nhận an toàn cloud. History chỉ 50 lượt, không lưu lựa chọn nháp; đây là giới hạn hiện có.
 - Nội dung tự biên soạn cần review chuyên môn; test có bốn options/key không chứng minh câu đạt chuẩn N3 hoặc chỉ một đáp án hợp lý.
 
+**Cập nhật 14/12/2026:** hai phát hiện đầu (thứ tự `get_attempt`, lượt legacy trong `start_attempt`) đã được sửa trong migration 0005 và có test PGlite; chưa apply cloud. Lưu nháp và phân trang (giới hạn thứ tư) đã có ở B5/B7.
+
 ## Kiểm tra lượt này
 
 `npm run lint` exit 0. `npm test` trong sandbox chỉ báo một file pass, không đủ để nói 10 ca đã chạy; chạy lại ngoài sandbox hiển thị 10/10 qua. Các SQL được apply vào DB PGlite tạm trong test, không phải cloud. Không chạy build/browser lại vì không sửa app/config Next/dependency; kết quả lịch sử 02/11 vẫn tách riêng.

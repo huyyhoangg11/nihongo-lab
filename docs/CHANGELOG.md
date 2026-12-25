@@ -98,3 +98,11 @@
 - Thêm ROADMAP, migration 0004 (levels/lessons/items + RLS + đồng bộ từ practice_sets), seed 0003, pipeline `content/` có validator (`npm run content:check`), `content/` tách practice/lessons.
 - npm test 18/18 (thêm content-model 5 test, content 3 test), lint đạt. Không apply cloud; seed 0002 chỉ đổi dòng chú thích.
 
+## 14/12/2026 — A6/A7 đăng nhập và rà soát khả năng truy cập (local)
+- Thiết kế lại `/login`: thẻ, segmented Đăng nhập/Đăng ký, hiện/ẩn mật khẩu, giữ dữ liệu khi lỗi, panel tài khoản khi đã đăng nhập; tiêu đề trang theo route; phím 1–4 chọn đáp án; chữ phụ #6E5F61 và nhãn "Đang làm" đạt AA.
+- `tests/ui/auth.spec.ts` (4 test × 2 viewport). Lint/build đạt, npm test 10/10, test:ui 40/40; ảnh login/signup 1440/390px. Không đổi SQL/action chấm. Chưa kiểm cloud/iOS/trình đọc màn hình.
+
+## 14/12/2026 — B5–B8 lõi luyện tập (local)
+- Migration 0005: `draft_answers`, `save_attempt_draft`, `validate_attempt_answers`; sửa `get_attempt` (ORDER BY theo snapshot) và `start_attempt` (nhận lượt cũ chưa có snapshot). UI tự lưu nháp; lịch sử 20 lượt/trang; `/login/recover`, `/login/reset`; làm thử bằng anonymous sign-in + nâng cấp tài khoản.
+- Test: npm test 23/23 (PGlite: nháp, owner, snapshot), UI `core.spec.ts` 8 case. Fixture mock thêm recover/resend/verify/anonymous/phân trang. Chưa apply 0004/0005 cloud, chưa kiểm email/anonymous/CAPTCHA thật.
+

@@ -27,7 +27,7 @@ flowchart LR
 - Auth SSR qua @supabase/ssr 0.12.7, cookie server và `src/proxy.ts` refresh bằng getUser. Không tin user từ cookie/getSession; requireUser xác minh với Auth trước thao tác. Proxy dùng private/no-store, matcher giới hạn trang tài khoản/lịch sử/lượt làm.
 - Các trang riêng tư đặt connection trước client auth và nằm dưới Suspense, tránh đọc thời gian nội bộ thư viện khi prerender. Server Actions xử lý login/start/submit; Next kiểm Origin cho actions.
 - Server gọi RPC với token người dùng, không dùng service role. PostgreSQL lấy auth.uid, kiểm owner và chấm trong transaction. Snapshot riêng trên attempts giữ đề/đáp án khi bắt đầu; get_attempt chỉ trả key/giải thích sau nộp. Không cấp SELECT cột snapshot.
-- UI đơn giản: `/login`, `/history`, `/attempts/[id]`, `/auth/confirm`. Quiz giữ lựa chọn trong state, không lưu nháp khi reload. History giới hạn 50 lượt. Start lặp dùng lại lượt đang làm.
+- UI đơn giản: `/login`, `/history`, `/attempts/[id]`, `/auth/confirm`. Quiz giữ lựa chọn trong state và tự lưu nháp qua RPC `save_attempt_draft` (hàng đợi tuần tự, debounce 400ms; khôi phục từ `get_attempt`). History phân trang 20 lượt (`?page=`, count exact). Auth thêm `/login/recover`, `/login/reset`, làm thử bằng anonymous sign-in; `/auth/confirm` nhận email/signup/email_change/recovery với đích cố định. Start lặp dùng lại lượt đang làm.
 - Danh sách dùng RPC list_practice_sets, ready kiểm đủ nội dung; demo không có câu không được bắt đầu. Cần migration 0003 trước chạy với cloud.
 
 ## Bản đồ thư mục
@@ -90,7 +90,7 @@ Sidebar dùng chung DOM điều hướng, chuyển bố cục bằng CSS tại 7
 
 ## Làm bài A3 — 21/11/2026
 
-Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số câu đã chọn. Submit đầu mở native `dialog.showModal()`; xác nhận mới gọi Server Action hiện có. Dialog là panel phải từ 768px/bottom sheet mobile, giữ cùng DOM khi resize, có vòng Tab/Shift+Tab, Escape/quay lại trả focus, nền inert và khóa scroll; pending khóa lựa chọn/nút/đóng modal. Chặn native reset của form để action trả lỗi không xóa radio trước retry; không lưu nháp sau reload. CSS tôn trọng safe area/reduced motion. Fixture local thêm chế độ lỗi submit để kiểm phục hồi; không đổi SQL/auth/chấm bài. Tại thời điểm A3, trang kết quả/lời giải còn chờ A4.
+Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số câu đã chọn. Submit đầu mở native `dialog.showModal()`; xác nhận mới gọi Server Action hiện có. Dialog là panel phải từ 768px/bottom sheet mobile, giữ cùng DOM khi resize, có vòng Tab/Shift+Tab, Escape/quay lại trả focus, nền inert và khóa scroll; pending khóa lựa chọn/nút/đóng modal. Chặn native reset của form để action trả lỗi không xóa radio trước retry; lưu nháp sau reload từ B5. CSS tôn trọng safe area/reduced motion. Fixture local thêm chế độ lỗi submit để kiểm phục hồi; không đổi SQL/auth/chấm bài. Tại thời điểm A3, trang kết quả/lời giải còn chờ A4.
 
 ## Kết quả A4 — 21/11/2026
 
