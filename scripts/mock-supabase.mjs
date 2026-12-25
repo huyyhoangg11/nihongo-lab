@@ -28,7 +28,7 @@ async function handle(req,res){
  }
  if(url.pathname==='/test/reset'){await db.exec('DELETE FROM public.attempts');anonymous=false;mode='normal';return send(200,{ok:true});}
  if(url.pathname==='/test/study-reset'){
-  await db.exec("DELETE FROM public.study_cards; DELETE FROM public.item_notes; DELETE FROM public.mistake_book; DELETE FROM public.review_log; DELETE FROM public.attempts; UPDATE public.profiles SET daily_goal=10");
+  await db.exec("DELETE FROM public.ai_usage; DELETE FROM public.ai_cache; DELETE FROM public.ai_drafts; DELETE FROM public.study_cards; DELETE FROM public.item_notes; DELETE FROM public.mistake_book; DELETE FROM public.review_log; DELETE FROM public.attempts; UPDATE public.profiles SET daily_goal=10");
   for(let i=0;i<(body.mistakes??0);i++)await db.query("INSERT INTO public.mistake_book(user_id,question_id,due_on,last_wrong_on) SELECT $1,question_id,public.app_today(),public.app_today() FROM public.practice_set_questions WHERE practice_set_id='d5d9a7e3-57bc-5989-92ab-cdc1eb07f50a' ORDER BY position LIMIT 1 OFFSET $2",[uid,i]);
   if(body.streakDays)await db.query("INSERT INTO public.review_log(user_id,kind,ref_id,rating,reviewed_on) SELECT $1,'card',$1,'good',public.app_today()-n FROM generate_series(1,$2::int) n",[uid,body.streakDays]);
   anonymous=false;mode='normal';return send(200,{ok:true});
@@ -55,11 +55,11 @@ async function handle(req,res){
     if(name==='get_attempt' && mode==='attempt-slow')await new Promise(r=>setTimeout(r,1500));
     const allowed={start_attempt:['p_set'],get_attempt:['p_attempt'],submit_attempt:['p_attempt','p_answers'],save_attempt_draft:['p_attempt','p_answers'],
      list_level_overview:[],list_lessons:['p_level'],get_lesson:['p_lesson'],search_vocab:['p_query','p_limit'],enroll_lesson:['p_lesson'],due_cards:['p_limit'],
-     review_card:['p_item','p_rating'],mistake_reviews:['p_limit'],answer_mistake:['p_question','p_option'],set_daily_goal:['p_goal'],today_summary:[],get_kanji:['p_character'],search_kanji:['p_query','p_limit'],save_item_note:['p_item','p_body'],progress_overview:[]};
+     review_card:['p_item','p_rating'],mistake_reviews:['p_limit'],answer_mistake:['p_question','p_option'],set_daily_goal:['p_goal'],today_summary:[],get_kanji:['p_character'],search_kanji:['p_query','p_limit'],ai_reserve:['p_kind','p_key'],save_ai_draft:['p_level','p_topic','p_questions'],list_ai_drafts:[],delete_ai_draft:['p_id'],ai_finish:['p_usage','p_status','p_model','p_input','p_output','p_key','p_response'],save_item_note:['p_item','p_body'],progress_overview:[]};
     if(mode==='study-error' && allowed[name] && !['start_attempt','get_attempt','submit_attempt','save_attempt_draft'].includes(name))return send(503,{message:'fixture offline'});
     if(name==='save_attempt_draft' && mode==='draft-error')return send(503,{message:'fixture offline'});
     if(!allowed[name])return send(404,{});
-    const args=allowed[name].map(k=>k==='p_answers'?JSON.stringify(body[k]):body[k]);
+    const args=allowed[name].map(k=>body[k]!==null&&typeof body[k]==='object'?JSON.stringify(body[k]):body[k]);
     result=(await db.query(`SELECT public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) AS value`,args)).rows[0].value;
    }
   }else if(name==='profiles')result=(await db.query('SELECT display_name FROM public.profiles')).rows[0]??null;

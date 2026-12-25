@@ -32,7 +32,7 @@ WHERE trigger_schema='auth' AND trigger_name='on_auth_user_created';
 ```
 
 1. Review và chạy `db/migrations/0003_auth_practice.sql` trong DataGrip bằng kết nối quản trị. File có transaction; không xóa bảng/dữ liệu. Thêm trigger/profile backfill, snapshot, policies và RPC. Nếu có lỗi, rollback và kiểm tra; không bỏ từng dòng để cố chạy tiếp.
-2. (Phiên B/C) Chạy tiếp `db/migrations/0004_content_model.sql`, `0005_attempt_drafts.sql`, `0006_study.sql` rồi `0007_kanji_grammar_notes.sql` (Phiên D; mỗi file một transaction, không xóa dữ liệu; 0005 thay 3 hàm RPC bằng CREATE OR REPLACE). Seed: 0002, `0003_lessons.sql` (nay ~4,5 MB, gồm 2.211 Kanji + ngữ pháp) rồi `0004_kanji_strokes.sql` (2,1 MB nét viết KanjiVG; CC BY-SA 3.0 cần ghi công và xem xét điều kiện chia sẻ tương tự). Chạy theo từng phần nếu trình soạn thảo giới hạn; xác nhận giấy phép từ vựng/Kanji trước. Không chạy lại file đã apply; kiểm `information_schema.tables` có `lessons` và cột `attempts.draft_answers` trước.
+2. (Phiên B/C) Chạy tiếp `db/migrations/0004_content_model.sql`, `0005_attempt_drafts.sql`, `0006_study.sql` rồi `0007_kanji_grammar_notes.sql` và `0008_ai_usage.sql` (Phiên E: hạn mức/cache/nháp AI; cần cho Hỏi AI) (Phiên D; mỗi file một transaction, không xóa dữ liệu; 0005 thay 3 hàm RPC bằng CREATE OR REPLACE). Seed: 0002, `0003_lessons.sql` (nay ~4,5 MB, gồm 2.211 Kanji + ngữ pháp) rồi `0004_kanji_strokes.sql` (2,1 MB nét viết KanjiVG; CC BY-SA 3.0 cần ghi công và xem xét điều kiện chia sẻ tương tự). Chạy theo từng phần nếu trình soạn thảo giới hạn; xác nhận giấy phép từ vựng/Kanji trước. Không chạy lại file đã apply; kiểm `information_schema.tables` có `lessons` và cột `attempts.draft_answers` trước.
 3. Chạy `db/seeds/0002_n3_starter.sql`. Đây là 30 câu tự biên soạn, đã rà soát trong phiên và kiểm tra cấu trúc tự động; chưa có giáo viên kiểm định mức độ N3. Dùng để thử nghiệm trước. Seed ON CONFLICT DO NOTHING không cập nhật nội dung đã tồn tại.
 4. Ghi thời gian, DB đích và kết quả vào STATUS/CHANGELOG. Phiên Codex chưa apply hai file này trên cloud.
 
@@ -84,3 +84,7 @@ Mở http://localhost:3000. Trước khi apply 0003, API danh sách mới sẽ b
 ## Giới hạn bản đầu
 
 Lựa chọn được tự lưu nháp (cần 0005); lịch sử phân trang 20 lượt. Chưa có dashboard chỉnh đề, backup/restore, migration runner/CI. AI/OCR/flashcard vẫn backlog.
+
+## Biến môi trường AI (Phiên E)
+- Local: thêm `GEMINI_API_KEY=...` vào `.env.local` (đã bị .gitignore). Tùy chọn `GEMINI_MODEL`. Không đặt tiền tố `NEXT_PUBLIC_`.
+- Vercel (G2): thêm cùng biến cho Preview và Production riêng; không đặt `AI_PROVIDER=mock` ở Production (bị từ chối). Hạn mức đổi bằng `UPDATE public.ai_limits ...` sau khi kiểm bảng hạn mức thực tế trong AI Studio.

@@ -6,6 +6,6 @@ export default defineConfig({
   webServer: [
     { command: 'node scripts/mock-supabase.mjs', url: 'http://127.0.0.1:54339/rest/v1/rpc/list_practice_sets', reuseExistingServer: false },
     { command: 'npm run dev -- --hostname 127.0.0.1 --port 3100', url: 'http://127.0.0.1:3100', timeout: 120000,
-      env: { NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54339', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'local-test-key' }, reuseExistingServer: false },
+      env: { NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54339', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'local-test-key', AI_PROVIDER: 'mock' }, reuseExistingServer: false },
   ],
 });

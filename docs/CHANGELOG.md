@@ -118,3 +118,7 @@
 ## 25/12/2026 — G1 Nguồn, điều khoản, riêng tư (local)
 - Thêm `/sources`, `/terms`, `/privacy` và footer pháp lý ở layout (gộp footer trang chủ để không trùng `<footer>`); `tests/ui/legal.spec.ts`.
 - Điều khoản/riêng tư là bản nháp, cần người phụ trách duyệt. Chưa kiểm Preview/Production.
+
+## 25/12/2026 — E1–E8 AI Gemini (local)
+- Migration 0008 (`ai_limits/usage/cache/drafts` + RPC), `src/lib/ai/core.ts`, Hỏi AI trong lời giải, panel Trợ lý AI (sửa câu viết, tạo 3 câu nháp), cảnh báo dữ liệu free tier, cập nhật /privacy; hộp thoại lời giải xoay vòng focus.
+- Test: `ai-db.test.mjs` 8 + `ai.test.mjs` 12, `ai.spec.ts` 2 case; một lần gọi Gemini thật để kiểm provider. Chưa apply cloud/Preview.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Attempt, Question } from "@/lib/practice/types";
+import { AskAi } from "./ask-ai";
 
 function Score({ value }: { value: number | null }) {
   const number = useRef<HTMLSpanElement>(null);
@@ -83,8 +84,13 @@ export function Results({ attempt }: { attempt: Attempt }) {
       onClose={() => { setActiveIndex(null); trigger.current?.focus(); }}
       onKeyDown={(event) => {
         if (event.key === "Tab") {
+          // Giữ focus trong hộp thoại: xoay vòng giữa các nút còn dùng được.
+          const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+          if (items.length === 0) return;
+          const at = items.indexOf(document.activeElement as HTMLButtonElement);
+          const next = event.shiftKey ? (at <= 0 ? items.length - 1 : at - 1) : (at === items.length - 1 ? 0 : at + 1);
           event.preventDefault();
-          event.currentTarget.querySelector<HTMLButtonElement>("button")?.focus();
+          items[next].focus();
         }
       }}>
       <header className="result-explanation-header">
@@ -102,6 +108,7 @@ export function Results({ attempt }: { attempt: Attempt }) {
           <h3 id="explanation-detail" className="font-semibold">Giải thích</h3>
           <p className="whitespace-pre-line break-words">{active.explanation || "Chưa có lời giải cho câu này."}</p>
         </section>
+        <AskAi key={active.id} attemptId={attempt.id} questionId={active.id} />
       </div>}
     </dialog>
   </div>;

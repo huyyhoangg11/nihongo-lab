@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <section aria-labelledby="p2" className="space-y-2"><h2 id="p2" className="text-heading font-semibold">Lưu trên trình duyệt</h2>
       <p>Cài đặt bật/tắt furigana được lưu cục bộ (localStorage) và không gửi lên máy chủ.</p></section>
     <section aria-labelledby="p3" className="space-y-2"><h2 id="p3" className="text-heading font-semibold">Dịch vụ bên thứ ba</h2>
-      <p>Ứng dụng chạy trên Vercel và lưu dữ liệu tại Supabase. Chưa có tính năng gửi nội dung của bạn cho dịch vụ AI; nếu bổ sung, trang này sẽ được cập nhật trước.</p></section>
+      <p>Ứng dụng chạy trên Vercel và lưu dữ liệu tại Supabase. Khi bạn bấm “Hỏi AI”, nội dung câu hỏi và lựa chọn của bạn được gửi từ máy chủ tới Google Gemini (khóa API không bao giờ ở trình duyệt). Bản miễn phí của Google có thể dùng dữ liệu gửi đi để cải thiện sản phẩm của Google, vì vậy đừng nhập thông tin cá nhân. Chúng tôi lưu số lượt dùng AI (không lưu nội dung gửi đi) để áp hạn mức, và lưu kết quả AI riêng cho tài khoản của bạn để không tốn lượt khi hỏi lại.</p></section>
     <section aria-labelledby="p4" className="space-y-2"><h2 id="p4" className="text-heading font-semibold">Quyền của bạn</h2>
       <p>Bạn có thể yêu cầu xuất hoặc xóa dữ liệu tài khoản bằng cách liên hệ người vận hành dịch vụ.</p></section>
   </Shell>;

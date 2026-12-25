@@ -1,14 +1,14 @@
 # Trạng thái Nihongo Lab
 
-Cập nhật 17/12/2026 (Asia/Bangkok). Phiên A, B, C và D hoàn tất ở mức code + local test/ảnh (fixture); chưa apply cloud.
+Cập nhật 25/12/2026 (Asia/Bangkok). Phiên A–E hoàn tất ở mức code + local test/ảnh (fixture); chưa apply cloud.
 
 ## Điểm bắt đầu
 
 - [TASKS.md](TASKS.md) là nguồn sự thật cho tiến độ, tiêu chí xong và phiên hiện tại (**E**).
 - A1–A7 và B1–B8 xong ở mức local (14/12). Nhánh: `feat/a6-a7-auth-a11y`, `chore/repo-structure`, `feat/b1-b4-data-foundation`, `feat/b5-b8-practice-core` (đã gộp A).
 - C1–C7 xong ở mức local (16/12), nhánh `feat/c-daily-study`.
-- D1–D6 xong ở mức local (17/12), cùng nhánh `feat/c-daily-study`. Mục tiếp theo: việc vận hành cloud (dưới); Phiên E (AI Gemini) cần khóa API + quyết định hạn mức, Phiên G cần quyền production.
-- **Chưa làm được ở máy dev:** push GitHub, apply 0004–**0007** + seed 0003 (nay ~4,5 MB: 8.034 từ, 2.211 Kanji, 20 điểm ngữ pháp) và **0004_kanji_strokes** (2,1 MB) lên Supabase, cấu hình email template/Anonymous sign-ins/CAPTCHA, kiểm Preview — xem SETUP.
+- D1–D6 xong ở mức local (17/12), cùng nhánh `feat/c-daily-study`. E1–E8 (AI Gemini) xong ở mức local 25/12, nhánh `feat/e-ai`. Mục tiếp theo: Phiên F (OCR) và việc vận hành cloud (dưới); Phiên G cần quyền production.
+- **Chưa làm được ở máy dev:** push GitHub, apply 0004–**0008** + seed 0003 (nay ~4,5 MB: 8.034 từ, 2.211 Kanji, 20 điểm ngữ pháp) và **0004_kanji_strokes** (2,1 MB) lên Supabase, cấu hình email template/Anonymous sign-ins/CAPTCHA, kiểm Preview — xem SETUP.
 - Dùng [skill UI](../.agents/skills/nihongo-lab-ui/SKILL.md): desktop-first, sidebar từ 768px, tab bar dưới trên mobile.
 - Xác nhận nộp (A3) và lời giải (A4) dùng panel phải ≥768px/bottom sheet mobile, có nền inert, Escape/đóng và trả focus.
 
@@ -42,4 +42,5 @@ Cập nhật 17/12/2026 (Asia/Bangkok). Phiên A, B, C và D hoàn tất ở m�
 - D 17/12: lint/tsc/build đạt, npm test 38/38 (`kanji-grammar.test.mjs` 7 test mới; study/content-model cập nhật số đếm), test:ui 82/82 (`kanji.spec.ts` 7 case × 2 viewport). Chạy Playwright cần Node ≥20 (`~/.nvm/versions/node/v24.24.0`; Node mặc định 18 bị từ chối). Ảnh: `test-results/kanji-*/` (kanji-lesson/detail, grammar-lesson, search-kanji, kanji-note, progress; 1280/390px).
 - **Cần người xác nhận trước production (D):** KanjiVG CC BY-SA 3.0 và KANJIDIC2 CC BY-SA 4.0 (ghi công + chia sẻ tương tự với CSDL/seed), cấp N từ kanji-data/tanos.co.uk, 20 điểm ngữ pháp N5–N4 tự biên soạn cần giáo viên rà soát; N3–N1 chưa có ngữ pháp. Trang "Nguồn và ghi công" (G1) đã có ở `/sources` (25/12, local); điều khoản/riêng tư là bản nháp chờ duyệt.
 - Chưa kiểm D: Supabase thật (RPC jsonb qua PostgREST, `kanji_strokes` 2,1 MB seed), trình đọc màn hình với `<ruby>`, iOS thật, furigana theo tài khoản (hiện chỉ localStorage), tra Kanji bằng romaji/tiếng Việt, hiệu năng `search_kanji` (quét ~2.200 dòng).
-- G1 25/12: lint/tsc/build đạt, npm test 38/38, test:ui đủ bộ (legal.spec.ts mới; footer trang chủ gộp vào footer layout). Còn lại của V1: E (cần khóa Gemini + quyết định hạn mức), F (Storage + Gemini vision), G2–G9 (cần quyền Vercel/Supabase production) — chưa làm.
+- G1 25/12: lint/tsc/build đạt, npm test 38/38, test:ui đủ bộ (legal.spec.ts mới). Còn lại của V1: E (cần khóa Gemini + quyết định hạn mức), F (Storage + Gemini vision), G2–G9 (cần quyền Vercel/Supabase production) — chưa làm.
+- E 25/12: tính năng AI chỉ phía server (`src/lib/ai/core.ts`), khóa `GEMINI_API_KEY` trong `.env.local` (không đọc/in). Đã gọi thật Gemini 1 lần (`gemini-3.5-flash-lite`) để kiểm provider; test tự động chỉ dùng mock/fetch giả. Hạn mức 3/phút·15/ngày mỗi người, 8/phút·200/ngày toàn app là số tự đặt thấp hơn free tier; **RPM/RPD thật của model chưa đối chiếu** (xem AI Studio). Chưa apply 0008 lên Supabase, chưa kiểm Gemini qua Vercel/Preview, chưa kiểm chất lượng nội dung AI (tiếng Nhật/Việt) bằng người, chưa có chặn spam tài khoản ẩn danh ngoài hạn mức toàn app. Kiểm E đầy đủ 25/12: lint/tsc/build đạt, npm test 58/58, test:ui 88/88.

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AiAssistant } from "@/components/ai-assistant";
 import { FuriganaToggle } from "@/components/furigana";
 import { Navigation } from "@/components/navigation";
 import "./globals.css";
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }>
               <Navigation />
             </Suspense>
-            <FuriganaToggle />
+            <div className="flex gap-2 md:flex-col"><FuriganaToggle /><AiAssistant /></div>
           </div>
         </header>
         <div id="noi-dung" tabIndex={-1} className="app-content">{children}

@@ -110,3 +110,8 @@ Quiz giữ radio có kiểm soát trong state và tính tiến độ từ số c
 - Furigana toàn app: thuộc tính `data-furigana` trên `<html>` do script inline đặt trước khi vẽ (từ localStorage `nl-furigana`) + nút `FuriganaToggle` (`useSyncExternalStore`); CSS ẩn `rt/rp/.furigana-line`. Chỉ lưu ở trình duyệt, chưa đồng bộ theo tài khoản. Cách đọc ở thẻ ôn là đáp án nên luôn hiện.
 - Ghi chú: `NoteForm` (client) → server action `saveNote` → RPC `save_item_note`; trang đọc nằm trong Suspense và nhận `note` từ `get_lesson/get_kanji/due_cards`.
 - Content: `scripts/content/import-kanji.mjs` sinh `content/lessons/nX-kanji.json` + `content/kanji/strokes.json`; validator kiểm Kanji/ví dụ ngữ pháp/độ phủ nét; `seed:generate` sinh thêm `0004_kanji_strokes.sql`.
+
+## AI Gemini E — 25/12/2026
+- `src/lib/ai/core.ts` (chỉ server, tự đủ để test Node đọc): provider Gemini qua `fetch` REST (khóa ở header `x-goog-api-key`, JSON schema, timeout 25 giây; 429 → `AiRateLimited`), provider mock (`AI_PROVIDER=mock`, bị chặn khi `NODE_ENV=production`), `runAiTask` (giữ chỗ hạn mức → cache → gọi → kiểm đầu ra bằng parser chặt → ghi usage), prompt coi nội dung là dữ liệu trong khối phân cách.
+- Server Actions: `attempts/ai-actions.ts` (E3 giải thích sau nộp; lấy câu + đáp án từ `get_attempt`, chưa nộp thì từ chối trước khi chạm hạn mức), `ai/actions.ts` (E6 sửa câu viết, E4 tạo 3 câu lưu nháp, danh sách/xóa nháp). UI: nút "Hỏi AI" trong hộp thoại lời giải, `AiAssistant` (panel phải/bottom sheet) trong layout.
+- Env: `GEMINI_API_KEY` (bắt buộc), `GEMINI_MODEL` (mặc định `gemini-3.5-flash-lite`); không có tiền tố NEXT_PUBLIC_. Hộp thoại lời giải giờ xoay vòng focus giữa các nút thay vì khóa ở nút Đóng.

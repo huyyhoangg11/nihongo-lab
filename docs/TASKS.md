@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** E  ← cập nhật dòng này khi chuyển phiên (A–D xong ở mức local; còn việc cloud ở STATUS; E cần khóa Gemini, G cần quyền production)
+**Phiên hiện tại:** F/G  ← cập nhật dòng này khi chuyển phiên (A–E xong ở mức local; còn việc cloud ở STATUS; F cần Storage, G cần quyền production)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -70,14 +70,14 @@ Kiểm thử C: npm test 31/31 (`tests/study.test.mjs` 8 test mới), `tests/ui/
 
 ## Phiên E: AI (Gemini)
 Xong khi: AI chạy chỉ phía server, có hạn mức, test bằng mock, không lộ đáp án trước khi nộp.
-- [ ] E1 `lib/ai/provider` (Gemini), biến môi trường chỉ ở server, bảng `ai_usage`
-- [ ] E2 Hạn mức theo người dùng và toàn app, xử lý 429, cache kết quả
-- [ ] E3 "Hỏi AI" giải thích sau khi nộp bài (JSON schema, kiểm tra đầu ra)
-- [ ] E4 Tạo câu luyện thêm (lưu ở trạng thái nháp)
-- [ ] E5 Panel trợ lý bên phải
-- [ ] E6 Sửa câu viết tiếng Nhật
-- [ ] E7 Cảnh báo free tier có thể dùng dữ liệu cải thiện sản phẩm Google
-- [ ] E8 Test với mock provider (không gọi API thật trong test)
+- [x] E1 `lib/ai/provider` (Gemini), biến môi trường chỉ ở server, bảng `ai_usage` — **code + PGlite local, 25/12/2026**: `src/lib/ai/core.ts` (Gemini REST, khóa chỉ server, mock bị chặn ở production), migration `0008_ai_usage.sql` (`ai_usage`, `ai_limits`, `ai_cache`, `ai_drafts`). Đã gọi thật Gemini một lần (`gemini-3.5-flash-lite`, kết quả qua parser); chưa apply 0008 lên Supabase.
+- [x] E2 Hạn mức theo người dùng và toàn app, xử lý 429, cache kết quả — **code + PGlite local, 25/12/2026**: 3/phút và 15/ngày mỗi người, 8/phút và 200/ngày toàn app (đặt thấp hơn free tier; số RPM/RPD thật chỉ xem được trong AI Studio, chưa đối chiếu); Google 429 → hoàn lượt + thông báo; cache theo người. `tests/ai-db.test.mjs`.
+- [x] E3 "Hỏi AI" giải thích sau khi nộp bài (JSON schema, kiểm tra đầu ra) — **code + UI fixture, 25/12/2026**: nút "Hỏi AI" trong lời giải, chỉ lượt đã nộp, JSON schema + kiểm đầu ra chặt; `tests/ai.test.mjs`, `tests/ui/ai.spec.ts`.
+- [x] E4 Tạo câu luyện thêm (lưu ở trạng thái nháp) — **code + PGlite + UI fixture, 25/12/2026**: tạo 3 câu theo cấp/chủ đề, lưu `ai_drafts` riêng (tối đa 20), xem đáp án khi mở, xóa được. Chưa đưa vào bộ đề thật (F5).
+- [x] E5 Panel trợ lý bên phải — **code + UI fixture, 25/12/2026**: `AiAssistant` ở header/sidebar (panel phải ≥768px, bottom sheet mobile) gồm Sửa câu viết + Tạo câu luyện.
+- [x] E6 Sửa câu viết tiếng Nhật — **code + UI fixture, 25/12/2026**: 2–400 ký tự, trả bản sửa + tối đa 5 lỗi + nhận xét.
+- [x] E7 Cảnh báo free tier có thể dùng dữ liệu cải thiện sản phẩm Google — **code, 25/12/2026**: cảnh báo ở nút Hỏi AI, panel trợ lý và `/privacy`.
+- [x] E8 Test với mock provider (không gọi API thật trong test) — **local test, 25/12/2026**: `tests/ai.test.mjs` 12 test (provider với fetch giả, parser, dịch vụ với RPC giả, mock) + UI dùng `AI_PROVIDER=mock`; test không gọi API thật.
 
 ## Phiên F: OCR → bộ đề riêng tư
 - [ ] F1 Bucket Storage riêng tư + chính sách truy cập, giới hạn dung lượng/định dạng
