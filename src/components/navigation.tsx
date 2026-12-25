@@ -25,7 +25,7 @@ export function Navigation() {
   return (
     <nav className="app-navigation" aria-label="Điều hướng chính">
       {destinations.map(({ href, label, icon }) => {
-        const current = pathname === href ? "page" : href === "/" && pathname.startsWith("/attempts/") ? "location" : undefined;
+        const current = pathname === href || (href === "/login" && pathname.startsWith("/login/")) ? "page" : href === "/" && pathname.startsWith("/attempts/") ? "location" : undefined;
         return (
           <Link key={href} href={href} className="nav-link" aria-current={current}>
             <NavigationIcon name={icon} />

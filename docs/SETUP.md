@@ -32,8 +32,9 @@ WHERE trigger_schema='auth' AND trigger_name='on_auth_user_created';
 ```
 
 1. Review và chạy `db/migrations/0003_auth_practice.sql` trong DataGrip bằng kết nối quản trị. File có transaction; không xóa bảng/dữ liệu. Thêm trigger/profile backfill, snapshot, policies và RPC. Nếu có lỗi, rollback và kiểm tra; không bỏ từng dòng để cố chạy tiếp.
-2. Chạy `db/seeds/0002_n3_starter.sql`. Đây là 30 câu tự biên soạn, đã rà soát trong phiên và kiểm tra cấu trúc tự động; chưa có giáo viên kiểm định mức độ N3. Dùng để thử nghiệm trước. Seed ON CONFLICT DO NOTHING không cập nhật nội dung đã tồn tại.
-3. Ghi thời gian, DB đích và kết quả vào STATUS/CHANGELOG. Phiên Codex chưa apply hai file này trên cloud.
+2. (Phiên B) Chạy tiếp `db/migrations/0004_content_model.sql` rồi `0005_attempt_drafts.sql` (mỗi file một transaction, không xóa dữ liệu; 0005 thay 3 hàm RPC bằng CREATE OR REPLACE). Seed: 0002 rồi `0003_lessons.sql`. Không chạy lại file đã apply; kiểm `information_schema.tables` có `lessons` và cột `attempts.draft_answers` trước.
+3. Chạy `db/seeds/0002_n3_starter.sql`. Đây là 30 câu tự biên soạn, đã rà soát trong phiên và kiểm tra cấu trúc tự động; chưa có giáo viên kiểm định mức độ N3. Dùng để thử nghiệm trước. Seed ON CONFLICT DO NOTHING không cập nhật nội dung đã tồn tại.
+4. Ghi thời gian, DB đích và kết quả vào STATUS/CHANGELOG. Phiên Codex chưa apply hai file này trên cloud.
 
 Kiểm tra bằng vai trò anon trong transaction:
 
@@ -55,6 +56,8 @@ Kỳ vọng 3 bộ ready với 10 câu, thêm demo ready=false nếu seed demo c
 ```html
 <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Xác nhận tài khoản</a>
 ```
+
+Quên mật khẩu: Authentication → Email Templates → Reset Password dùng `<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery">Đặt lại mật khẩu</a>`; Confirm signup có thể dùng `type=email` như trên. Chức năng làm thử: Authentication → Sign In / Providers → bật *Allow anonymous sign-ins*, bật CAPTCHA/giới hạn tốc độ trước khi mở công khai, lên lịch dọn tài khoản ẩn danh (DATABASE.md). Không bật nếu chưa chấp nhận rủi ro tạo tài khoản hàng loạt.
 
 Ứng dụng không nhận redirect tùy ý từ query; sau xác nhận luôn tới `/history`. Template dùng SiteURL nên nếu chung project, mail sẽ quay về môi trường được đặt SiteURL, không tự quay về Preview. Để test đăng ký local/Preview đầy đủ, dùng project test riêng hoặc chủ động cấu hình SiteURL đúng đích. Không đổi SiteURL production chỉ để test Preview mà không đánh giá ảnh hưởng.
 
@@ -80,4 +83,4 @@ Mở http://localhost:3000. Trước khi apply 0003, API danh sách mới sẽ b
 
 ## Giới hạn bản đầu
 
-Lựa chọn chỉ giữ trong trang đang mở; reload trước nộp sẽ mất lựa chọn (đã thông báo trên UI). Có thể tiếp tục lượt đang làm nhưng chưa có lưu nháp. Lịch sử hiển thị 50 lượt gần nhất. Chưa có reset password/resend email UI, dashboard chỉnh đề, backup/restore, migration runner/CI. AI/OCR/flashcard vẫn backlog.
+Lựa chọn được tự lưu nháp (cần 0005); lịch sử phân trang 20 lượt. Chưa có dashboard chỉnh đề, backup/restore, migration runner/CI. AI/OCR/flashcard vẫn backlog.
