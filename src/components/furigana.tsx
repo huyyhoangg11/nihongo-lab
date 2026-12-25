@@ -23,6 +23,6 @@ export function FuriganaToggle() {
   return <button type="button" aria-pressed={on} onClick={toggle} title="Bật/tắt chú âm kana trên chữ Hán"
     className="furigana-toggle inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-surface px-3 text-detail font-semibold text-text hover:bg-surface-2">
     <span aria-hidden="true" lang="ja" className="grid size-6 place-items-center rounded-full bg-primary-tint text-caption text-primary-pressed">ふ</span>
-    <span>Furigana: {on ? "Bật" : "Tắt"}</span>
+    <span className="whitespace-nowrap"><span className="sr-only md:not-sr-only">Furigana: </span>{on ? "Bật" : "Tắt"}</span>
   </button>;
 }

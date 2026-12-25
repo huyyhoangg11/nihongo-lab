@@ -7,6 +7,7 @@ import { Shell } from "@/components/shell";
 import { ListSkeleton, LoadError, cardClass } from "@/components/study-ui";
 import { rpcJson, studyClient, type KanjiDetail } from "@/lib/study/data";
 import { StrokeViewer } from "./stroke-viewer";
+import { WritingPad } from "./writing-pad";
 
 type Params = Promise<{ character: string }>;
 
@@ -56,6 +57,11 @@ async function Kanji({ params }: { params: Params }) {
     <section aria-labelledby="stroke-heading">
       <h2 id="stroke-heading" className="mb-3 text-heading font-semibold">Thứ tự nét</h2>
       <StrokeViewer character={k.character} paths={k.paths} />
+    </section>
+
+    <section aria-labelledby="pad-heading">
+      <h2 id="pad-heading" className="mb-3 text-heading font-semibold">Tập viết</h2>
+      <WritingPad character={k.character} strokes={k.paths.length || k.strokes || 0} />
     </section>
 
     <section aria-labelledby="note-heading" className={`${cardClass} p-5`}>

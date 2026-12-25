@@ -4,11 +4,14 @@ import { Suspense } from "react";
 import { AiAssistant } from "@/components/ai-assistant";
 import { FuriganaToggle } from "@/components/furigana";
 import { Navigation } from "@/components/navigation";
+import { RegisterServiceWorker } from "@/components/register-sw";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Nihongo Lab | Luyện JLPT N3", template: "%s | Nihongo Lab" },
   description: "Luyện tiếng Nhật JLPT N3 qua các bộ câu hỏi ngữ pháp, từ vựng và đọc hiểu.",
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Nihongo Lab", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -25,12 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('nl-furigana')==='off')document.documentElement.dataset.furigana='off'}catch(e){}" }} />
       </head>
       <body>
+        <RegisterServiceWorker />
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
         <header className="site-header">
           <div className="site-header-inner">
             <Link href="/" className="brand" aria-label="Nihongo Lab — Trang chủ">
               <span className="brand-mark" aria-hidden="true" lang="ja">日</span>
-              <span>Nihongo Lab<span className="text-primary">.</span></span>
+              <span className="whitespace-nowrap">Nihongo Lab<span className="text-primary">.</span></span>
             </Link>
             <Suspense fallback={
               <div className="app-navigation navigation-loading" role="status" aria-label="Đang tải điều hướng">
@@ -39,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }>
               <Navigation />
             </Suspense>
-            <div className="flex gap-2 md:flex-col"><FuriganaToggle /><AiAssistant /></div>
+            <div className="flex shrink-0 gap-2 md:flex-col"><FuriganaToggle /><AiAssistant /></div>
           </div>
         </header>
         <div id="noi-dung" tabIndex={-1} className="app-content">{children}

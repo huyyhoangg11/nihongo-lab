@@ -53,6 +53,7 @@ Layout hiện dùng font hệ thống, build không còn tải Google Fonts. `np
 | --- | --- | --- |
 | NEXT_PUBLIC_SUPABASE_URL | Địa chỉ API của project Supabase | `.env.local`; Vercel Preview và Production riêng |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public API key, quyền dữ liệu vẫn do GRANT/RLS/RPC quyết định | `.env.local`; Vercel Preview và Production riêng |
+| GEMINI_API_KEY (+ `GEMINI_MODEL`, hoặc `AI_PROVIDER=openai` + `AI_*`) | Khóa AI, **chỉ server**, không tiền tố NEXT_PUBLIC_ | `.env.local`; Vercel Preview và Production riêng (xem docs/RELEASE.md) |
 
 Không cần service role cho luồng app này. Không commit `.env.local`; không đưa secret vào biến `NEXT_PUBLIC_*`. Env local không tự đồng bộ lên Vercel; thay env Vercel cần deployment mới. Nhánh Git/Preview không tự tạo database riêng.
 

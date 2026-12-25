@@ -100,7 +100,7 @@ test('E4 drafts: owner-scoped, capped at 20, delete only own, no direct writes, 
   const id = await asUser(A, async () => {
     await assert.rejects(db.query("INSERT INTO public.ai_drafts(user_id,level,topic,questions) VALUES ($1,'N5','xx','[]')", [A]), /permission denied/);
     await assert.rejects(rpc('save_ai_draft', ['N9', 'chủ đề', qs]), /violates check constraint/);
-    await assert.rejects(rpc('save_ai_draft', ['N5', 'chủ đề', '{}']), /violates check constraint/);
+    await assert.rejects(rpc('save_ai_draft', ['N5', 'chủ đề', '{}']), /INVALID_QUESTIONS/);
     const draft = await rpc('save_ai_draft', ['N5', 'chủ đề', qs]);
     const list = await rpc('list_ai_drafts');
     assert.equal(list.length, 1); assert.equal(list[0].id, draft); assert.equal(list[0].topic, 'chủ đề');

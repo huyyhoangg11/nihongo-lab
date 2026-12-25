@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type RefObject } from "react";
 import { askAiGenerate, askAiWriting, deleteAiDraft, listAiDrafts, type AiDraft } from "@/app/ai/actions";
@@ -83,7 +84,8 @@ function Generate({ active }: { active: boolean }) {
       {loadFailed && <p role="alert" className="text-detail">Chưa tải được bản nháp.</p>}
       {drafts?.length === 0 && <p className="text-detail text-text-muted">Chưa có bản nháp nào.</p>}
       <ul aria-label="Bản nháp" className="space-y-3">{drafts?.map((d) => <li key={d.id} className="space-y-2 rounded-control border border-border p-3">
-        <div className="flex items-center justify-between gap-2"><p className="font-semibold">{d.level} · {d.topic} <span className="text-caption font-normal text-text-muted">(nháp, chưa kiểm duyệt)</span></p>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{d.level} · {d.topic} <span className="text-caption font-normal text-text-muted">(nháp, chưa kiểm duyệt)</span></p>
+          <Link className="button quiz-cancel" href={`/drafts/${d.id}`} aria-label={`Sửa và lưu bản nháp ${d.topic}`}>Sửa và lưu</Link>
           <button type="button" className="button quiz-cancel" aria-label={`Xóa bản nháp ${d.topic}`} onClick={() => { void deleteAiDraft(d.id).then(refresh); }}>Xóa</button></div>
         <Questions questions={d.questions} />
       </li>)}</ul>

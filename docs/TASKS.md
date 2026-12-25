@@ -4,7 +4,7 @@ Mục tiêu V1: web laptop (có responsive), N5–N1, học hằng ngày, từ v
 AI Gemini, OCR → đề riêng tư, deploy production ổn định trên Vercel + Supabase.
 Ngoài V1: đóng góp đề công khai, app điện thoại/PWA (xem phiên H).
 
-**Phiên hiện tại:** F/G  ← cập nhật dòng này khi chuyển phiên (A–E xong ở mức local; còn việc cloud ở STATUS; F cần Storage, G cần quyền production)
+**Phiên hiện tại:** G (vận hành)  ← A–F và H xong ở mức code + local test; G2–G5, G7, G9 chờ khóa Supabase/Vercel (xem docs/RELEASE.md)
 
 File này là nguồn sự thật cho tiến độ/checklist; STATUS chỉ tóm tắt và trỏ tới mục tiếp theo.
 
@@ -80,29 +80,29 @@ Xong khi: AI chạy chỉ phía server, có hạn mức, test bằng mock, khôn
 - [x] E8 Test với mock provider (không gọi API thật trong test) — **local test, 25/12/2026**: `tests/ai.test.mjs` 12 test (provider với fetch giả, parser, dịch vụ với RPC giả, mock) + UI dùng `AI_PROVIDER=mock`; test không gọi API thật.
 
 ## Phiên F: OCR → bộ đề riêng tư
-- [ ] F1 Bucket Storage riêng tư + chính sách truy cập, giới hạn dung lượng/định dạng
-- [ ] F2 Route tải ảnh lên có kiểm tra phía server
-- [ ] F3 Gemini vision → JSON câu hỏi; văn bản trong ảnh coi là dữ liệu, không phải lệnh
-- [ ] F4 Màn hình xem và sửa bản nháp
-- [ ] F5 Lưu thành bộ đề riêng tư (`visibility = private`, `source = ocr`)
-- [ ] F6 Xóa ảnh sau xử lý; cảnh báo bản quyền và dữ liệu cá nhân
-- [ ] F7 Chịu lỗi: ảnh mờ, hết hạn mức, hết thời gian chạy hàm
+- [x] F1 Bucket Storage riêng tư + chính sách truy cập, giới hạn dung lượng/định dạng — **quyết định thiết kế, 25/12/2026**: không dùng bucket Storage. Ảnh đi thẳng route → Gemini trong bộ nhớ và bị bỏ sau xử lý nên không có ảnh để lưu/xóa/rò rỉ; giảm bề mặt tấn công và bước dọn rác. Giới hạn dung lượng/định dạng thực thi ở route (4 MB; JPEG/PNG/WebP theo chữ ký byte). Nếu sau này cần giữ ảnh gốc thì mới thêm bucket.
+- [x] F2 Route tải ảnh lên có kiểm tra phía server — **code + UI fixture, 25/12/2026**: `POST /api/ocr` (đăng nhập, kiểm Origin, 413 khi >4 MB, chữ ký byte, hạn mức `ocr`), `tests/ui/extras.spec.ts`.
+- [x] F3 Gemini vision → JSON câu hỏi; văn bản trong ảnh coi là dữ liệu, không phải lệnh — **code + test mock, 25/12/2026**: Gemini nhận ảnh (inlineData) → JSON schema ≤10 câu; system prompt coi chữ trong ảnh là dữ liệu; parser chặt. Chưa thử ảnh đề thật với Gemini (chỉ test fetch giả/mock).
+- [x] F4 Màn hình xem và sửa bản nháp — **code + UI fixture, 25/12/2026**: `/drafts/[id]` sửa nội dung, 4 lựa chọn, đáp án, lời giải; kiểm tra phía server (`valid_draft_questions`).
+- [x] F5 Lưu thành bộ đề riêng tư (`visibility = private`, `source = ocr`) — **code + PGlite + UI fixture, 25/12/2026**: `create_private_set` → `practice_sets` (`owner_id`, `visibility=private`, `source=ocr|ai`), làm được như bộ khác; `/my-sets`. `tests/private-sets.test.mjs`.
+- [x] F6 Xóa ảnh sau xử lý; cảnh báo bản quyền và dữ liệu cá nhân — **code, 25/12/2026**: ảnh không lưu; cảnh báo bản quyền/dữ liệu cá nhân/Google ở `/ocr`, điều khoản và riêng tư.
+- [x] F7 Chịu lỗi: ảnh mờ, hết hạn mức, hết thời gian chạy hàm — **code + test mock, 25/12/2026**: ảnh sai định dạng/quá lớn/mờ (không có câu hợp lệ) → thông báo rõ và hoàn lượt; 429 → thông báo; hết thời gian (`maxDuration` 60 giây, timeout provider 25 giây). Chưa kiểm hết thời gian hàm thật trên Vercel.
 
 ## Phiên G: Hoàn thiện và deploy production
 Xong khi: Production chạy ổn, có Preview đã kiểm, có kế hoạch quay lui.
 - [x] G1 Trang "Nguồn và ghi công", điều khoản, chính sách riêng tư — **code + UI fixture, 25/12/2026**: `/sources` (KANJIDIC2, KanjiVG, từ vựng, nội dung tự soạn + giấy phép), `/terms`, `/privacy` (bản nháp, đã ghi chú cần rà soát pháp lý), liên kết ở chân trang chung; `tests/ui/legal.spec.ts`. **Giới hạn:** văn bản pháp lý chưa được người có chuyên môn duyệt; chưa có kênh liên hệ thật.
-- [ ] G2 Biến môi trường trên Vercel (Preview/Production tách riêng); secret chỉ ở server
-- [ ] G3 Supabase Auth: Site URL, Redirect URLs cho Production + Preview, email xác nhận
-- [ ] G4 Áp migration lên Supabase production theo ledger (cần quyền riêng, sao lưu trước)
-- [ ] G5 Kiểm tra RLS trên môi trường thật bằng tài khoản thử
-- [ ] G6 Hiệu năng (Cache Components, Suspense), truy cập (a11y), lỗi 404/500
-- [ ] G7 Test e2e luồng chính trên Preview
-- [ ] G8 Giám sát: log lỗi, cảnh báo chi phí/hạn mức AI
-- [ ] G9 Release production + kế hoạch quay lui
+- [ ] G2 Biến môi trường trên Vercel (Preview/Production tách riêng); secret chỉ ở server — **tài liệu + `.env.example`, 25/12/2026** (`docs/RELEASE.md`). **Chưa đặt trên Vercel** (cần quyền dashboard/token).
+- [ ] G3 Supabase Auth: Site URL, Redirect URLs cho Production + Preview, email xác nhận — **quy trình viết, 25/12/2026** (`docs/RELEASE.md`). Chưa cấu hình trên Supabase.
+- [ ] G4 Áp migration lên Supabase production theo ledger (cần quyền riêng, sao lưu trước) — **quy trình viết, 25/12/2026**. **Chưa áp** (không có khóa quản trị DB trong môi trường này).
+- [ ] G5 Kiểm tra RLS trên môi trường thật bằng tài khoản thử — **script `scripts/ops/verify-rls.mjs`, 25/12/2026**: chưa chạy trên cloud.
+- [x] G6 Hiệu năng (Cache Components, Suspense), truy cập (a11y), lỗi 404/500 — **code + local test, 25/12/2026**: `/api/health`, `global-error.tsx`, 404/500 sẵn có, Suspense cho trang mới. Chưa đo hiệu năng trên Production.
+- [ ] G7 Test e2e luồng chính trên Preview — **`playwright.preview.config.ts` + `tests/smoke/preview.spec.ts`, 25/12/2026**: chưa chạy trên Preview (Preview của Vercel bật bảo vệ; cần `PREVIEW_BYPASS_TOKEN`).
+- [ ] G8 Giám sát: log lỗi, cảnh báo chi phí/hạn mức AI — **code + tài liệu, 25/12/2026**: log AI có cấu trúc không PII, truy vấn chi phí/hạn mức, `/api/health`. Chưa gắn cảnh báo thật.
+- [ ] G9 Release production + kế hoạch quay lui — **quy trình + quay lui viết, 25/12/2026** (`docs/RELEASE.md`). Chưa phát hành.
 
 ## Phiên H: Sau V1 (chưa lên lịch)
-- [ ] H1 Đóng góp đề công khai: kiểm duyệt, mức tin cậy, báo cáo/gỡ bài, mở khóa tính năng
-- [ ] H2 Chia sẻ bộ đề bằng link
-- [ ] H3 Luyện nghe (TTS), tập viết Kanji
-- [ ] H4 PWA/smartphone
-- [ ] H5 Đổi/thêm nhà cung cấp AI
+- [x] H1 Đóng góp đề công khai: kiểm duyệt, mức tin cậy, báo cáo/gỡ bài, mở khóa tính năng — **code + PGlite + UI fixture, 25/12/2026**: `profiles.is_moderator` (chỉ SQL), mở khóa đề xuất sau 3 lượt nộp + tài khoản email, hàng chờ `/moderation`, duyệt/từ chối (cần lý do)/gỡ, báo cáo (3 người khác nhau → tự gỡ), `/community`. Chưa có thông báo cho tác giả, kháng nghị hay mức tin cậy nhiều bậc.
+- [x] H2 Chia sẻ bộ đề bằng link — **code + PGlite + UI fixture, 25/12/2026**: `link_shared` + `/sets/[id]` (cần đăng nhập để làm bài; bảng không đọc trực tiếp được).
+- [x] H3 Luyện nghe (TTS), tập viết Kanji — **code + UI fixture, 25/12/2026**: nút nghe (Web Speech API, ja-JP) ở từ vựng/ví dụ ngữ pháp (không ở thẻ ôn để khỏi lộ đáp án); khung tập viết Kanji (đếm nét, không chấm hình). Chưa kiểm giọng đọc trên thiết bị thật.
+- [x] H4 PWA/smartphone — **code + test tệp tĩnh, 25/12/2026**: `manifest.ts`, icon 192/512/maskable, `sw.js` (chỉ cache tĩnh bất biến + trang ngoại tuyến), đăng ký ở production. Chưa cài thử trên điện thoại thật/Lighthouse.
+- [x] H5 Đổi/thêm nhà cung cấp AI — **code + test fetch giả, 25/12/2026**: `AI_PROVIDER=openai` (Chat Completions tương thích OpenAI, có ảnh). Chưa gọi nhà cung cấp thật.

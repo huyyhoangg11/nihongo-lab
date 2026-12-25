@@ -6,6 +6,7 @@ import { Shell } from "@/components/shell";
 import { StartForm } from "@/components/start-form";
 import { ListSkeleton, LoadError, Progress, cardClass } from "@/components/study-ui";
 import { JaWord } from "@/components/ja-word";
+import { SpeakButton } from "@/components/speak-button";
 import { NoteForm } from "@/components/note-form";
 import { KIND_LABEL, UUID, rpcJson, studyClient, type GrammarContent, type KanjiContent, type LessonDetail, type LessonItem } from "@/lib/study/data";
 import { EnrollForm } from "../enroll-form";
@@ -103,7 +104,7 @@ function ItemBody({ item }: { item: LessonItem }) {
           {g.notes && <p className="text-detail text-text-muted">{g.notes}</p>}
           {g.examples?.length ? <ul aria-label="Ví dụ" className="space-y-3">
             {g.examples.map((e, i) => <li key={i} className="rounded-control border border-border bg-surface-2/60 px-3 py-2">
-              <span lang="ja" className="block break-words font-ja text-body">{e.ja}</span>
+              <span className="flex items-start justify-between gap-2"><span lang="ja" className="block min-w-0 break-words font-ja text-body">{e.ja}</span><SpeakButton text={e.ja} label="Nghe câu ví dụ" /></span>
               {e.reading && <span lang="ja" className="furigana-line block break-words font-ja text-detail text-text-muted">{e.reading}</span>}
               <span className="mt-1 block break-words text-detail text-text-muted">{e.vi}</span>
             </li>)}
@@ -115,6 +116,7 @@ function ItemBody({ item }: { item: LessonItem }) {
   return <span className="min-w-0 flex-1">
     <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <JaWord term={item.term} reading={item.reading} className="break-words text-heading font-semibold" />
+      {item.kind === "vocab" && <SpeakButton text={item.reading || item.term} label={`Nghe phát âm ${item.term}`} />}
     </span>
     <span className="mt-1 block break-words text-detail text-text-muted">{item.meaning}</span>
   </span>;

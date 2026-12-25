@@ -35,5 +35,13 @@ export default function StudyPage() {
     <p className="-mt-2 text-text-muted">Chọn cấp độ, mở một bài (từ vựng, Kanji hoặc ngữ pháp) rồi thêm vào hàng ôn lặp lại cách quãng.</p>
     <Suspense fallback={<ListSkeleton rows={5} label="Đang tải cấp độ…" />}><Levels /></Suspense>
     <p className="text-detail text-text-muted">Muốn tìm một từ hoặc chữ Kanji cụ thể? <Link className="font-semibold text-primary-pressed underline" href="/search">Tra cứu</Link>. Xem tổng quan học tập ở <Link className="font-semibold text-primary-pressed underline" href="/progress">Tiến độ</Link>.</p>
+    <section aria-labelledby="own-sets" className={`${cardClass} space-y-2 p-5`}>
+      <h2 id="own-sets" className="text-heading font-semibold">Đề của bạn và cộng đồng</h2>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-detail font-semibold text-primary-pressed">
+        <li><Link className="underline" href="/ocr">Chụp đề thành bộ đề</Link></li>
+        <li><Link className="underline" href="/my-sets">Bộ đề của tôi</Link></li>
+        <li><Link className="underline" href="/community">Bộ đề cộng đồng</Link></li>
+      </ul>
+    </section>
   </Shell>;
 }

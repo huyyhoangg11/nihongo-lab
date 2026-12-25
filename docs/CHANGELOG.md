@@ -122,3 +122,7 @@
 ## 25/12/2026 — E1–E8 AI Gemini (local)
 - Migration 0008 (`ai_limits/usage/cache/drafts` + RPC), `src/lib/ai/core.ts`, Hỏi AI trong lời giải, panel Trợ lý AI (sửa câu viết, tạo 3 câu nháp), cảnh báo dữ liệu free tier, cập nhật /privacy; hộp thoại lời giải xoay vòng focus.
 - Test: `ai-db.test.mjs` 8 + `ai.test.mjs` 12, `ai.spec.ts` 2 case; một lần gọi Gemini thật để kiểm provider. Chưa apply cloud/Preview.
+
+## 25/12/2026 — F, H và phần code của G (local)
+- Migration 0009; `/api/ocr`, `/ocr`, `/drafts`, `/my-sets`, `/sets`, `/community`, `/moderation`; nghe phát âm, tập viết Kanji, PWA, provider OpenAI-compatible, `/api/health`, `global-error`, `docs/RELEASE.md`, `scripts/ops/verify-rls.mjs`, smoke test Preview.
+- Test mới: `private-sets.test.mjs` 10, `ai.test.mjs` +4, UI `private-sets/extras.spec.ts`. Header mobile gọn lại (Furigana rút nhãn). Chưa apply cloud/Preview.
